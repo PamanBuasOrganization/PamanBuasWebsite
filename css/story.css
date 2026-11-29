@@ -101,9 +101,10 @@ body.in-story .story-background {
 
 .vn-text {
     margin: 6px 0 0;
-    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    font-size: 20px;
     line-height: 1.55;
     white-space: pre-wrap;
+    font-weight: 530;
 }
 
 .vn-next-indicator {

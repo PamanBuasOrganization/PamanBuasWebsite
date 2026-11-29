@@ -1,5 +1,6 @@
 export const SPRITES = {
-    girl:  "images/girl-peace-sign.png",
+    girlPeace:  "images/girl-omb-sway.png",
+
     uncle: "images/pamanbuasfake.png"
 };
 
@@ -7,45 +8,113 @@ const FULL = "120vh"; // sprite height used when a character is on screen
 
 // Make constants here to use in the story
 const inner       = { name: "{name}", size: "0vh" };                             
-const me          = { name: "{name}",     sprite: SPRITES.girl,  size: FULL };
-const celine      = { name: "Celine III", sprite: SPRITES.girl,  size: FULL };
-const unknown     = { name: "???",        sprite: SPRITES.girl,  size: FULL };    
-const pic         = { name: "PIC",        sprite: SPRITES.girl,  size: FULL };   
+const me          = { name: "{name}",     sprite: SPRITES.girlPeace,  size: FULL };
+const celine      = { name: "Celine III", sprite: SPRITES.girlPeace,  size: FULL };
+
+
+const unknown     = { name: "???",        sprite: SPRITES.girlPeace,  size: FULL };    
+const pic         = { name: "PIC" };   
 const uncle       = { name: "Uncle Buas", sprite: SPRITES.uncle, size: FULL };
 const meWithUncle = { ...me, sprite: SPRITES.uncle };
 
 const line = (speaker, text, extra = {}) => ({ ...speaker, text, ...extra });
+
+const playerOmbCard = {
+    title: "OMB Namecard",
+    html: 
+        `
+        <div class="paper-title">
+            <h3>KARTU IDENTITAS</h3>
+            <h4>PEJUANG KEMBANG SEPATU</h4>
+        </div>
+
+        <div class="paper-content">
+            <div class="paper-photo">
+                <img src="images/orangdongo.jpeg" alt="muka ganteng/cantik njay"> 
+            </div>
+
+            <div class="paper-info">
+                <div class="paper-field">
+                    <label for="player-name-input">NAMA</label>
+                    <input type="text" id="player-name-input" placeholder="...">
+                </div>
+            
+                <div class="paper-field">
+                    <label for="player-nim-input">NIM</label>
+                    <input type="text" id="player-nim-input" placeholder="...">
+                </div>
+            
+                <div class="paper-field">
+                    <label for="player-domicile-input">DOMISILI</label>
+                    <input type="text" id="player-domicile-input" placeholder="...">
+                </div>
+            
+                <div class="paper-field">
+                    <label for="player-major-input">JURUSAN</label>
+                    <input type="text" id="player-major-input" placeholder="...">
+                </div>
+            
+                <div class="paper-field">
+                    <label for="player-hobby-input">HOBI</label>
+                    <input type="text" id="player-hobby-input" placeholder="...">
+                </div>
+            </div>
+        </div>
+
+        <div class="paper-decoration">
+            <span>✿x</span>
+        </div>
+        `
+};
+
 
 export const dialogues = {
 
     // Act 1
     story: {
         lines: [
-            line(inner, "It was around late august", { bg: "images/black.jpg" }),
-            line(inner, "I recently enrolled in UNM, one of the most prestigious universities for design and media."),
-            line(inner, "Truth be told, I was a didn't plan on going to university at all"),
-            line(inner, "About a year ago I graduated high school and became a shut in"),
-            line(inner, "I would stay in my room all day and all night"),
-            line(inner, "My parents were just worried i would end up jobless"),
-            line(inner, "Truth be told, i dont even remember how i ended up here"),
+            line(inner, "It was around late august.", { bg: "images/black.jpg" }),
+            line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
+            line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
+            line(inner, "About a year ago I graduated high school and that's the last time i was really around a group of people."),
+            line(inner, "I would stay in my room all day and all night."),
+            line(inner, "My parents were just worried i would end up jobless."),
+            line(inner, "They want me to be more like my uncle, but im not really fond of being the teacher role."),
+            line(inner, "Truth be told, i dont even remember how i ended up here."),
 
             //start omb scene
             line(inner, "", { bg: "images/omb_bg.jpg", sfx: "crowd" }), //change visual or sfx pake {}, text pake ""
+            line(inner,"..."),
             line(inner, "(its so loud here)", { bg: "images/omb_bg.jpg" }),
+
+            //pic moment
+            line(pic, "Everyone! please check your attire and namecard."),
+            line(pic, "Make sure you have them ON!"),
+
+            line(inner, "Oh yeah, i should probably put this on now"),
+            line(inner, "(enter your name)", {paper: playerOmbCard}),
+            
+
+
             line(inner, "(i think im supposed to find my group)"),
-            line(inner, "(i wish they could just find me instead)"),
+            line(inner, "(i wish they could just find me instead tho)"),
 
             { name: "???", size: "0vh", text: "(someone taps your back)" },
             line(me,      "he-Hey heyyy uh... um"),
-            line(me,      "i didn't hear you there"),
+            line(me,      "Hello there?"),
+
+            //celine appears
             { name: "???", size: FULL, text: "..." },
             line(me,      "(i dont think she can hear me admist all the noise)"),
             line(me,      "I DIDNT HEAR YOU THEREE! hehe...uhh"),
+
             { name: "???", size: FULL, text: "..." },
             line(me,      "(is she deaf)?"),
             line(me,      "(nevermind)"),
+
             { name: "???", size: FULL, text: "(starts writing on a yellow sticky note)" },
-            { name: "??? (in writing)", size: FULL, text: "hi whats ur name???" },
+            { name: "??? (in writing)", size: FULL, text: "[hi whats ur name?]" },
+
             line(me, "Hi whats ur name?", {
                 choices: [
                     { label: "tell her my name", nextScene: "sayYourName" },
@@ -58,37 +127,40 @@ export const dialogues = {
     sayYourName: {
         lines: [
             line(me, "my names {name}"),
+            { name: "???", size: FULL, text: "..." },
             line(me, "(no response again)?", { nextScene: "celineIntroduces" })
         ]
     },
 
     showNameCard: {
         lines: [
-            line(me, "oh uh, i didn't put much effort on it", { nextScene: "celineIntroduces" })
+            line(me, "oh heres my namecard, i didn't put much effort on it", { nextScene: "celineIntroduces" })
         ]
     },
 
     celineIntroduces: {
         lines: [
             // TODO: show Celine's OMB card here
-            { name: "???", size: FULL, text: "(she points at herself, and then points at her card)" },
+            { name: "???", size: FULL, text: "(nods)" },
+            { name: "???", size: FULL, text: "(she gleefully points at her card)" },
+            { name: "???", size: FULL, text: "//shows omb card here" },
+
             { name: "{name}", size: FULL, text: "Celine... the third?" },
             { name: "Celine III", size: FULL, text: "(she looks at the face your making and laughs)" },
             { name: "Celine III", size: FULL, text: "(she nods with a grin on her face)", nextScene: "askIfDeaf" }
         ]
     },
 
-    // ----- the "are you deaf?" moment -----
     askIfDeaf: {
         lines: [
             line(me,      "oh, so how much celines are there in your family then, must be a lot huh"),
-            line(unknown, "(She holds her hands out and makes a calming downward motion, asking you to slow down.)"),
+            line(unknown, "..."),
             line(me,      "uh... are you deaf?"),
             line(unknown, "...", { affection: -15 }), // annoyed face
             line(unknown, "(then she points to her ear)", {
                 choices: [
                     { label: "uh... can... you... under...stand...me", affection: -10, nextScene: "speakSlowly" },
-                    { label: "sorry, i didn't know",                  affection:  10, nextScene: "apologize" }
+                    { label: "(nods profusely)", affection:  10, nextScene: "apologize" },
                 ]
             })
         ]
@@ -96,12 +168,12 @@ export const dialogues = {
 
     apologize: {
         lines: [
-            line(me,     "sorry i wasn't sure if you were"),
+            line(me,     "so uh"),
             line(celine, "..."),
+            line(me, "oh yeah sorry"),
             line(celine, "..."),
-            line(celine, "..."),
-            line(me,     "uh oh, silence"),
-            line(me,     "quick, think of something to say"),
+            line(me,     "(this silence is killing me)"),
+            line(me,     "(quick, think of something to do)"),
             line(me,     "uh... uh... uh... uh... uh...", { nextScene: "findSeats" })
         ]
     },
@@ -109,7 +181,7 @@ export const dialogues = {
     speakSlowly: {
         lines: [
             line(me,     "uh... can... you... under...stand...me"),
-            line(celine, "(she nods still annoyed)", { nextScene: "findSeats" })
+            line(celine, "(she nods clearly while annoyed)", {affection: -10,  nextScene: "findSeats" }),
         ]
     },
 

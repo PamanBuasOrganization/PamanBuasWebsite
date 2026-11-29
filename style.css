@@ -118,6 +118,56 @@ body {
     100%{background-position: 100px 100px, 0px 0px;}
 }
 
+/* start screen one */
+#start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--myvar-black, #000);
+    color: #fff;
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: opacity 0.6s ease;
+}
+
+#start-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#start-screen small {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* start screen two, sorry for confusing labels */
+#intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1990; /* right under the click to start screen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--myvar-black, #000);
+    color: #fff;
+    font-size: clamp(1.6rem, 5vw, 3rem);
+    letter-spacing: 0.2em;
+}
+
+
+/* start screen ends */
+
+
+
+
+
+
 /* MAIN MENU LAYOUT (Hidden by Default) */
 .main-menu {
     display: none; /* Hides all initially */

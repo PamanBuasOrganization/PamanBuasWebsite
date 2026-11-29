@@ -11,6 +11,18 @@
 </head>
 <body>
 
+    <!-- first black screenm click to start -->
+    <div id="start-screen">
+        <p>Click anywhere to start</p>
+        <small>textetetxtwtwtestt</small>
+    </div>
+
+    <!-- second black screen, shows while the music intro plays -->
+    <div id="intro-screen">
+        <p>Paman Buas Presents</p>
+    </div>
+
+
     <!-- story background -->
     <div class="story-background" aria-hidden="true">
 
@@ -516,13 +528,13 @@
             localStorage.setItem("bgmVol", bgmVolume);
         }
 
-        ["pointerdown", "keydown"].forEach((evt) => {
-            document.addEventListener(evt, () => {
-                if (pendingTrack !== null) {
-                    playBGM(pendingTrack);
-                }
-            }, { once: true });
-        });
+        // keep trying to play sound
+        function unlockAudio() {
+            if (pendingTrack === null) return;
+            playBGM(pendingTrack);
+        }
+
+        ["click", "keydown"].forEach((evt) => document.addEventListener(evt, unlockAudio));
 
         // AUTOMATIC GLOBAL HOVER & CLICK SFX FOR ALL MENUS
         const interactiveSelector = "a, button, .acc-trigger, .acc-item, [data-sfx]";
@@ -586,12 +598,96 @@
             }
 
             playBGM(0);
+
+            // runs the function the moment the music starts playing, not just when we asked it to
+            function onBGMStart(callback) {
+            bgmPlayer.addEventListener("playing", callback, { once: true });
+            }
         });
 
         return { playSFX, playBGM, nextBGM, setSFXVolume, setBGMVolume };
     })();
     window.AudioManager = AudioManager;
 </script>
+
+<!-- Starting animation script -->
+<script>
+(() => {
+    const startScreen = document.getElementById("start-screen");
+    const introScreen = document.getElementById("intro-screen");
+    const disc = document.querySelector(".main-menu-disc");
+
+    // all of this is inside one function so it can stop here and tell you what is missing
+    if (!startScreen || !introScreen || !disc) {
+        console.error("intro script can't find:", { startScreen, introScreen, disc });
+        if (startScreen) startScreen.remove(); // don't leave anyone stuck on a black screen
+        return;
+    }
+
+    const INTRO_MS = 3000;              // how long the music intro is before the verse kicks in
+    const TEXT_MS = 2000;               // how long the text screen stays before the disc starts rolling
+    const BLACK_FADE_MS = 500;          // how long the black screen takes to fade away
+    const ROLL_MS = INTRO_MS - TEXT_MS; // the roll gets whatever is left of the intro, so it lands on the verse
+        const ROLL_EASING = "cubic-bezier(0.65, 0, 0.35, 1)"; // slow start, fast middle, slow stop
+
+
+    let started = false;
+
+    function startSite() {
+        if (started) return;
+        started = true;
+
+        // first black screen goes away first, so nothing below can leave you stuck on it
+        startScreen.classList.add("hide");
+        setTimeout(() => startScreen.remove(), 700);
+
+        // park the disc off-screen on the right, nobody sees it because of the black screens
+        const distance = window.innerWidth + 150;
+        const spin = (distance / (disc.offsetWidth / 2)) * (180 / Math.PI); // turns it as much as it travels so it rolls instead of slides
+        disc.style.transition = "none";
+        disc.style.transform = `translateX(${distance}px) rotate(${spin}deg)`;
+
+        // the timer starts when the music really starts, not when we asked for it
+        let timelineStarted = false;
+        function runTimeline() {
+                const ROLL_EASING = "cubic-bezier(0.65, 0, 0.35, 1)"; //ease-in-out
+            if (timelineStarted) return;
+            timelineStarted = true;
+
+            setTimeout(() => {
+                introScreen.style.transition = `opacity ${BLACK_FADE_MS}ms ease`;
+                introScreen.style.opacity = "0";
+                introScreen.style.pointerEvents = "none";
+
+                disc.style.transition = `transform ${ROLL_MS}ms ease-out`;
+                disc.style.transform = "";
+            }, TEXT_MS);
+
+            setTimeout(() => {
+                disc.style.transition = ""; // give the disc back to the css so options/learn more still animate
+                introScreen.remove();
+                window.dispatchEvent(new Event("resize")); // lets the visualizer find the disc again
+            }, INTRO_MS + 100);
+        }
+
+        // backup so the intro always finishes, even if the music is slow or something is missing
+        setTimeout(runTimeline, 2000);
+
+        if (window.AudioManager && AudioManager.onBGMStart) {
+            AudioManager.onBGMStart(runTimeline);
+        } else {
+            console.warn("AudioManager.onBGMStart is missing, using plain timers (add it to the AudioManager return line)");
+        }
+        if (window.AudioManager) AudioManager.playBGM(0); // this click is what lets the browser play sound
+    }
+
+    startScreen.addEventListener("click", startSite);
+    document.addEventListener("keydown", startSite);
+})();
+</script>
+
+
+
 
 <!-- dialogue script and etc -->
 <script>
@@ -1692,7 +1788,7 @@
         const thumbsupRingFill = document.getElementById("thumbsup-ring-fill");
         const blackFadeOverlay = document.getElementById("black-fade-overlay");
 
-                const HOLD_MS = 3000;
+        const HOLD_MS = 3000;
         const FADE_TO_BLACK_MS = 2500; // fade to black length
         const ACT_HOLD_MS = 1500;      // how long it stays fully black with the text
         const FADE_TO_STORY_MS = 2500; // how long the black fadey takes to disappear

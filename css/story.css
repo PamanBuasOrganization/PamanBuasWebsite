@@ -1,0 +1,109 @@
+.story-background {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: var(--scene-bg, var(--myvar-story-bg)) center / cover no-repeat;
+    pointer-events: none;
+    display: none;
+}
+
+body:has(#story:target) .story-background {
+    display: block;
+}
+
+.vn-character {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: var(--sprite-height, 85vh);
+    display: flex;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+#story-sprite {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+#story-sprite[src=""],
+#story-sprite:not([src]) {
+    display: none;
+}
+
+.vn-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 24px;
+    cursor: pointer;
+}
+
+#story:target {
+    display: flex;
+}
+
+.vn-dialogue-box {
+    position: relative;
+    width: min(92vw, 860px);
+    min-height: 150px;
+    padding: 24px 28px;
+    background: var(--myvar-dialogue-bg);
+    color: var(--myvar-dialogue-text);
+    border: 3px solid var(--myvar-accent-color);
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 var(--myvar-shadow-color);
+}
+
+.vn-name-tag {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 4px 14px;
+    background: var(--myvar-accent-color);
+    color: var(--myvar-text-light);
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.vn-text {
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+.vn-next-indicator {
+    position: absolute;
+    right: 18px;
+    bottom: 12px;
+    font-size: 1rem;
+}
+
+.vn-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(90vw, 520px);
+    margin-bottom: 18px;
+}
+
+.vn-choice-btn {
+    padding: 12px 20px;
+    background: var(--myvar-panel-bg);
+    color: var(--myvar-panel-text);
+    border: 3px solid var(--myvar-accent-color);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--myvar-shadow-color);
+}
+
+.vn-choice-btn:hover:not(:disabled) {
+    background: var(--myvar-secondary-light);
+}

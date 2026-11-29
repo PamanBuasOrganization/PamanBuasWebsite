@@ -4,8 +4,7 @@ import { initScreenRouter, initJumpscare } from "./screen-router.js";
 import { initStory } from "./story.js";
 import { initStartSequence } from "./start-sequence.js";
 import { initDiscMenu } from "./discs-menu.js";
-
-console.log("main.js loaded");
+import { initOptionsDiscs } from "./options-discs.js";
 
 bindOptionsControls();
 playBGM(0);
@@ -15,3 +14,4 @@ initJumpscare();
 initStory();
 initStartSequence();
 initDiscMenu();
+initOptionsDiscs();

@@ -272,7 +272,8 @@
         </nav>
     </main>
 
-
+    <!-- bgm wave visualizer -->
+    <canvas id="bgm-wave" aria-hidden="true"></canvas>
 
     <!-- accessibility widget -->
     <aside class="acc-widget" aria-label="Accessibility Options">
@@ -420,6 +421,31 @@
         const bgmPlayer = new Audio();
         bgmPlayer.loop = true;
         bgmPlayer.volume = bgmVolume;
+
+
+        //Audio visualizer start
+        let audioCtx = null;
+        let analyser = null;
+
+        function getAnalyser() {
+            if (analyser) return analyser;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const source = audioCtx.createMediaElementSource(bgmPlayer);
+            analyser = audioCtx.createAnalyser();
+
+            //visualizer smoothing and size
+            analyser.fftSize = 2048;
+            analyser.smoothingTimeConstant = 0.8;
+
+
+            source.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            audioCtx.resume();
+            return analyser;
+        }
+        //Audio visualizer ends
+
+
 
         window.addEventListener("hashchange", () => {
             updateMusicVisual(bgmTracks[currentTrackIndex]);
@@ -586,10 +612,164 @@
             playBGM(0);
         });
 
-        return { playSFX, playBGM, nextBGM, setSFXVolume, setBGMVolume };
+        return { playSFX, playBGM, nextBGM, setSFXVolume, setBGMVolume, getAnalyser };
     })();
     window.AudioManager = AudioManager;
 </script>
+<!-- AUDIO SCRIPT ENDS -->
+
+<!-- BGM VISUALIZER -->
+<script>
+   document.addEventListener("DOMContentLoaded", () => {
+      const canvas = document.getElementById("bgm-wave");
+      const disc = document.querySelector(".main-menu-disc");
+      if (!canvas || !disc) return;
+
+      const ctx = canvas.getContext("2d");
+      const POINTS = 10; // bends per line
+      const DELAY = 3;   // frames between bends, so a hit travels outward along the line (0 = all bend together)
+
+      const LINES = [ //this is literal majig
+
+        //hz = frequencies it detects
+        //swing = size of amplitudeee
+
+
+         { color: "#ff1a1a", hz: [40, 100],     swing: 0.22, to: (w, h) => ({ x: w * 0.40, y: h * 0.06 }) }, // kick
+         { color: "#1a1aff", hz: [100, 250],    swing: 0.16, to: (w, h) => ({ x: w * 0.83, y: h * 0.15 }) }, // bass 
+         { color: "#7df9ff", hz: [1500, 4000],  swing: 0.14, to: (w, h) => ({ x: w * 0.82, y: h * 0.20 }) }, // snare
+         { color: "#1aff1a", hz: [6000, 12000], swing: 0.20, to: (w, h) => ({ x: w * 0.96, y: h * 0.74 }) }  // highs
+      ].map((l) => ({
+         ...l,
+         level: 0,
+         peak: 0,
+         lo: 0,
+         hi: 0,
+         hist: new Float32Array(POINTS * DELAY + 1),
+         pts: Array.from({ length: POINTS + 2 }, () => ({ x: 0, y: 0 }))
+      }));
+
+      let analyser = null;
+      let freq = null;
+      let running = false;
+
+      // geometry only changes on resize, so measure it here and not every frame
+      function measure() {
+         const body = document.body;
+         if (body.classList.contains("in-options") || body.classList.contains("in-learnmore")) return;
+
+         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+         canvas.width = innerWidth * dpr;
+         canvas.height = innerHeight * dpr;
+         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+         ctx.lineWidth = 5;
+         ctx.lineCap = "round";
+         ctx.lineJoin = "round";
+
+         const d = disc.getBoundingClientRect();
+         LINES.forEach((l) => {
+            l.pts[0].x = d.left + d.width / 2;
+            l.pts[0].y = d.top + d.height / 2;
+            const end = l.to(innerWidth, innerHeight);
+            l.pts[POINTS + 1].x = end.x;
+            l.pts[POINTS + 1].y = end.y;
+         });
+      }
+
+      function frame() {
+         if (!running) return;
+         analyser.getByteFrequencyData(freq);
+         const size = Math.min(innerWidth, innerHeight);
+
+         ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+         LINES.forEach((l) => {
+            let sum = 0;
+            for (let i = l.lo; i <= l.hi; i++) sum += freq[i];
+            const raw = sum / (l.hi - l.lo + 1);
+
+            // auto-gain: judge each band against its own recent peak, so quiet songs and low volume still move
+            l.peak = Math.max(raw, l.peak * 0.996, 25);
+            const norm = Math.pow(raw / l.peak, 1.6); // power curve makes hits stand out from sustained notes
+
+            // fast attack, slow release = punchy on kicks and snares
+            l.level += (norm - l.level) * (norm > l.level ? 0.6 : 0.08);
+
+            // shift the history so each bend shows the level from a few frames earlier
+            l.hist.copyWithin(1, 0, l.hist.length - 1);
+            l.hist[0] = l.level;
+
+            const a = l.pts[0];
+            const b = l.pts[POINTS + 1];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const nx = -dy / len; // perpendicular to the line
+            const ny = dx / len;
+
+            for (let i = 1; i <= POINTS; i++) {
+               const t = i / (POINTS + 1);
+               const off = (i % 2 ? 1 : -1) * l.hist[i * DELAY] * l.swing * size * Math.sin(Math.PI * t);
+               l.pts[i].x = a.x + dx * t + nx * off;
+               l.pts[i].y = a.y + dy * t + ny * off;
+            }
+
+            ctx.strokeStyle = l.color;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            for (let i = 1; i <= POINTS; i++) {
+               const mx = (l.pts[i].x + l.pts[i + 1].x) / 2;
+               const my = (l.pts[i].y + l.pts[i + 1].y) / 2;
+               ctx.quadraticCurveTo(l.pts[i].x, l.pts[i].y, mx, my);
+            }
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+         });
+
+         requestAnimationFrame(frame);
+      }
+
+      // only run on the main menu while the tab is visible
+      function sync() {
+         if (!analyser) return;
+         const h = window.location.hash;
+         const should = (h === "" || h === "#main") && !document.hidden;
+         if (should && !running) {
+            running = true;
+            measure();
+            requestAnimationFrame(frame);
+         } else if (!should && running) {
+            running = false;
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+         }
+      }
+
+      function init() {
+         if (analyser) return;
+         analyser = AudioManager.getAnalyser();
+         freq = new Uint8Array(analyser.frequencyBinCount);
+
+         // turn each Hz range into FFT bin numbers
+         const binHz = analyser.context.sampleRate / analyser.fftSize;
+         LINES.forEach((l) => {
+            l.lo = Math.max(1, Math.round(l.hz[0] / binHz));
+            l.hi = Math.max(l.lo, Math.round(l.hz[1] / binHz));
+         });
+         sync();
+      }
+
+      ["pointerdown", "keydown"].forEach((evt) => document.addEventListener(evt, init, { once: true }));
+      window.addEventListener("hashchange", sync);
+      document.addEventListener("visibilitychange", sync);
+      window.addEventListener("resize", measure);
+      disc.addEventListener("transitionend", measure);
+   });
+</script> 
+<!-- Visualizer script ends -->
+
+
+
+
 
 <!-- dialogue script and etc -->
 <script>
@@ -1782,6 +1962,10 @@
         });
     });
 </script>
+
+
+
+
 
 <!-- JUMPSCARE TRANSITION -->
 <script>

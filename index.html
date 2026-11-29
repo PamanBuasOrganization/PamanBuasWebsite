@@ -30,7 +30,7 @@
     <nav class="main-menu-disc" aria-label="Main Menu">
     <svg id="disc-svg" viewBox="-270 -270 540 540" role="group">
         <defs>
-            <!-- shadows @cello remove?--> <!-- gapapa bagus @cane -->
+            <!-- shadows -->
             <filter id="disc-ambient-shadow" x="-25%" y="-25%" width="130%" height="150%">
                 <feDropShadow dx="6" dy="17" stdDeviation="11" flood-color="#000" flood-opacity="0.5"/>
             </filter>
@@ -80,11 +80,12 @@
         <li><a href="#options" data-weight="1.0" data-color="#00bbfa">Options</a></li>
         <li><a href="#LearnMore" id="learnMoreButton" data-weight="1.0" data-color="#00bbfa">About us</a></li>
     </ul>
+    </nav>
 </main>
 
 
 
-<!-- OPTIONS MENU -->
+<!-- OPTIONS M  NU -->
 <main class="screen main-menu" id="options">
     <h1 class="game-title options-title">OPTIONS</h1>
 
@@ -2383,7 +2384,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const backBtn = document.createElement("a");
 
     backBtn.href = "#main";
-    backBtn.className = "disc-back-btn";
+    backBtn.className = "disc-back-btn";    
     backBtn.textContent = "Go back ;)";
     document.body.appendChild(backBtn);
 
@@ -2412,13 +2413,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     //prevents from going back to main menu when in story and press options
     backBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        if (document.body.classList.contains("in-options")) {
-            window.location.hash = screenBeforeOptions;
-        } else {
-            window.location.hash = "#main";
-        }
-    });
+    e.preventDefault();
+    document.body.classList.remove("in-options");
+    window.location.hash = "#main";
+});
 
 
     // Helper: Attach circular spin-drag behavior to a rotary disc

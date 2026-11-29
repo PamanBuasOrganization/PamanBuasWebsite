@@ -1,4 +1,4 @@
-import { dialogues } from "./story-data.js";
+import { dialogues, SPRITES } from "./story-data.js";
 import { playSFX } from "./audio.js";
 import { SignManager } from "./camera.js";
 
@@ -11,6 +11,7 @@ const simState = {
 
 // elements
 const stageEl         = document.querySelector(".story-background");
+const characterWrap   = stageEl?.querySelector(".vn-character");
 const stageSprite     = document.getElementById("story-sprite");
 const vnOverlay       = document.getElementById("story");
 const vnName          = document.getElementById("vn-name");
@@ -22,13 +23,30 @@ const vnNextIndicator = document.querySelector(".vn-next-indicator");
 let activeSceneKey = "story";
 let currentLine = 0;
 let hasActiveChoices = false;
+let currentBg = "";
+let currentSprite = "";
 
 const displayName = () => simState.playerName || "Player";
 const fillName = (str) => (str || "").replaceAll("{name}", displayName());
 
+// Preload all sprites and scene backgrounds into browser cache
+function preloadAssets() {
+    const urls = new Set(Object.values(SPRITES));
+    for (const scene of Object.values(dialogues)) {
+        for (const entry of scene.lines) {
+            if (entry.bg) urls.add(entry.bg);
+            if (entry.sprite) urls.add(entry.sprite);
+        }
+    }
+    urls.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+    });
+}
+
 // PAPER
 const paperEl      = document.getElementById("paper");
-const paperTitleEl = document.getElementById("paper-title"); // delete this?
+const paperTitleEl = document.getElementById("paper-title");
 const paperBodyEl  = document.getElementById("paper-body");
 const paperCloseEl = document.getElementById("paper-close");
 
@@ -41,7 +59,6 @@ function hidePaper() {
     }, 200);
 }
 
-// Paper data
 function updatePaper(paperData) {
     if (!paperEl || paperData === "keep") return;
     if (!paperData) {
@@ -57,13 +74,11 @@ function updatePaper(paperData) {
     const nameInput = document.getElementById("player-name-input");
     if (nameInput) nameInput.value = simState.playerName;
 
-    // restart da animation
     paperEl.style.animation = "none";
     void paperEl.offsetWidth;
     paperEl.style.animation = "";
 }
 
-// typing the name on the card set player name
 paperBodyEl?.addEventListener("input", (event) => {
     if (event.target.id === "player-name-input") {
         simState.playerName = event.target.value.trim();
@@ -92,19 +107,16 @@ function changeAffection(amount) {
     affectionTimers.forEach(clearTimeout);
     affectionTimers = [];
 
-    // show the old value for a sec
     affectionHud.classList.remove("visible", "shaking");
     affectionFill.style.transition = "none";
     affectionFill.style.width = `${prevScore}%`;
     affectionScoreText.firstChild.textContent = `${prevScore}% `;
     if (affectionDelta) affectionDelta.textContent = "";
 
-    // yeah i dont remember
     affectionHud.hidden = false;
-    void affectionHud.offsetWidth; 
+    void affectionHud.offsetWidth;
     affectionHud.classList.add("visible");
 
-    // shake, sfx
     const animateTimer = setTimeout(() => {
         affectionFill.style.transition = "";
         affectionFill.style.width = `${nextScore}%`;
@@ -131,7 +143,7 @@ function changeAffection(amount) {
     affectionTimers.push(animateTimer, fadeOutTimer, hideTimer);
 }
 
-// TYPEWRITER 
+// TYPEWRITER
 let typingTimer = null;
 let isTyping = false;
 let fullCurrentText = "";
@@ -149,8 +161,6 @@ function finishTyping() {
     renderChoices(pendingChoices);
 }
 
-
-// main typewriter function
 function typeDialogue(text, { speed = 35, voice = "mc", choices = null } = {}) {
     stopTyping();
     fullCurrentText = text;
@@ -160,7 +170,6 @@ function typeDialogue(text, { speed = 35, voice = "mc", choices = null } = {}) {
     hasActiveChoices = false;
     if (vnNextIndicator) vnNextIndicator.style.display = "none";
 
-    // outside the story (or empty text): show everything at once
     if (window.location.hash !== "#story" || !text) {
         finishTyping();
         return;
@@ -176,7 +185,6 @@ function typeDialogue(text, { speed = 35, voice = "mc", choices = null } = {}) {
         vnText.textContent += char;
         charIndex++;
 
-        // little pitch wobble
         if (voice && char.trim() !== "") playSFX(voice, { pitchJitter: 0.08 });
 
         if (charIndex >= fullCurrentText.length) {
@@ -184,7 +192,6 @@ function typeDialogue(text, { speed = 35, voice = "mc", choices = null } = {}) {
             return;
         }
 
-        // pause on punctuations
         let delay = speed;
         if (char === "." || char === "!" || char === "?") delay = speed * 15;
         else if (char === ",") delay = speed * 10;
@@ -194,7 +201,6 @@ function typeDialogue(text, { speed = 35, voice = "mc", choices = null } = {}) {
 
     typeNextChar();
 }
-
 
 // CHOICES
 function followTarget(target) {
@@ -212,7 +218,6 @@ function followTarget(target) {
     }
 }
 
-// render choice function 
 function renderChoices(choices) {
     vnChoices.innerHTML = "";
 
@@ -237,7 +242,6 @@ function renderChoices(choices) {
         btn.type = "button";
         btn.className = "vn-choice-btn";
 
-        // locked choices, not used kyknya anjay
         if (isLocked) {
             btn.classList.add("locked");
             btn.disabled = true;
@@ -269,9 +273,29 @@ function showLine(index) {
 
     vnName.textContent = fillName(line.name);
 
-    if (line.sprite && stageSprite) stageSprite.src = line.sprite;
-    stageEl?.style.setProperty("--sprite-height", line.size || "85vh");
-    if (line.bg && stageEl) stageEl.style.setProperty("--scene-bg", `url('${line.bg}')`);
+    // Update background only when it changes
+    if (stageEl && line.bg !== undefined && line.bg !== currentBg) {
+        currentBg = line.bg || "";
+        stageEl.style.backgroundImage = currentBg ? `url("${currentBg}")` : "none";
+        stageEl.style.setProperty("--scene-bg", currentBg ? `url('${currentBg}')` : "none");
+    }
+
+    // Update sprite only when it changes
+    if (stageSprite && line.sprite !== undefined && line.sprite !== currentSprite) {
+        currentSprite = line.sprite || "";
+        if (currentSprite) stageSprite.src = currentSprite;
+        else stageSprite.removeAttribute("src");
+    }
+
+    // Update sprite height & hide container when size is "0vh" or sprite is empty
+    if (stageEl) {
+        const spriteSize = line.size || "85vh";
+        stageEl.style.setProperty("--sprite-height", spriteSize);
+        if (characterWrap) {
+            const hideSprite = spriteSize === "0vh" || spriteSize === "0" || !currentSprite;
+            characterWrap.style.display = hideSprite ? "none" : "flex";
+        }
+    }
 
     if (typeof line.affection === "number") changeAffection(line.affection);
 
@@ -283,7 +307,6 @@ function showLine(index) {
         choices: line.choices
     });
 
-    // lines may ask the player to make a sign before continuing
     if (line.signChallenge) {
         const challenge = line.signChallenge;
         SignManager.setChallenge({
@@ -307,7 +330,6 @@ function advanceDialogue() {
     const scene = dialogues[activeSceneKey];
     const currentObj = scene.lines[currentLine];
 
-    // a line can jump straight to another scene
     if (currentObj?.nextScene) {
         loadScene(currentObj.nextScene);
         return;
@@ -325,25 +347,35 @@ function advanceDialogue() {
 }
 
 // Jumps into a scene and opens the story screen
-export function startScene(sceneKey) {
-    activeSceneKey = sceneKey;
+export function startScene(sceneKey = "story") {
+    activeSceneKey = dialogues[sceneKey] ? sceneKey : "story";
     currentLine = 0;
     window.location.hash = "#story";
     showLine(0);
 }
 
+// Compatibility exports if start-sequence.js uses these names
+export const startStoryScene = startScene;
+export const hasDialogueScene = (sceneKey) => Boolean(dialogues[sceneKey]);
+
+function syncStoryHash() {
+    const inStory = window.location.hash === "#story";
+    document.body.classList.toggle("in-story", inStory);
+    if (inStory) showLine(currentLine);
+    else stopTyping();
+}
 
 // INPUT
 export function initStory() {
-    loadScene("story"); // preload the first line, show instantly while not on #story)
+    preloadAssets();
+    loadScene("story");
+    syncStoryHash();
 
-    // click anywhere on the story to advance, orwhen finish typing)
-    vnOverlay.addEventListener("click", (event) => {
+    vnOverlay?.addEventListener("click", (event) => {
         if (event.target.closest(".vn-skip, .paper-card")) return;
         advanceDialogue();
     });
 
-    // space / enter does the same, sugested by ai
     document.addEventListener("keydown", (event) => {
         if (event.target.matches("input, textarea")) return;
         if (window.location.hash === "#story" && (event.key === " " || event.key === "Enter")) {
@@ -352,9 +384,5 @@ export function initStory() {
         }
     });
 
-    // hash
-    window.addEventListener("hashchange", () => {
-        if (window.location.hash === "#story") showLine(currentLine);
-        else stopTyping();
-    });
+    window.addEventListener("hashchange", syncStoryHash);
 }

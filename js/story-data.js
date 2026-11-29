@@ -1,23 +1,21 @@
-const SPRITES = {
+export const SPRITES = {
     girl:  "images/girl-peace-sign.png",
     uncle: "images/pamanbuasfake.png"
 };
 
-
 const FULL = "120vh"; // sprite height used when a character is on screen
 
-const inner  = { name: "{name}", size: "0vh" };                              // inner monologue, no sprite
-const me     = { name: "{name}",     sprite: SPRITES.girl,  size: FULL };
-const celine = { name: "Celine III", sprite: SPRITES.girl,  size: FULL };
-const unknown = { name: "???",       sprite: SPRITES.girl,  size: FULL };    // Celine before we know her name
-const pic    = { name: "PIC",        sprite: SPRITES.girl,  size: FULL };    // person in charge; TODO: replace sprite with PIC art
-const uncle  = { name: "Uncle Buas", sprite: SPRITES.uncle, size: FULL };
+// Make constants here to use in the story
+const inner       = { name: "{name}", size: "0vh" };                             
+const me          = { name: "{name}",     sprite: SPRITES.girl,  size: FULL };
+const celine      = { name: "Celine III", sprite: SPRITES.girl,  size: FULL };
+const unknown     = { name: "???",        sprite: SPRITES.girl,  size: FULL };    
+const pic         = { name: "PIC",        sprite: SPRITES.girl,  size: FULL };   
+const uncle       = { name: "Uncle Buas", sprite: SPRITES.uncle, size: FULL };
 const meWithUncle = { ...me, sprite: SPRITES.uncle };
 
-/** line(speaker, "text", { ...extra }) */
 const line = (speaker, text, extra = {}) => ({ ...speaker, text, ...extra });
 
-// ---------- scenes ----------
 export const dialogues = {
 
     // Act 1
@@ -48,13 +46,12 @@ export const dialogues = {
             line(me, "Hi whats ur name?", {
                 choices: [
                     { label: "tell her my name", nextScene: "sayYourName" },
-                    { label: "show namecard",    nextScene: "showNameCard" } 
+                    { label: "show namecard",    nextScene: "showNameCard" }
                 ]
             })
         ]
     },
 
-    //next scene 
     sayYourName: {
         lines: [
             line(me, "my names {name}"),
@@ -62,7 +59,6 @@ export const dialogues = {
         ]
     },
 
-    //next scene 
     showNameCard: {
         lines: [
             line(me, "oh uh, i didn't put much effort on it", { nextScene: "celineIntroduces" })
@@ -185,4 +181,4 @@ export const dialogues = {
             line(meWithUncle, "yes uncle")
         ]
     }
-}
+};

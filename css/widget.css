@@ -1,0 +1,264 @@
+
+/* accessibility widget */
+.acc-widget {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+
+.acc-hidden {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.acc-trigger {
+    margin-top: -23px;
+    background: linear-gradient(135deg, var(--myvar-back-btn-start), var(--myvar-back-btn-end));
+    color: var(--myvar-text-light);
+    border: none;
+    border-radius: 0 0 999px 999px;
+    padding: 14px 28px 24px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 8px 24px var(--myvar-shadow-soft);
+    transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.acc-trigger:hover {
+    transform: translateY(3px);
+    box-shadow: 0 8px 24px var(--myvar-shadow-soft);
+}
+
+.acc-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    pointer-events: none;
+}
+
+#acc-toggle:checked ~ .acc-panel { pointer-events: auto; }
+
+.acc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 130px;
+    padding: 7px 16px;
+    background-color: var(--myvar-panel-bg);
+    color: var(--myvar-panel-text);
+    border: 2px solid var(--myvar-accent-color);
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(-20px) scale(0.095);
+    transition:
+        opacity 0.25s ease,
+        transform 0.40s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.acc-item:hover {
+    background-color: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
+}
+
+/* open state, items cascade in one after another */
+#acc-toggle:checked ~ .acc-panel .acc-item {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+#acc-toggle:checked ~ .acc-panel .acc-item:nth-child(1) { transition-delay: 0.04s; }
+#acc-toggle:checked ~ .acc-panel .acc-item:nth-child(2) { transition-delay: 0.10s; }
+#acc-toggle:checked ~ .acc-panel .acc-item:nth-child(3) { transition-delay: 0.16s; }
+#acc-toggle:checked ~ .acc-panel .acc-item:nth-child(4) { transition-delay: 0.22s; }
+
+.acc-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--myvar-accent-color);
+    cursor: pointer;
+}
+
+/* sign language camera HUD */
+.sign-cam-hud {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 95;
+    width: 240px;
+    background-color: var(--myvar-panel-bg);
+    color: var(--myvar-panel-text);
+    border: 4px solid var(--myvar-accent-color);
+    border-radius: 12px;
+    box-shadow: 6px 6px 0 var(--myvar-shadow-color);
+    overflow: hidden;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.sign-cam-hud[hidden] { display: none; }
+
+.sign-cam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background-color: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
+    border-bottom: 3px solid var(--myvar-accent-color);
+}
+
+.sign-cam-header button {
+    background: transparent;
+    border: none;
+    color: var(--myvar-accent-color);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.sign-video-wrap {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    background: var(--myvar-black);
+}
+
+#sign-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.sign-detected-badge {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    padding: 3px 8px;
+    background-color: var(--myvar-shadow-heavy);
+    color: var(--myvar-badge-text);
+    border: 1px solid var(--myvar-secondary-color);
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+
+.sign-prompt-box {
+    padding: 8px 10px;
+    text-align: center;
+    color: var(--myvar-accent-color);
+    background-color: var(--myvar-panel-bg);
+}
+
+.sign-progress-track {
+    width: 100%;
+    height: 10px;
+    background-color: var(--myvar-secondary-light);
+    border-top: 2px solid var(--myvar-accent-color);
+}
+
+.sign-progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: var(--myvar-accent-color);
+    transition: width 0.08s linear;
+}
+
+/* Camera check */
+.thumbsup-modal {
+    position: fixed;
+    inset: 0;
+    background: var(--myvar-modal-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 900;
+}
+
+.thumbsup-modal[hidden] { display: none; }
+
+.thumbsup-card {
+    position: relative;
+    background: var(--myvar-paper-bg);
+    color: var(--myvar-text-dark);
+    font-size: 1.35rem;
+    border: 3px solid var(--myvar-popup-border);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    width: min(90vw, 350px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.thumbsup-hint {
+    font-size: 15px;
+    position: relative;
+}
+
+.thumbsup-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: var(--myvar-popup-close);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.thumbsup-video-wrap {
+    width: 220px;
+    height: 165px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--myvar-black);
+}
+
+#thumbsup-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.thumbsup-ring-wrap {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+}
+
+.thumbsup-ring { transform: rotate(-90deg); }
+
+.thumbsup-ring-bg,
+.thumbsup-ring-fill {
+    fill: none;
+    stroke-width: 6;
+}
+
+.thumbsup-ring-bg { stroke: var(--myvar-ring-track); }
+
+.thumbsup-ring-fill {
+    stroke: var(--myvar-accent-color);
+    stroke-linecap: round;
+    stroke-dasharray: 163.36;
+    stroke-dashoffset: 163.36;
+}

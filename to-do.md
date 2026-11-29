@@ -17,7 +17,7 @@ Learn more page (Stever win otw bikin)
 - [o?] mrbeast animation
 
 Assets
-- [1/2] Main menu and button assets
+- [0] Main menu and button assets
 - [ ] Background Assets
 - [ ] Character Assets
 
@@ -27,4 +27,4 @@ Accessibility Menu
 - [ ]
  
 Gameplay
-- [ ] thumbs up to check camera before start
+- [o] thumbs up to check camera before start

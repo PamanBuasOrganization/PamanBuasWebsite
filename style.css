@@ -237,7 +237,7 @@ body.in-learnmore #disc-slices {
 /* "Back to Menu" button sliding in from the right alongside the centered disc */
 .disc-back-btn {
     position: fixed;
-    bottom: 36px;
+    bottom: 35px;
     right: 20px;
     padding: 14px 28px 14px 36px;
     background: linear-gradient(135deg, var(--myvar-back-btn-start), var(--myvar-back-btn-end));

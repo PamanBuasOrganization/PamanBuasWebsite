@@ -411,7 +411,8 @@
         ];
 
         // Load saved volumes from localStorage (defaults: SFX 100%, Music 50%)
-        let sfxVolume = parseFloat(localStorage.getItem("sfxVol") ?? "1.0");
+        // Dis for Default volume options
+        let sfxVolume = parseFloat(localStorage.getItem("sfxVol") ?? "0.8");
         let bgmVolume = parseFloat(localStorage.getItem("bgmVol") ?? "0.5");
         let currentTrackIndex = 0;
         let pendingTrack = null;

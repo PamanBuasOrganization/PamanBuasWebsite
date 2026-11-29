@@ -1,26 +1,95 @@
 :root {
-    --bg-color: #f2d061;
-    --bg-grad-start: #fff275;
-    --bg-grad-end: #ffcc00;
-    --text-cyan: #5ccce5;
-    --pink-shadow: #ff26d0;
-    --pink-menu: #ff43c4;
-    --pink-accent: #ff3399;
-    --cyan-bg: #7df9ff;
-    --dialogue-bg: rgba(255, 255, 255, 0.94);
-    --dialogue-text: #222222;
-    --panel-bg: #ffffff;
-    --panel-text: #111111;
-    --story-bg-fallback: #ffe6f2;
-    --dim-overlay: rgba(0, 0, 0, 0.45);
-    --white: #fff;
-    --white-pure: #ffffff;
-    --acc-hover-text: #ffdf77;
+    /* 60 30 10 colors */
+    --myvar-main-color: #f2d061;
+    --myvar-bg-grad-start: #fff275;
+    --myvar-bg-grad-end: #ffcc00;
+    --myvar-secondary-color: #38c3f2;
+    --myvar-secondary-light: #7df9ff;
+    --myvar-accent-color: #182036;
+    --myvar-accent-soft: #263252;
 
+    /* text & shadow */
+    --myvar-text-color: #38c3f2;
+    --myvar-text-dark: #182036;
+    --myvar-text-light: #ffffff;
+    --myvar-hover-text: #fff275;
+    --myvar-shadow-color: #182036;
+    --myvar-shadow-soft: rgba(24, 32, 54, 0.45);
+    --myvar-shadow-heavy: rgba(11, 16, 32, 0.75);
+
+    /* menu & panel */
+    --myvar-menu-color: #182036;
+    --myvar-menu-bg: #38c3f2;
+    --myvar-panel-bg: #ffffff;
+    --myvar-panel-text: #182036;
+    --myvar-dialogue-bg: rgba(255, 255, 255, 0.94);
+    --myvar-dialogue-text: #182036;
+    --myvar-story-bg: #fff275;
+    --myvar-dim-overlay: rgba(24, 32, 54, 0.45);
+    --myvar-modal-overlay: rgba(11, 16, 32, 0.65);
+    --myvar-black: #000000;
+
+    /* locked buttons */
+    --myvar-locked-bg: #d8dee9;
+    --myvar-locked-text: #5e6885;
+    --myvar-locked-border: #8892b0;
+
+    /* popup & camera */
+    --myvar-popup-bg: #7df9ff;
+    --myvar-popup-border: #182036;
+    --myvar-popup-close: #263252;
+    --myvar-ring-track: rgba(24, 32, 54, 0.18);
+    --myvar-badge-text: #7df9ff;
+
+    /* disc & turntable */
+    --myvar-disc-label: rgba(255, 255, 255, 0.92);
+    --myvar-disc-inner: #252f54;
+    --myvar-disc-outer: #11162b;
+    --myvar-hub-inner: #2c3863;
+    --myvar-hub-outer: #151b33;
+    --myvar-disc-border: rgba(255, 255, 255, 0.35);
+    --myvar-disc-rim: rgba(255, 255, 255, 0.14);
+    --myvar-disc-rim-active: rgba(255, 255, 255, 0.3);
+    --myvar-disc-groove: rgba(255, 255, 255, 0.06);
+    --myvar-disc-tick: #ffbe0b;
+    --myvar-disc-tick-glow: rgba(255, 190, 11, 0.85);
+    --myvar-disc-marker: #38c3f2;
+    --myvar-slice-stroke: rgba(11, 16, 32, 0.45);
+    --myvar-slice-groove: rgba(154, 146, 146, 0.08);
+    --myvar-hub-band: rgba(255, 255, 255, 0.14);
+    --myvar-inner-rim: rgba(255, 255, 255, 0.45);
+    --myvar-back-btn-start: #263252;
+    --myvar-back-btn-end: #11162b;
+    --myvar-glass-light: rgba(255, 255, 255, 0.16);
+    --myvar-glass-faint: rgba(255, 255, 255, 0.02);
+    --myvar-glass-dark: rgba(0, 0, 0, 0.25);
+    --myvar-tonearm-base-1: #d8dee9;
+    --myvar-tonearm-base-2: #5e6885;
+    --myvar-tonearm-rim: #0b1020;
+    --myvar-tonearm-arm-1: #e5e9f0;
+    --myvar-tonearm-arm-2: #8892b0;
+    --myvar-tonearm-needle: #38c3f2;
+    --myvar-tonearm-glow: rgba(56, 195, 242, 0.85);
+
+    /* kartu omb */
+    --myvar-paper-bg: #f4f0e4;
+    --myvar-paper-ink: #686658;
+    --myvar-paper-border: #8e8978;
+    --myvar-paper-frame: #c9ad8d;
+    --myvar-paper-photo: #e5d5bd;
+    --myvar-paper-outline: #a58d72;
+    --myvar-paper-flower: #7b9eaf;
+    --myvar-paper-close: #202020;
+    --myvar-paper-line: rgba(110, 105, 90, 0.3);
+    --myvar-paper-placeholder: rgba(110, 105, 90, 0.4);
+    --myvar-paper-grain: rgba(100, 90, 70, 0.025);
+    --myvar-paper-inner: rgba(120, 112, 95, 0.35);
+    --myvar-paper-shadow-1: rgba(100, 95, 80, 0.15);
+    --myvar-paper-shadow-2: rgba(100, 95, 80, 0.05);
 }
 
 /* GLOBAL SETUP */
-* {
+- {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -28,8 +97,8 @@
 
 body {
     /* global */
-    background-color: var(--bg-color);
-    color: var(--text-cyan);
+    background-color: var(--myvar-main-color);
+    color: var(--myvar-text-color);
     font-family: 'Courier New', Courier, monospace;
     overflow: hidden; /* Prevents scrolling */
 
@@ -37,7 +106,7 @@ body {
 
     /* triangle */
     url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><polygon points="10,100 0,0 00,20" fill="none" stroke="%23ffffff" stroke-opacity="0.14" stroke-width="3" stroke-linejoin="round"/></svg>'),
-    linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+    linear-gradient(135deg, var(--myvar-bg-grad-start) 0%, var(--myvar-bg-grad-end) 100%);
     background-size: 100px 100px, 100% 100%;
     background-attachment: fixed;
     animation: movePattern 9s linear infinite;
@@ -81,6 +150,14 @@ body:has(.main-menu:target:not(#main), .vn-screen:target, .vn-overlay:target, .t
     display: none;
 }
 
+/* Hide the footer whenever Start (#story) or any .in-adventure screen is open */
+body:has(.in-adventure:target) .main-menu-footer,
+body:has(.in-adventure.active) .main-menu-footer {
+    display: none;
+}
+
+
+
 .title-group {
     position: absolute;
     top: 12%;
@@ -101,6 +178,7 @@ body:has(.main-menu:target:not(#main), .vn-screen:target, .vn-overlay:target, .t
 .game-title.subtitle {
     font-size: clamp(1.8rem, 3.8vw, 3rem);
     opacity: 0.85;
+    margin-right: 2rem;
     margin-top: 0.25rem;
 }
 
@@ -112,13 +190,13 @@ body:has(.main-menu:target:not(#main), .vn-screen:target, .vn-overlay:target, .t
 .main-menu-list button {
     text-decoration: none;
     background: transparent;
-    color: var(--pink-menu);
+    color: var(--myvar-menu-color);
     font-size: 2rem;
     display: block;
     margin: 1.5rem 0;
     position: relative;
     transition: color 0.1s;
-    border: 2px solid var(--pink-menu);
+    border: 2px solid var(--myvar-menu-color);
     width: 320px;
 }
 
@@ -157,15 +235,15 @@ body.in-options #disc-slices {
 .disc-back-btn {
     position: fixed;
     bottom: 36px;
-    left: calc(50% + 145px);
+    right: 20px;
     padding: 14px 28px 14px 36px;
-    background: linear-gradient(135deg, #e04f5f, #b83242);
-    color: #fff;
+    background: linear-gradient(135deg, var(--myvar-back-btn-start), var(--myvar-back-btn-end));
+    color: var(--myvar-text-light);
     font-size: 1.3rem;
     font-weight: 700;
     text-decoration: none;
-    border-radius: 0 999px 999px 0;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    border-radius: 999px 999px 0 0;
+    box-shadow: 0 8px 24px var(--myvar-shadow-soft);
     z-index: 29;
     pointer-events: none;
     opacity: 0;
@@ -211,7 +289,6 @@ body.in-options #main {
 .options-title {
     margin-bottom: 1.8rem;
     letter-spacing: 2px;
-    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
 }
 
 .options-turntables {
@@ -233,7 +310,7 @@ body.in-options #main {
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--myvar-disc-label);
 }
 
 /* Rotary Disc Shell */
@@ -246,16 +323,16 @@ body.in-options #main {
     user-select: none;
     touch-action: none;
     box-shadow:
-        0 14px 30px rgba(0, 0, 0, 0.65),
-        inset 0 0 0 3px rgba(255, 255, 255, 0.14);
+        0 14px 30px var(--myvar-shadow-soft),
+        inset 0 0 0 3px var(--myvar-disc-rim);
     transition: box-shadow 0.2s ease;
 }
 
 .rotary-disc:active {
     cursor: grabbing;
     box-shadow:
-        0 18px 36px rgba(0, 0, 0, 0.8),
-        inset 0 0 0 3px rgba(255, 255, 255, 0.3);
+        0 18px 36px var(--myvar-shadow-heavy),
+        inset 0 0 0 3px var(--myvar-disc-rim-active);
 }
 
 /* Spinning Platter */
@@ -266,14 +343,14 @@ body.in-options #main {
     background:
         conic-gradient(
             from 35deg,
-            rgba(255, 255, 255, 0.16) 0deg,
-            rgba(255, 255, 255, 0.02) 55deg,
-            rgba(0, 0, 0, 0.25) 140deg,
-            rgba(255, 255, 255, 0.14) 215deg,
-            rgba(0, 0, 0, 0.25) 310deg,
-            rgba(255, 255, 255, 0.16) 360deg
+            var(--myvar-glass-light) 0deg,
+            var(--myvar-glass-faint) 55deg,
+            var(--myvar-glass-dark) 140deg,
+            var(--myvar-glass-light) 215deg,
+            var(--myvar-glass-dark) 310deg,
+            var(--myvar-glass-light) 360deg
         ),
-        radial-gradient(circle, #252f54 0%, #11162b 100%);
+        radial-gradient(circle, var(--myvar-disc-inner) 0%, var(--myvar-disc-outer) 100%);
     will-change: transform;
 }
 
@@ -286,7 +363,7 @@ body.in-options #main {
         circle,
         transparent 0px,
         transparent 5px,
-        rgba(255, 255, 255, 0.06) 6px,
+        var(--myvar-disc-groove) 6px,
         transparent 7px
     );
     pointer-events: none;
@@ -301,8 +378,8 @@ body.in-options #main {
     height: 22px;
     transform: translateX(-50%);
     border-radius: 999px;
-    background: #ffbe0b;
-    box-shadow: 0 0 10px rgba(255, 190, 11, 0.85);
+    background: var(--myvar-disc-tick);
+    box-shadow: 0 0 10px var(--myvar-disc-tick-glow);
 }
 
 /* Stationary Center Hub with Percentage and Track Name */
@@ -314,9 +391,9 @@ body.in-options #main {
     height: 44%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #2c3863, #151b33);
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6), 0 3px 10px rgba(0, 0, 0, 0.5);
+    background: radial-gradient(circle at 30% 30%, var(--myvar-hub-inner), var(--myvar-hub-outer));
+    border: 2px solid var(--myvar-disc-border);
+    box-shadow: inset 0 2px 6px var(--myvar-shadow-soft), 0 3px 10px var(--myvar-shadow-soft);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -329,7 +406,7 @@ body.in-options #main {
     font-family: 'Caveat', cursive;
     font-size: 1.55rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--myvar-text-light);
     line-height: 1.05;
 }
 
@@ -351,8 +428,8 @@ body.in-options #main {
     height: 8px;
     margin-left: -4px;
     border-radius: 50%;
-    background: #3a86ff;
-    box-shadow: 0 0 8px #3a86ff;
+    background: var(--myvar-disc-marker);
+    box-shadow: 0 0 8px var(--myvar-disc-marker);
     transform-origin: 4px calc(clamp(145px, 17vw, 195px) / 2 - 8px);
 }
 
@@ -373,9 +450,9 @@ body.in-options #main {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #d8dee9, #5e6885);
-    border: 2px solid #0b1020;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    background: radial-gradient(circle at 35% 35%, var(--myvar-tonearm-base-1), var(--myvar-tonearm-base-2));
+    border: 2px solid var(--myvar-tonearm-rim);
+    box-shadow: 0 4px 10px var(--myvar-shadow-soft);
 }
 
 .tonearm-arm {
@@ -384,11 +461,11 @@ body.in-options #main {
     right: 14px;
     width: 5px;
     height: 68px;
-    background: linear-gradient(90deg, #e5e9f0, #8892b0);
+    background: linear-gradient(90deg, var(--myvar-tonearm-arm-1), var(--myvar-tonearm-arm-2));
     border-radius: 4px;
     transform-origin: top center;
     transform: rotate(28deg);
-    box-shadow: -3px 4px 8px rgba(0, 0, 0, 0.5);
+    box-shadow: -3px 4px 8px var(--myvar-shadow-soft);
 }
 
 .tonearm-needle {
@@ -397,10 +474,10 @@ body.in-options #main {
     left: 16px;
     width: 12px;
     height: 18px;
-    background: #ff5e5b;
+    background: var(--myvar-tonearm-needle);
     border-radius: 3px;
     transform: rotate(28deg);
-    box-shadow: 0 0 10px rgba(255, 94, 91, 0.85);
+    box-shadow: 0 0 10px var(--myvar-tonearm-glow);
 }
 
 #disc-svg {
@@ -415,7 +492,7 @@ body.in-options #main {
 }
 
 .disc-slice-path {
-    stroke: rgba(11, 16, 32, 0.45);
+    stroke: var(--myvar-slice-stroke);
     stroke-width: 1;
     transition: filter 0.2s ease;
 }
@@ -427,25 +504,26 @@ body.in-options #main {
 /* Tactile Vinyl / CD Details */
 .disc-groove {
     fill: none;
-    stroke: rgba(154, 146, 146, 0.08);
+    stroke: var(--myvar-slice-groove);
     stroke-width: 1;
 }
 
 .disc-hub-band {
     fill: none;
-    stroke: rgba(255, 255, 255, 0.14);
+    stroke: var(--myvar-hub-band);
     stroke-width: 24; 
+    opacity: 60%; /*@cane, ak turunin opacity nya */
 }
 
 .disc-inner-rim {
     fill: none;
-    stroke: rgba(255, 255, 255, 0.45);
+    stroke: var(--myvar-inner-rim);
     stroke-width: 2;
 }
 
 /* the text inside the disc */
 .disc-label {
-    fill: #ffffff;
+    fill: var(--myvar-text-light);
     
     font-weight: 200;
     font-size: 18px;
@@ -454,7 +532,7 @@ body.in-options #main {
     dominant-baseline: middle;
     pointer-events: none;
     user-select: none;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+    text-shadow: 0 2px 6px var(--myvar-shadow-heavy);
     transition: opacity 0.18s ease, font-size 0.18s ease;
 }
 .disc-slice-group,
@@ -485,8 +563,8 @@ body.in-options #main {
     width: 100%;
     overflow: hidden;
     padding: 8px 0;
-    background-color: var(--cyan-bg);
-    box-shadow: 0px 0px 80px var(--cyan-bg);
+    background-color: var(--myvar-secondary-light);
+    box-shadow: 0px 0px 80px var(--myvar-secondary-light);
     opacity: 0.85;
     z-index: 6;
     pointer-events: none;
@@ -506,7 +584,7 @@ body.in-options #main {
 
 .footer-text {
     font-size: 1.05rem;
-    color: var(--panel-text);
+    color: var(--myvar-text-dark);
     white-space: nowrap;
     padding-right: 3rem;
 }
@@ -526,7 +604,7 @@ body.in-options #main {
     position: fixed;
     inset: 0;
     z-index: 1;
-    background-color: var(--story-bg-fallback);
+    background-color: var(--myvar-story-bg);
     background-image: var(--scene-bg, url('images/dokidoki.webp'));
     background-size: cover;
     background-position: center;
@@ -541,7 +619,7 @@ body:has(.in-adventure:target) .story-background {
     content: "";
     position: absolute;
     inset: 0;
-    background-color: var(--dim-overlay);
+    background-color: var(--myvar-dim-overlay);
     opacity: 0;
     z-index: 2;
     transition: opacity 0.25s ease;
@@ -588,31 +666,31 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     z-index: 30;
     border-radius: 40px;
     text-decoration: none;
-    background-color: var(--cyan-bg);
-    color: var(--pink-accent);
-    border: 3px solid var(--pink-accent);
+    background-color: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
+    border: 3px solid var(--myvar-accent-color);
     padding: 8px 16px;
     font-weight: bold;
     font-size: 1.1rem;
-    box-shadow: 2px 1px 0px var(--pink-accent);
+    box-shadow: 2px 1px 0px var(--myvar-shadow-color);
     transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .vn-skip:hover {
-    background-color: var(--pink-accent);
-    color: var(--white-pure);
+    background-color: var(--myvar-accent-color);
+    color: var(--myvar-text-light);
     transform: translateY(-4px);
-    box-shadow: 2px 1px 5px var(--pink-accent);
+    box-shadow: 2px 1px 5px var(--myvar-shadow-color);
 }
 */
 
 /* kartuomb */
 
 .paper-card {
-    --paper: #f4f0e4;
-    --ink: #686658;
-    --border: #8e8978;
-    --frame: #c9ad8d;
+    --paper: var(--myvar-paper-bg);
+    --ink: var(--myvar-paper-ink);
+    --border: var(--myvar-paper-border);
+    --frame: var(--myvar-paper-frame);
 
     position: fixed;
     top: 40%;
@@ -637,8 +715,8 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 
     border: 2px solid var(--border);
     box-shadow:
-        3px 3px 0 rgba(100, 95, 80, 0.15),
-        7px 7px 0 rgba(100, 95, 80, 0.05);
+        3px 3px 0 var(--myvar-paper-shadow-1),
+        7px 7px 0 var(--myvar-paper-shadow-2);
 
     font-family: "Caveat", cursive;
     font-weight: normal;
@@ -658,7 +736,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
             0deg,
             transparent,
             transparent 3px,
-            rgba(100, 90, 70, 0.025) 4px
+            var(--myvar-paper-grain) 4px
         );
 
     opacity: 0.7;
@@ -670,7 +748,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     position: absolute;
     inset: 5px;
 
-    border: 1px solid rgba(120, 112, 95, 0.35);
+    border: 1px solid var(--myvar-paper-inner);
     transform: rotate(-0.15deg);
 
     pointer-events: none;
@@ -739,9 +817,9 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 .paper-photo {
     position: relative;
 
-    background: #e5d5bd;
+    background: var(--myvar-paper-photo);
     border: 6px solid var(--frame);
-    outline: 1px solid #a58d72;
+    outline: 1px solid var(--myvar-paper-outline);
 
     aspect-ratio: 3 / 4;
 
@@ -751,7 +829,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     justify-content: center;
 
     transform: rotate(-1.5deg);
-    box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.12);
+    box-shadow: 2px 3px 3px var(--myvar-paper-shadow-1);
 }
 
 .paper-photo img {
@@ -802,7 +880,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     padding: 3px 2px;
 
     border: none;
-    border-bottom: 1px solid rgba(110, 105, 90, 0.3);
+    border-bottom: 1px solid var(--myvar-paper-line);
     border-radius: 0;
 
     background: transparent;
@@ -814,7 +892,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 }
 
 .paper-field input::placeholder {
-    color: rgba(110, 105, 90, 0.4);
+    color: var(--myvar-paper-placeholder);
 }
 
 .paper-field input:focus {
@@ -830,7 +908,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     right: 9px;
 
     font-size: 40px;
-    color: #7b9eaf;
+    color: var(--myvar-paper-flower);
 
     transform: rotate(18deg);
 
@@ -851,7 +929,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     background: transparent;
     border: none;
 
-    color: rgb(32, 32, 32);
+    color: var(--myvar-paper-close);
 
     font-family: inherit;
     font-size: 1.8rem; /* Increase or decrease this to resize the text */
@@ -866,7 +944,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 }
 
 #paper-close:hover {
-    color: var(--pink-accent);
+    color: var(--myvar-secondary-color);
     opacity: 100%;
     transform: translateX(-50%) translateY(-2px);
 }
@@ -899,7 +977,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 .thumbsup-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.65);
+    background: var(--myvar-modal-overlay);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -913,14 +991,14 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 /* da box */
 .thumbsup-card {
     position: relative;
-    background: var(--cyan-bg);             
-    color: #2b2b2b;     /* text color */
+    background: var(--myvar-popup-bg);             
+    color: var(--myvar-text-dark);     /* text color */
     font-size: 1.35rem;
-    border: 3px solid #2b2b2b;  
+    border: 3px solid var(--myvar-popup-border);  
     border-radius: 16px;              
     padding: 1.5rem 2rem;
     width: min(90vw, 350px);
-    box-shadow: 6px 6px 0px var(--pink-shadow);  
+    box-shadow: 6px 6px 0px var(--myvar-shadow-color);  
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -933,7 +1011,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     right: 12px;
     background: transparent;
     border: none;
-    color: #aaa;
+    color: var(--myvar-popup-close);
     font-size: 1.1rem;
     cursor: pointer;
 }
@@ -943,7 +1021,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     height: 165px;
     border-radius: 10px;
     overflow: hidden;
-    background: #000;
+    background: var(--myvar-black);
 }
 
 #thumbsup-video {
@@ -973,11 +1051,11 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 }
 
 .thumbsup-ring-bg {
-    stroke: rgba(255, 255, 255, 0.15);
+    stroke: var(--myvar-ring-track);
 }
 
 .thumbsup-ring-fill {
-    stroke: var(--pink-accent);
+    stroke: var(--myvar-accent-color);
     stroke-linecap: round;
     stroke-dasharray: 163.36;
     stroke-dashoffset: 163.36;
@@ -998,7 +1076,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 #black-fade-overlay {
     position: fixed;
     inset: 0;
-    background: #000;
+    background: var(--myvar-black);
     opacity: 0;
     pointer-events: none;
     z-index: 950;
@@ -1022,11 +1100,11 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     z-index: 90;
     width: min(88vw, 340px);
     padding: 12px 16px;
-    background-color: var(--panel-bg);
-    color: var(--pink-accent);
-    border: 4px solid var(--pink-accent);
+    background-color: var(--myvar-panel-bg);
+    color: var(--myvar-accent-color);
+    border: 4px solid var(--myvar-accent-color);
     border-radius: 12px;
-    box-shadow: 6px 6px 0px var(--pink-accent);
+    box-shadow: 6px 6px 0px var(--myvar-shadow-color);
     font-weight: bold;
     pointer-events: none;
 
@@ -1055,15 +1133,15 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 }
 
 #affection-delta {
-    color: var(--text-cyan);
+    color: var(--myvar-secondary-color);
     margin-left: 4px;
 }
 
 .affection-track {
     width: 100%;
     height: 16px;
-    background-color: var(--cyan-bg);
-    border: 3px solid var(--pink-accent);
+    background-color: var(--myvar-secondary-light);
+    border: 3px solid var(--myvar-accent-color);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -1071,7 +1149,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 .affection-fill {
     width: 0%;
     height: 100%;
-    background-color: var(--pink-accent);
+    background-color: var(--myvar-accent-color);
     transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1086,17 +1164,17 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 
 /* locked dialogue when affection too low lols */
 .vn-choice-btn.locked {
-    background-color: #d8d8d8;
-    color: #666666;
-    border-color: #888888;
-    box-shadow: 5px 5px 0px #888888;
+    background-color: var(--myvar-locked-bg);
+    color: var(--myvar-locked-text);
+    border-color: var(--myvar-locked-border);
+    box-shadow: 5px 5px 0px var(--myvar-locked-border);
     cursor: not-allowed;
     opacity: 0.8;
 }
 
 .vn-choice-btn.locked:hover {
-    background-color: #d8d8d8;
-    color: #666666;
+    background-color: var(--myvar-locked-bg);
+    color: var(--myvar-locked-text);
     transform: none;
 }
 /* affection bar ends */
@@ -1132,11 +1210,11 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     margin-bottom: 35px;
     padding: 32px 30px 25px 30px;
 
-    background-color: var(--dialogue-bg);
-    color: var(--dialogue-text);
-    border: 4px solid var(--pink-accent);
+    background-color: var(--myvar-dialogue-bg);
+    color: var(--myvar-dialogue-text);
+    border: 4px solid var(--myvar-accent-color);
     border-radius: 12px;
-    box-shadow: 8px 8px 0px var(--pink-accent);
+    box-shadow: 8px 8px 0px var(--myvar-shadow-color);
 }
 
 /* dialogue box name tag */
@@ -1144,14 +1222,14 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     position: absolute;
     top: -22px;
     left: 25px;
-    background-color: var(--cyan-bg);
-    color: var(--pink-accent);
-    border: 3px solid var(--pink-accent);
+    background-color: var(--myvar-secondary-light);
+    color: var(--myvar-text-dark);
+    border: 3px solid var(--myvar-accent-color);
     border-radius: 8px;
     padding: 4px 18px;
     font-size: 1.3rem;
     font-weight: bold;
-    box-shadow: 3px 3px 0px var(--pink-accent);
+    box-shadow: 3px 3px 0px var(--myvar-shadow-color);
 }
 
 .vn-text {
@@ -1165,7 +1243,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     position: absolute;
     bottom: 12px;
     right: 20px;
-    color: var(--pink-accent);
+    color: var(--myvar-accent-color);
     font-size: 1.2rem;
     animation: bounceArrow 0.8s infinite alternate;
 }
@@ -1195,11 +1273,11 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 .vn-choice-btn {
     width: 100%;
     padding: 14px 24px;
-    background-color: var(--cyan-bg);
-    color: var(--pink-accent);
-    border: 3px solid var(--pink-accent);
+    background-color: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
+    border: 3px solid var(--myvar-accent-color);
     border-radius: 12px;
-    box-shadow: 5px 5px 0px var(--pink-accent);
+    box-shadow: 5px 5px 0px var(--myvar-shadow-color);
     font-family: inherit;
     font-size: 1.2rem;
     font-weight: bold;
@@ -1208,8 +1286,8 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 }
 
 .vn-choice-btn:hover {
-    background-color: var(--pink-accent);
-    color: var(--white-pure);
+    background-color: var(--myvar-accent-color);
+    color: var(--myvar-text-light);
     transform: translateY(-3px);
 }
 
@@ -1219,14 +1297,14 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 .select-topic-list a{
     padding: 10px 2px;
     text-decoration: none;
-    background-color: var(--pink-menu);
-    color: var(--white);
+    background-color: var(--myvar-menu-bg);
+    color: var(--myvar-text-light);
     font-size: 2rem;
     display: block;
     margin: 1rem 0;
     position: relative;
     transition: color 0.1s;
-    border: 3px solid var(--text-cyan);
+    border: 3px solid var(--myvar-accent-color);
     border-radius: 15px;
 }
 
@@ -1239,8 +1317,8 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     margin: 20px 0;
 }
 
-.select-topic-list a:hover {background-color: var(--white);
-    color:var(--pink-shadow)
+.select-topic-list a:hover {background-color: var(--myvar-panel-bg);
+    color: var(--myvar-accent-color);
 }
 
 
@@ -1262,7 +1340,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 
 .omb-title {
     font-size: 3rem;
-    text-shadow: 2px 2px 1px var(--pink-shadow);
+    text-shadow: 2px 2px 1px var(--myvar-shadow-color);
 }
 
 /* Pinned top bar */
@@ -1287,10 +1365,10 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     padding: 28px 32px;
     overflow-y: auto;
     
-    background-color: var(--panel-bg);
-    color: var(--panel-text);
+    background-color: var(--myvar-panel-bg);
+    color: var(--myvar-panel-text);
    
-    box-shadow: 4px 4px 0px var(--pink-accent);
+    box-shadow: 4px 4px 0px var(--myvar-shadow-color);
     font-weight: bold;
 
     animation: ombCard 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1317,19 +1395,19 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 .omb-navigation a {
 
     text-decoration: none;
-    background-color: var(--cyan-bg);
-    color: var(--pink-accent);
-    border: 3px solid var(--pink-accent);
+    background-color: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
+    border: 3px solid var(--myvar-accent-color);
     padding: 10px 20px;
     font-size: 1.2rem;
     font-weight: bold;
-    box-shadow: 4px 4px 0px var(--pink-accent);
+    box-shadow: 4px 4px 0px var(--myvar-shadow-color);
     display: block;
 }
 
 .omb-navigation a:hover {
-    background-color: var(--pink-accent);
-    color: var(--white-pure);
+    background-color: var(--myvar-accent-color);
+    color: var(--myvar-text-light);
 }
 
 
@@ -1340,11 +1418,11 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     right: 20px;
     z-index: 95;
     width: 240px;
-    background-color: var(--panel-bg);
-    color: var(--panel-text);
-    border: 4px solid var(--pink-accent);
+    background-color: var(--myvar-panel-bg);
+    color: var(--myvar-panel-text);
+    border: 4px solid var(--myvar-accent-color);
     border-radius: 12px;
-    box-shadow: 6px 6px 0px var(--pink-accent);
+    box-shadow: 6px 6px 0px var(--myvar-shadow-color);
     overflow: hidden;
     font-size: 0.85rem;
     font-weight: bold;
@@ -1359,15 +1437,15 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     justify-content: space-between;
     align-items: center;
     padding: 6px 10px;
-    background-color: var(--cyan-bg);
-    color: var(--pink-accent);
-    border-bottom: 3px solid var(--pink-accent);
+    background-color: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
+    border-bottom: 3px solid var(--myvar-accent-color);
 }
 
 .sign-cam-header button {
     background: transparent;
     border: none;
-    color: var(--pink-accent);
+    color: var(--myvar-accent-color);
     font-weight: bold;
     font-size: 1rem;
     cursor: pointer;
@@ -1377,7 +1455,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     position: relative;
     width: 100%;
     height: 150px;
-    background: #000000;
+    background: var(--myvar-black);
 }
 
 #sign-video {
@@ -1392,9 +1470,9 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     bottom: 6px;
     left: 6px;
     padding: 3px 8px;
-    background-color: rgba(0, 0, 0, 0.75);
-    color: #7df9ff;
-    border: 1px solid var(--pink-accent);
+    background-color: var(--myvar-shadow-heavy);
+    color: var(--myvar-badge-text);
+    border: 1px solid var(--myvar-secondary-color);
     border-radius: 6px;
     font-size: 0.8rem;
 }
@@ -1402,21 +1480,21 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 .sign-prompt-box {
     padding: 8px 10px;
     text-align: center;
-    color: var(--pink-accent);
-    background-color: var(--panel-bg);
+    color: var(--myvar-accent-color);
+    background-color: var(--myvar-panel-bg);
 }
 
 .sign-progress-track {
     width: 100%;
     height: 10px;
-    background-color: var(--cyan-bg);
-    border-top: 2px solid var(--pink-accent);
+    background-color: var(--myvar-secondary-light);
+    border-top: 2px solid var(--myvar-accent-color);
 }
 
 .sign-progress-fill {
     width: 0%;
     height: 100%;
-    background-color: var(--pink-accent);
+    background-color: var(--myvar-accent-color);
     transition: width 0.08s linear;
 }
 /* Camera end */
@@ -1446,9 +1524,9 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 /* acc button */
 .acc-trigger {
     /* nanti ganti custom image */
-    background-color: var(--cyan-bg);
-    color: var(--pink-accent);
-    border: 3px solid var(--pink-accent);
+    background-color: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
+    border: 2px solid var(--myvar-accent-color);
     border-radius: 40px;
     padding: 9px 16px;
     font-size: 1rem;
@@ -1456,15 +1534,19 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     cursor: pointer;
     user-select: none;
     transition: transform 0.15s ease, background-color 0.15s ease;
-    box-shadow:2px 1px 0px var(--pink-accent); 
+    
+    /*
+    box-shadow: 2px 1px 0px var(--myvar-shadow-color);
+    
+    
+    */
 }
 
 /* acc button hover state */
 .acc-trigger:hover {
-    background-color: var(--pink-accent);
-    color: var(--acc-hover-text);
-    transform: translateY(-4px);
-    box-shadow: 2px 1px 5px var(--pink-accent); /*slight glow*/
+    
+    transform: translateX(3px);
+    box-shadow: -0.6px 0px 1px var(--myvar-shadow-color); /*slight glow*/
 }
 
 /* pop up panel */
@@ -1486,13 +1568,12 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     display: flex;
     align-items: center;
     gap:10px;
-    min-width: 162px;
+    min-width: 130px;
     padding: 7px 16px;
-    background-color: var(--panel-bg);
-    color: var(--panel-text);
-    border: 3px solid var(--pink-accent);
+    background-color: var(--myvar-panel-bg);
+    color: var(--myvar-panel-text);
+    border: 2px solid var(--myvar-accent-color);
     border-radius: 40px;
-    box-shadow: 2px 1px 0px var(--pink-accent);
     font-size: 1rem;
     font-weight: bold;
     text-decoration: none;
@@ -1508,8 +1589,8 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 }
 
 .acc-item:hover {
-    background-color: var(--cyan-bg);
-    color: var(--pink-accent);
+    background-color: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
 
 }
 
@@ -1528,7 +1609,7 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 .acc-option input {
     width: 18px;
     height: 18px;
-    accent-color: var(--pink-accent);
+    accent-color: var(--myvar-accent-color);
     cursor: pointer;
 }
 
@@ -1542,25 +1623,98 @@ body:has(#opt-1:checked) {
 
 /* effect 2 */
 body:has(#opt-2:checked) {
-    color: var(--white-pure);
+    color: var(--myvar-text-light);
 }
 
 /* effect 3 */
 body:has(#opt-3:checked) {
-    --bg-color: #161320;
-    --bg-grad-start: #231d33;
-    --bg-grad-end: #100d18;
-    --text-cyan: #7df9ff;
-    --pink-shadow: #ff26d0;
-    --pink-menu: #ff55cc;
-    --pink-accent: #ff4da6;
-    --cyan-bg: #1e2a38;
-    --dialogue-bg: rgba(24, 20, 36, 0.94);
-    --dialogue-text: #f2f2f2;
-    --panel-bg: #1a1626;
-    --panel-text: #f0f0f0;
-    --story-bg-fallback: #1a1626;
-    --dim-overlay: rgba(0, 0, 0, 0.65);
+    /* dark mode 60 30 10 colors */
+    --myvar-main-color: #11162b;
+    --myvar-bg-grad-start: #182036;
+    --myvar-bg-grad-end: #0b1020;
+    --myvar-secondary-color: #38c3f2;
+    --myvar-secondary-light: #1e354d;
+    --myvar-accent-color: #ffd43b;
+    --myvar-accent-soft: #f2d061;
+
+    /* dark mode text & shadow */
+    --myvar-text-color: #38c3f2;
+    --myvar-text-dark: #7df9ff;
+    --myvar-text-light: #ffffff;
+    --myvar-hover-text: #11162b;
+    --myvar-shadow-color: #0b1020;
+    --myvar-shadow-soft: rgba(0, 0, 0, 0.7);
+    --myvar-shadow-heavy: rgba(0, 0, 0, 0.9);
+
+    /* dark mode menu & panel */
+    --myvar-menu-color: #ffd43b;
+    --myvar-menu-bg: #1e354d;
+    --myvar-panel-bg: #182036;
+    --myvar-panel-text: #f0f4f8;
+    --myvar-dialogue-bg: rgba(24, 32, 54, 0.94);
+    --myvar-dialogue-text: #f0f4f8;
+    --myvar-story-bg: #11162b;
+    --myvar-dim-overlay: rgba(0, 0, 0, 0.65);
+    --myvar-modal-overlay: rgba(0, 0, 0, 0.8);
+    --myvar-black: #000000;
+
+    /* dark mode locked buttons */
+    --myvar-locked-bg: #22293d;
+    --myvar-locked-text: #7e88a3;
+    --myvar-locked-border: #3c4663;
+
+    /* dark mode popup & camera */
+    --myvar-popup-bg: #182036;
+    --myvar-popup-border: #ffd43b;
+    --myvar-popup-close: #cccccc;
+    --myvar-ring-track: rgba(255, 255, 255, 0.15);
+    --myvar-badge-text: #7df9ff;
+
+    /* dark mode disc & turntable */
+    --myvar-disc-label: rgba(240, 244, 248, 0.92);
+    --myvar-disc-inner: #1c243d;
+    --myvar-disc-outer: #0b0f1c;
+    --myvar-hub-inner: #253052;
+    --myvar-hub-outer: #101526;
+    --myvar-disc-border: rgba(255, 212, 59, 0.45);
+    --myvar-disc-rim: rgba(255, 255, 255, 0.1);
+    --myvar-disc-rim-active: rgba(255, 212, 59, 0.45);
+    --myvar-disc-groove: rgba(255, 255, 255, 0.05);
+    --myvar-disc-tick: #ffd43b;
+    --myvar-disc-tick-glow: rgba(255, 212, 59, 0.85);
+    --myvar-disc-marker: #38c3f2;
+    --myvar-slice-stroke: rgba(8, 11, 22, 0.65);
+    --myvar-slice-groove: rgba(255, 255, 255, 0.06);
+    --myvar-hub-band: rgba(255, 255, 255, 0.1);
+    --myvar-inner-rim: rgba(255, 212, 59, 0.45);
+    --myvar-back-btn-start: #253052;
+    --myvar-back-btn-end: #101526;
+    --myvar-glass-light: rgba(255, 255, 255, 0.1);
+    --myvar-glass-faint: rgba(255, 255, 255, 0.01);
+    --myvar-glass-dark: rgba(0, 0, 0, 0.4);
+    --myvar-tonearm-base-1: #9aa5c4;
+    --myvar-tonearm-base-2: #3c4663;
+    --myvar-tonearm-rim: #0b0f1c;
+    --myvar-tonearm-arm-1: #c2cbe0;
+    --myvar-tonearm-arm-2: #5e6885;
+    --myvar-tonearm-needle: #ffd43b;
+    --myvar-tonearm-glow: rgba(255, 212, 59, 0.85);
+
+    /* dark mode kartu omb */
+    --myvar-paper-bg: #22293d;
+    --myvar-paper-ink: #e0d8c8;
+    --myvar-paper-border: #5e6885;
+    --myvar-paper-frame: #8a7360;
+    --myvar-paper-photo: #2e3752;
+    --myvar-paper-outline: #5e4f42;
+    --myvar-paper-flower: #7df9ff;
+    --myvar-paper-close: #e0d8c8;
+    --myvar-paper-line: rgba(224, 216, 200, 0.3);
+    --myvar-paper-placeholder: rgba(224, 216, 200, 0.4);
+    --myvar-paper-grain: rgba(255, 255, 255, 0.02);
+    --myvar-paper-inner: rgba(224, 216, 200, 0.25);
+    --myvar-paper-shadow-1: rgba(0, 0, 0, 0.35);
+    --myvar-paper-shadow-2: rgba(0, 0, 0, 0.2);
 }
 /* accesibility end */
 
@@ -1574,8 +1728,8 @@ body:has(#opt-3:checked) {
     width: 320px;
     margin: 1.5rem 0;
     padding: 12px 16px;
-    border: 2px solid var(--pink-menu);
-    color: var(--pink-menu);
+    border: 2px solid var(--myvar-menu-color);
+    color: var(--myvar-menu-color);
     font-size: 1.5rem;
     font-weight: bold;
 }
@@ -1585,8 +1739,8 @@ body:has(#opt-3:checked) {
     appearance: none;
     width: 100%;
     height: 10px;
-    background: var(--cyan-bg);
-    border: 2px solid var(--pink-accent);
+    background: var(--myvar-secondary-light);
+    border: 2px solid var(--myvar-accent-color);
     outline: none;
     cursor: pointer;
 }
@@ -1596,16 +1750,16 @@ body:has(#opt-3:checked) {
     appearance: none;
     width: 20px;
     height: 20px;
-    background: var(--pink-accent);
-    border: 2px solid var(--white-pure);
+    background: var(--myvar-accent-color);
+    border: 2px solid var(--myvar-text-light);
     cursor: pointer;
 }
 
 .audio-control input[type="range"]::-moz-range-thumb {
     width: 20px;
     height: 20px;
-    background: var(--pink-accent);
-    border: 2px solid var(--white-pure);
+    background: var(--myvar-accent-color);
+    border: 2px solid var(--myvar-text-light);
     border-radius: 0;
     cursor: pointer;
 }

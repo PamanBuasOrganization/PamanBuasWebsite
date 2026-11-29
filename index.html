@@ -30,9 +30,9 @@
     <nav class="main-menu-disc" aria-label="Main Menu">
     <svg id="disc-svg" viewBox="-270 -270 540 540" role="group">
         <defs>
-            <!-- shadows @cello remove?-->
-            <filter id="disc-ambient-shadow" x="-25%" y="-25%" width="150%" height="150%">
-                <feDropShadow dx="6" dy="-4" stdDeviation="14" flood-color="#000" flood-opacity="0.65"/>
+            <!-- shadows @cello remove?--> <!-- gapapa bagus @cane -->
+            <filter id="disc-ambient-shadow" x="-25%" y="-25%" width="130%" height="150%">
+                <feDropShadow dx="6" dy="17" stdDeviation="11" flood-color="#000" flood-opacity="0.5"/>
             </filter>
 
             <filter id="wedge-pop-shadow" x="-25%" y="-25%" width="150%" height="150%">
@@ -69,9 +69,9 @@
             <circle cx="0" cy="0" r="194" class="disc-groove" />
             <circle cx="0" cy="0" r="216" class="disc-groove" />
 
-            <!-- Frosted inner clamping hub around the spindle hole -->
-            <circle cx="0" cy="0" r="102" class="disc-hub-band" />
-            <circle cx="0" cy="0" r="89" class="disc-inner-rim" />
+            <!-- Frosted inner clamping hub around the spindle hole, ak kecilin ya @cane -->
+            <circle cx="0" cy="0" r="92" class="disc-hub-band" />
+            <circle cx="0" cy="0" r="80" class="disc-inner-rim" />
         </g>
     </svg>
 
@@ -80,8 +80,78 @@
         <li><a href="#options" data-weight="1.0" data-color="#00bbfa">Options</a></li>
         <li><a href="#LearnMore" id="learnMoreButton" data-weight="1.0" data-color="#00bbfa">Learn More</a></li>
     </ul>
-</nav>
+</main>
 
+
+
+   <!-- OPTIONS MENU -->
+<main class="screen main-menu" id="options">
+    <h1 class="game-title options-title">OPTIONS</h1>
+
+    <!-- Center Rotary Turntable Discs -->
+    <div class="options-turntables">
+        <!-- Disc SFX Volume -->
+        <div class="rotary-unit">
+            <span class="rotary-label">SFX VOLUME</span>
+            <div class="rotary-disc" id="sfx-rotary" data-target="sfx-slider" role="slider" aria-label="SFX Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" tabindex="0">
+                <div class="rotary-platter">
+                    <div class="rotary-grooves"></div>
+                    <div class="rotary-tick"></div>
+                </div>
+                <div class="rotary-center-hub">
+                    <span id="sfx-value">100%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disc BGM Volume -->
+        <div class="rotary-unit">
+            <span class="rotary-label">BGM VOLUME</span>
+            <div class="rotary-disc" id="bgm-rotary" data-target="bgm-slider" role="slider" aria-label="BGM Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" tabindex="0">
+                <div class="rotary-platter">
+                    <div class="rotary-grooves"></div>
+                    <div class="rotary-tick"></div>
+                </div>
+                <div class="rotary-center-hub">
+                    <span id="bgm-value">100%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disc Track Selector with Tonearm Needle -->
+        <div class="rotary-unit">
+            <span class="rotary-label">SELECT TRACK</span>
+            <div class="track-turntable-wrap">
+                <!-- Tonearm Needle pointing onto the top-right of the disc -->
+                <div class="tonearm" aria-hidden="true">
+                    <div class="tonearm-base"></div>
+                    <div class="tonearm-arm"></div>
+                    <div class="tonearm-needle"></div>
+                </div>
+
+                <div class="rotary-disc track-disc" id="track-rotary" tabindex="0" aria-label="Spin to select track">
+                    <div class="rotary-platter">
+                        <div class="rotary-grooves"></div>
+                        <div class="track-markers" id="track-markers"></div>
+                    </div>
+                    <div class="rotary-center-hub track-hub">
+                        <span id="track-hub-name">Main theme</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden original controls so all existing JS event listeners & IDs still work -->
+    <div class="sr-only-links" aria-hidden="true">
+        <input type="range" id="sfx-slider" min="0" max="100" value="100">
+        <input type="range" id="bgm-slider" min="0" max="100" value="100">
+        <button type="button" id="bgm-switch">Track : Main theme</button>
+        <a href="#main" id="options-back-btn">Back</a>
+    </div>
+</main>
+
+    <!-- Footer -->
     <footer class="main-menu-footer">
         <div class="footer-marquee">
             <div class="footer-track">
@@ -90,7 +160,20 @@
             </div>
         </div>
     </footer>
-</main>
+
+
+    <!-- LEARN MORE -->
+    <main class="screen main-menu" id="LearnMore">
+        <h1 class="game-title">About Us</h1>
+
+        <nav class="main-menu-list">
+            <ul>
+                <li><a href="#" id="scareButton">awdawd</a></li>
+                <li><a href="#main">Back to Menu</a></li>
+            </ul>
+        </nav>
+    </main>
+
 
     <!-- Dialogue Overlay -->
     <section class="screen in-adventure vn-overlay" id="story">
@@ -160,84 +243,7 @@
         </nav>
     </main>
 
-   <!-- OPTIONS MENU -->
-<main class="screen main-menu" id="options">
-    <h1 class="game-title options-title">OPTIONS</h1>
 
-    <!-- Center Rotary Turntable Discs -->
-    <div class="options-turntables">
-        <!-- Disc SFX Volume -->
-        <div class="rotary-unit">
-            <span class="rotary-label">SFX VOLUME</span>
-            <div class="rotary-disc" id="sfx-rotary" data-target="sfx-slider" role="slider" aria-label="SFX Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" tabindex="0">
-                <div class="rotary-platter">
-                    <div class="rotary-grooves"></div>
-                    <div class="rotary-tick"></div>
-                </div>
-                <div class="rotary-center-hub">
-                    <span id="sfx-value">100%</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Disc BGM Volume -->
-        <div class="rotary-unit">
-            <span class="rotary-label">BGM VOLUME</span>
-            <div class="rotary-disc" id="bgm-rotary" data-target="bgm-slider" role="slider" aria-label="BGM Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" tabindex="0">
-                <div class="rotary-platter">
-                    <div class="rotary-grooves"></div>
-                    <div class="rotary-tick"></div>
-                </div>
-                <div class="rotary-center-hub">
-                    <span id="bgm-value">100%</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Disc Track Selector with Tonearm Needle -->
-        <div class="rotary-unit">
-            <span class="rotary-label">SELECT TRACK</span>
-            <div class="track-turntable-wrap">
-                <!-- Tonearm Needle pointing onto the top-right of the disc -->
-                <div class="tonearm" aria-hidden="true">
-                    <div class="tonearm-base"></div>
-                    <div class="tonearm-arm"></div>
-                    <div class="tonearm-needle"></div>
-                </div>
-
-                <div class="rotary-disc track-disc" id="track-rotary" tabindex="0" aria-label="Spin to select track">
-                    <div class="rotary-platter">
-                        <div class="rotary-grooves"></div>
-                        <div class="track-markers" id="track-markers"></div>
-                    </div>
-                    <div class="rotary-center-hub track-hub">
-                        <span id="track-hub-name">Main theme</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Hidden original controls so all existing JS event listeners & IDs still work -->
-    <div class="sr-only-links" aria-hidden="true">
-        <input type="range" id="sfx-slider" min="0" max="100" value="100">
-        <input type="range" id="bgm-slider" min="0" max="100" value="100">
-        <button type="button" id="bgm-switch">Track : Main theme</button>
-        <a href="#main" id="options-back-btn">Back</a>
-    </div>
-</main>
-
-    <!-- LEARN MORE -->
-    <main class="screen main-menu" id="LearnMore">
-        <h1 class="game-title">About Us</h1>
-
-        <nav class="main-menu-list">
-            <ul>
-                <li><a href="#" id="scareButton">awdawd</a></li>
-                <li><a href="#main">Back to Menu</a></li>
-            </ul>
-        </nav>
-    </main>
 
     <!-- accessibility widget -->
     <aside class="acc-widget" aria-label="Accessibility Options">
@@ -2148,12 +2154,15 @@ window.addEventListener("hashchange", function() {
     })();
 
     window.SignManager = SignManager;
+//CAMERA ENDS
 
-    //disc menu start
+
+
+//DISC MENU START
 document.addEventListener("DOMContentLoaded", () => {
     const svgNS = "http://www.w3.org/2000/svg";
     const slicesContainer = document.getElementById("disc-slices");
-    const linkEls = Array.from(document.querySelectorAll(".sr-only-links a"));
+    const linkEls = Array.from(document.querySelectorAll(".main-menu-disc .sr-only-links a")); /* removed bugged back button appearing */
 
     if (!slicesContainer || linkEls.length === 0) return;
 
@@ -2328,17 +2337,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     animate();
 });
+
+
+
 document.addEventListener("DOMContentLoaded", () => {
     // Inject the "Back to Menu" tab that slides in from the right alongside the centered disc
     const backBtn = document.createElement("a");
+
     backBtn.href = "#main";
     backBtn.className = "disc-back-btn";
-    backBtn.textContent = "← Back to Menu";
+    backBtn.textContent = "Go back ;)";
     document.body.appendChild(backBtn);
 
+    // where the button appears
     function syncScreenState() {
         const isOptions = window.location.hash === "#options";
         document.body.classList.toggle("in-options", isOptions);
+        
+        const isLearnMore = window.location.hash === "#LearnMore";
+        document.body.classList.toggle("in-learnmore", isLearnMore);
     }
 
     window.addEventListener("hashchange", syncScreenState);

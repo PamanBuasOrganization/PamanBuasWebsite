@@ -246,7 +246,6 @@ body.in-learnmore #disc-slices {
     font-weight: 700;
     text-decoration: none;
     border-radius: 999px 999px 0 0;
-    box-shadow: 0 8px 24px var(--myvar-shadow-soft);
     z-index: 29;
     pointer-events: none;
     opacity: 0;

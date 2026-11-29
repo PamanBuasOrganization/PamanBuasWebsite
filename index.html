@@ -78,7 +78,7 @@
     <ul class="sr-only-links">
         <li><a href="#story" data-dialogue="story" data-weight="1.0" data-color="#00bbfa">Start</a></li>
         <li><a href="#options" data-weight="1.0" data-color="#00bbfa">Options</a></li>
-        <li><a href="#LearnMore" id="learnMoreButton" data-weight="1.0" data-color="#00bbfa">Learn More</a></li>
+        <li><a href="#LearnMore" id="learnMoreButton" data-weight="1.0" data-color="#00bbfa">About us</a></li>
     </ul>
 </main>
 
@@ -413,7 +413,7 @@
         // Load saved volumes from localStorage (defaults: SFX 100%, Music 50%)
         // Dis for Default volume options
         let sfxVolume = parseFloat(localStorage.getItem("sfxVol") ?? "0.8");
-        let bgmVolume = parseFloat(localStorage.getItem("bgmVol") ?? "0.5");
+        let bgmVolume = parseFloat(localStorage.getItem("bgmVol") ?? "0.3");
         let currentTrackIndex = 0;
         let pendingTrack = null;
 
@@ -2399,15 +2399,27 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("hashchange", syncScreenState);
     syncScreenState();
 
-    //fixed
+    // ACTUALLY fixed
+    let screenBeforeOptions = "#main";
+    let lastScreen = window.location.hash || "#main";
+
+    window.addEventListener("hashchange", () => {
+        const nowScreen = window.location.hash || "#main";
+        if (nowScreen === "#options" && lastScreen !== "#options") {screenBeforeOptions = lastScreen;}
+        //change da screen back
+        lastScreen = nowScreen;
+    });
+
+    //prevents from going back to main menu when in story and press options
     backBtn.addEventListener("click", (e) => {
         e.preventDefault();
         if (document.body.classList.contains("in-options")) {
-            const hiddenBack = document.getElementById("options-back-btn");
-            if (hiddenBack) hiddenBack.click();
+            window.location.hash = screenBeforeOptions;
+        } else {
+            window.location.hash = "#main";
         }
-        window.location.hash = "#main";
     });
+
 
     // Helper: Attach circular spin-drag behavior to a rotary disc
     function makeRotaryDisc(discEl, onDeltaAngle) {

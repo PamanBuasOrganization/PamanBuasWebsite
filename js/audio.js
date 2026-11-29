@@ -1,11 +1,13 @@
 const sfxFiles = {
-    click:     "audio/click.mp3",
-    hover:     "audio/hover.mp3",
-    blip:      "audio/blip.mp3",
-    start:     "audio/click.mp3",
-    crystal:   "audio/crystal_sfx.mp3",
-    affection: "audio/crystal_sfx.mp3",
-    beginning: "audio/beginning.mp3",
+    click:      "audio/click.mp3",
+    hover:      "audio/hover.mp3",
+    blip:       "audio/blip.mp3",
+    start:      "audio/click.mp3",
+    crystal:    "audio/crystal_sfx.mp3",
+    affection:  "audio/crystal_sfx.mp3",
+    beginning:  "audio/beginning.mp3",
+    tinitus:    "audio/tinitus.mp3",
+    crowd:      "audio/crowd.mp3",
 
     // character voices, empty = silent
     mc: "",
@@ -19,8 +21,7 @@ export const bgmTracks = [
     { key: "umapyoi", title: "umapyoi",     src: "audio/uma.mp3" },
     { key: "idk",     title: "tuff",        src: "audio/music_2.mp3" },
     { key: "rus",     title: "russian",     src: "audio/kambing.mp3" },
-    { key: "mrbeast", title: "paman buas.", src: "audio/balls.mp3" },
-    { key: "secret",  title: "???",         src: "audio/tuff.mp3" }
+    { key: "mrbeast", title: "paman buas.", src: "audio/mrbeat.mp3" },
 ];
 
 
@@ -29,6 +30,7 @@ let sfxVolume = parseFloat(localStorage.getItem("sfxVol") ?? "0.8");
 let bgmVolume = parseFloat(localStorage.getItem("bgmVol") ?? "0.3");
 let currentTrackIndex = 0;
 let pendingTrack = null; 
+let bgmStopped = false;
 
 // music setup
 const bgmPlayer = new Audio();
@@ -74,19 +76,47 @@ export function playSFX(name, options = {}) {
 }
 
 // BGM function
-export function playBGM(index = currentTrackIndex) {
-    currentTrackIndex = index % bgmTracks.length;
+export function playBGM(trackOrKey = currentTrackIndex) {
+    bgmStopped = false;
+
+    //friggin thinggy so sleepy its 1.20 am brah
+    if (typeof trackOrKey === "string") {
+        const found = bgmTracks.findIndex((t) => t.key === trackOrKey);
+        if (found !== -1) currentTrackIndex = found;
+    } else {
+        currentTrackIndex = ((trackOrKey % bgmTracks.length) + bgmTracks.length) % bgmTracks.length;
+    }
+
     const track = bgmTracks[currentTrackIndex];
 
     if (!bgmPlayer.src.endsWith(track.src)) bgmPlayer.src = track.src;
     bgmPlayer.volume = bgmVolume;
 
     bgmPlayer.play()
-        .then(() => { pendingTrack = null; })
-        .catch(() => { pendingTrack = currentTrackIndex; });
+        .then(() => {
+            pendingTrack = null;
+            if (bgmStopped) {
+                bgmPlayer.pause();
+                bgmPlayer.currentTime = 0;
+            }
+        })
+        .catch(() => {
+            pendingTrack = bgmStopped ? null : currentTrackIndex;
+        });
 
     return track;
 }
+
+// stops music and clears any pending autoplay
+export function stopBGM() {
+    bgmStopped = true;
+    pendingTrack = null;
+    bgmPlayer.pause();
+    bgmPlayer.currentTime = 0;
+}
+
+
+
 
 // Change BGM
 export const nextBGM = () => playBGM(currentTrackIndex + 1);
@@ -176,3 +206,4 @@ export function bindOptionsControls() {
         });
     }
 }
+

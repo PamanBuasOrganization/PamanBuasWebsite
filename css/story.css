@@ -155,3 +155,10 @@ body.in-story .story-background {
     cursor: not-allowed;
     border-color: #6b7280;
 }
+
+/* make change song hidden in story */
+body.story-active #track-rotary,
+body.story-active #bgm-switch,
+body.story-active #musicVisual {
+    display: none !important;
+}

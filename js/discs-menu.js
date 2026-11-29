@@ -1,3 +1,4 @@
+
 //THE circle disc thingy script
 
 
@@ -83,11 +84,9 @@ export function initDiscMenu() {
         slicesContainer.appendChild(a);
 
         a.addEventListener("mouseenter", () => {
-            a.setAttribute("filter", "url(#wedge-pop-shadow)");
             setHover(idx);
         });
         a.addEventListener("mouseleave", () => {
-            a.removeAttribute("filter");
             setHover(-1);
         });
         a.addEventListener("focus", () => setHover(idx));

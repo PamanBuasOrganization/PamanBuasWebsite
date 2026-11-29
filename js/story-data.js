@@ -28,6 +28,9 @@ export const dialogues = {
             line(inner, "I would stay in my room all day and all night"),
             line(inner, "My parents were just worried i would end up jobless"),
             line(inner, "Truth be told, i dont even remember how i ended up here"),
+
+            //start omb scene
+            line(inner, "", { bg: "images/omb_bg.jpg", sfx: "crowd" }), //change visual or sfx pake {}, text pake ""
             line(inner, "(its so loud here)", { bg: "images/omb_bg.jpg" }),
             line(inner, "(i think im supposed to find my group)"),
             line(inner, "(i wish they could just find me instead)"),

@@ -32,10 +32,8 @@ const SKIP_DELAY_MS = 1000;
 
 const ROLL_EASING = "cubic-bezier(0.35, 0, 0.35, 1)";
 
-
-let started = false;
+    let stage = "start";
     let canSkip = false;
-    let finished = false;
     let timelineStarted = false;
     const timers = [];
 
@@ -53,8 +51,8 @@ let started = false;
 
     // cleans up screens timers and listeners when intro ends
     function finishIntro(instant = false) {
-        if (finished) return;
-        finished = true;
+        if (stage === "done") return;
+        stage = "done";
         canSkip = false;
 
         clearTimers();
@@ -75,14 +73,36 @@ let started = false;
         window.dispatchEvent(new Event("resize"));
     }
 
+    function revealDisc() {
+        if (stage === "rolling" || stage === "done") return;
+        stage = "rolling";
+        canSkip = false;
+        clearTimers();
+
+        introScreen.style.transition = `opacity ${BLACK_FADE_MS}ms ease`;
+        introScreen.style.opacity = "0";
+        introScreen.style.pointerEvents = "none";
+
+        disc.style.transition = `transform ${ROLL_MS}ms ${ROLL_EASING}`;
+        disc.style.transform = "";
+
+        later(() => {
+            if (stage === "rolling") canSkip = true;
+        }, SKIP_DELAY_MS);
+
+        later(() => finishIntro(false), ROLL_MS + 100);
+    }
+
+
     // starts music fades first screen and rolls the disc in
     function startSite() {
-        if (started || finished || !isMainMenuHash()) return;
-        started = true;
+        if (stage !== "start" || !isMainMenuHash()) return;
+        stage = "intro";
+        canSkip = false;
 
         // wait 1s before letting clicks skip so accidental double clicks dont skip
         later(() => {
-            if (!finished) canSkip = true;
+            if (stage === "intro") canSkip = true;
         }, SKIP_DELAY_MS);
 
         startScreen.classList.add("hide");
@@ -95,20 +115,10 @@ let started = false;
         disc.style.transform = `translateX(${distance}px) rotate(${spin}deg)`;
 
         function runTimeline() {
-            if (timelineStarted || finished) return;
+            if (timelineStarted || stage !== "intro") return;
             timelineStarted = true;
 
-            later(() => {
-                if (finished) return;
-                introScreen.style.transition = `opacity ${BLACK_FADE_MS}ms ease`;
-                introScreen.style.opacity = "0";
-                introScreen.style.pointerEvents = "none";
-
-                disc.style.transition = `transform ${ROLL_MS}ms ${ROLL_EASING}`;
-                disc.style.transform = "";
-            }, TEXT_MS);
-
-            later(() => finishIntro(false), INTRO_MS + 100);
+            later(revealDisc, TEXT_MS);
         }
 
         // backup timer in case music takes too long to load
@@ -118,12 +128,14 @@ let started = false;
     }
 
     function handleInput(event) {
-        if (finished) return;
+        if (stage === "done") return;
         if (event.type === "keydown" && event.target.matches("input, textarea")) return;
 
-        if (!started) {
+        if (stage === "start") {
             startSite();
-        } else if (canSkip) {
+        } else if (stage === "intro" && canSkip) {
+            revealDisc();
+        } else if (stage === "rolling" && canSkip) {
             finishIntro(true);
         }
     }

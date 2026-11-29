@@ -8,7 +8,7 @@ const HOLD_MS          = 3000; // how long the thumbsup must be held
 const FADE_TO_BLACK_MS = 2500;
 const ACT_HOLD_MS      = 1500; // time spent fully black with the  text
 const FADE_TO_STORY_MS = 2500;
-const ACT_SFX          = null; // extra sound at the very start
+const ACT_SFX          = "tinitus"; // extra sound at the very start
 
 // progress ring dont touch
 const RING_RADIUS = 26;

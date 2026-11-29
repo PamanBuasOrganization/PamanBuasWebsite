@@ -642,7 +642,13 @@ body.in-options #main {
 .footer-track {
     display: flex;
     width: max-content;
-    animation: footer-scroll 16s linear infinite;
+    animation: footer-scroll 45s linear infinite;
+    will-change: transform;
+}
+
+.footer-group {
+    display: flex;
+    flex-shrink: 0;
 }
 
 .footer-text {
@@ -657,9 +663,16 @@ body.in-options #main {
         transform: translateX(0);
     }
     100% {
-        transform: translateX(50%);
+        transform: translateX(-50%);
     }
 }
+
+/* if later made a reduced animation accessibility thingy */
+@media (prefers-reduced-motion: reduce) {
+    .footer-track { animation: none; }
+}
+
+
 /* footer end */
 
 .story-background {

@@ -61,7 +61,7 @@
 
         <div class="vn-dialogue-box">
             <div class="vn-name-tag" id="vn-name">Paman Buas</div>
-            <p class="vn-text" id="vn-text">Thinking...</p>
+            <p class="vn-text" id="vn-text">Yo i think u broke something</p>
             <span class="vn-next-indicator">▼</span>
         </div>
     </section>
@@ -249,7 +249,7 @@
         </div>
     </div>
 
-    <!-- Jumpscare overlay -->
+    <!-- fnaf overlay -->
     <div id="jumpscare">
         <img src="images/horse.webp" alt="BOO!">
     </div>
@@ -262,10 +262,171 @@
         <img id="musicVisualImage" src="" alt="Music artwork">
     </div>
 
+
+<!-- pone launcher -->
+<button id="phone-toggle" hidden aria-label="Open phone">
+    <div class="phone-brand-mini">MRBIST</div>
+    <div class="phone-screen-mini">▣</div>
+    <div class="phone-home-mini"></div>
+</button>
+
+<!-- full pone -->
+<div id="phone-panel" hidden>
+
+    <!-- Brand -->
+    <div class="phone-brand">MRBIST</div> 
+
+    <!-- Earpiece + camera -->
+    <div class="phone-speaker">
+        <div class="phone-earpiece"></div>
+        <div class="phone-camera"></div>
+    </div>
+
+    <!-- Screen -->
+    <div class="phone-screen">
+
+        <div class="phone-statusbar">
+            <span>09:41</span>
+            <span>● ● ● ▰</span>
+        </div>
+
+        <div class="phone-app-header">
+            <span>PHONE</span>
+            <button id="phone-close">×</button>
+        </div>
+
+<div class="phone-app-content" id="phone-app-content">
+
+    <!-- HOME SCREEN -->
+    <div id="phone-home-screen">
+        <div class="phone-app-grid">
+
+            <button class="phone-app-icon" data-app="messages">
+                <div class="app-icon-img">💬</div>
+                <span>Messages</span>
+            </button>
+
+            <button class="phone-app-icon" data-app="dictionary">
+                <div class="app-icon-img">🤟</div>
+                <span>Dictionary</span>
+            </button>
+
+            <button class="phone-app-icon" data-app="notes">
+                <div class="app-icon-img">📝</div>
+                <span>Notes</span>
+            </button>
+
+            <button class="phone-app-icon" data-app="settings">
+                <div class="app-icon-img">⚙️</div>
+                <span>Settings</span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- APP VIEW -->
+    <div id="phone-app-view" hidden></div>
+
+</div>
+
+    </div>
+
+    <!-- Home button -->
+    <button class="phone-home" aria-label="Home"></button>
+
+</div>
+
 <!-- script land -->
 
 <!-- audio script -->
 <script>
+
+const phoneToggle = document.getElementById("phone-toggle");
+const phonePanel = document.getElementById("phone-panel");
+const phoneClose = document.getElementById("phone-close");
+
+phoneToggle.style.display = "none";
+phonePanel.style.display = "none";
+
+function unlockPhone() {
+    phoneToggle.style.display = "flex";
+}
+
+function openPhone() {
+    phoneToggle.style.display = "none";
+    phonePanel.style.display = "flex";
+}
+
+function closePhone() {
+    phonePanel.style.display = "none";
+    phoneToggle.style.display = "flex";
+}
+
+window.addEventListener("hashchange", () => {
+    if (window.location.hash !== "#story") {
+        phonePanel.style.display = "none";
+        phoneToggle.style.display = "none";
+    }
+});
+
+phoneToggle.addEventListener("click", openPhone);
+phoneClose.addEventListener("click", closePhone);
+
+const phoneHomeScreen = document.getElementById("phone-home-screen");
+const phoneAppView = document.getElementById("phone-app-view");
+const phoneHomeButton = document.querySelector(".phone-home");
+
+const phoneApps = {
+    messages: `
+        <h3>Messages</h3>
+        <p>No messages yet.</p>
+    `,
+
+    dictionary: `
+        <h3>Dictionary</h3>
+        <p>Welcome to the sign language dictionary.</p>
+    `,
+
+    notes: `
+        <h3>Notes</h3>
+        <p>No notes saved.</p>
+    `,
+
+    settings: `
+        <h3>Settings</h3>
+        <p>Device settings.</p>
+        <p>Version 1.0</p>
+    `
+};
+
+function openApp(appName) {
+    if (!phoneApps[appName]) return;
+
+    phoneHomeScreen.hidden = true;
+    phoneAppView.hidden = false;
+    phoneAppView.innerHTML = phoneApps[appName];
+
+    document.querySelector(".phone-app-header span").textContent =
+        appName.toUpperCase();
+}
+
+function returnToPhoneHome() {
+    phoneAppView.hidden = true;
+    phoneHomeScreen.hidden = false;
+    phoneAppView.innerHTML = "";
+
+    document.querySelector(".phone-app-header span").textContent =
+        "PHONE";
+}
+
+document.querySelectorAll(".phone-app-icon").forEach(icon => {
+    icon.addEventListener("click", () => {
+        openApp(icon.dataset.app);
+    });
+});
+
+phoneHomeButton.addEventListener("click", returnToPhoneHome);
+
     const AudioManager = (() => {
         // SFX HEREE 
         const sfxFiles = {
@@ -279,7 +440,7 @@
 
             //character sounds
             mc: "",
-            celine: "", //prolly paper writing sounds
+            celine: "", //prolly paper writing sounds (lah handsign nya gk ada suara kan)
             pamanBuas: "" //asgore sound?
 
         };
@@ -602,7 +763,7 @@
                     {
                         name: "{name}",
                         size: "0vh",
-                        text: "Truth be told, i dont even remember how i ended up here"
+                        text: "Truth be told, i dont even remember how i ended up here",
                     },
                     {
                         bg: "images/omb_bg.jpg",
@@ -610,6 +771,7 @@
                         size: "0vh",
                         text: "(its so loud here)"
                     },
+
                     {
                         name: "{name}",
                         size: "0vh",
@@ -733,7 +895,59 @@
                     {
                         name: "???",
                         size: "120vh",
-                        text: "(she points at herself, and then points at her card)" //steve add omb card for her
+                        text: "(she points at herself, and then points at her card)", //steve
+                         paper: { //kertas pop up kyk gini MUKA W GANTI NANTI PLIS
+                            html: `
+                            <div class="paper-title">
+                                <h3>KARTU IDENTITAS</h3>
+                                <h4>PEJUANG KEMBANG SEPATU</h4>
+                            </div>
+                        
+                            <div class="paper-content">
+                                <div class="paper-photo">
+                                    <img src="images/orangdongo.jpeg" alt="my bini gweh">
+                                </div>
+                            
+                                <div class="paper-info">
+                                
+                                    <div class="paper-field">
+                                        <label>NAMA</label>
+                                        <span>Celine The III</span>
+                                    </div>
+                                
+                                    <div class="paper-field">
+                                        <label>NIM</label>
+                                        <span>67676767</span>
+                                    </div>
+                                
+                                    <div class="paper-field">
+                                        <label>DOMISILI</label>
+                                        <span>Tell Avian</span>
+                                    </div>
+                                
+                                    <div class="paper-field">
+                                        <label>JURUSAN</label>
+                                        <span>Electrical Engineering</span>
+                                    </div>
+                                
+                                    <div class="paper-field">
+                                        <label>HOBI</label>
+                                        <span>Rage baiting</span>
+                                    </div>
+                                
+                                </div>
+                            </div>
+                        
+                            <div class="paper-decoration">
+                                <img src="flower.png" alt="">
+                            </div>
+                        
+                            <button id="paper-close">close</button>
+                        
+                        </div>
+                            `
+                        }
+                        //omb card ends
                     },
                     {
                         name: "{name}",
@@ -979,7 +1193,7 @@
                      }, //steve add phone pop up for learning asl in paman buas app
                       {
                         name: "PIC",
-                        sprite: "images/girl-peace-sign.png", //change img with pic
+                        sprite: "images/horse.webp", //change img with pic
                         size: "120vh",
                         text: "Celine! Celine! is Celine here?",
                      },
@@ -1038,7 +1252,7 @@
                         lines: [
                             {
                                 name: "PIC",
-                                sprite: "images/girl-peace-sign.png", //change img with pic
+                                sprite: "images/horse.webp", //change img with pic
                                 size: "120vh",
                                 text: "oh there you are, here put this on"
                             },
@@ -1050,9 +1264,9 @@
                             },
                             {
                                 name: "PIC",
-                                sprite: "images/girl-peace-sign.png", //change img with pic
+                                sprite: "images/horse.webp", //change img with pic
                                 size: "120vh",
-                                text: "uhh help your friend put it on"
+                                text: "uhh neigh or something, i don't know what it means"
                             },
                             {
                                 name: "{name}",
@@ -1145,13 +1359,80 @@
                         sprite: "images/pamanbuasfake.png", 
                         size: "120vh",
                         text: "yes uncle",
+                        nextScene: "Timeline_Phone"
                        
                      }, //add learning asl 
                     ]
                     },
-                    
-                    
-                    
+                    Timeline_Phone: {
+                    nextScreen: "#main",
+                    lines: [
+                        {
+                            name: "Paman Buas",
+                            sprite: "images/pamanbuasfake.png", 
+                            size: "120vh",
+                            text: "fone."
+                        },
+                        {
+                            name: "{name}",
+                            sprite: "images/pamanbuasfake.png", 
+                            size: "120vh",
+                            text: "...A phone?"
+                        },
+                        {
+                            name: "Paman Buas",
+                            sprite: "images/pamanbuasfake.png", 
+                            size: "120vh",
+                            text: "fone."
+                        },
+                        {
+                            name: "{name}",
+                            sprite: "images/pamanbuasfake.png", 
+                            size: "120vh",
+                            text: "(I suppose I should respond.)",
+                            choices: [
+                                {
+                                    label: "Oh, thank you!",
+                                    action: () => unlockPhone(),
+                                    nextScene: "Timeline_GoodResponse"
+                                },
+                                {
+                                    label: "Ok",
+                                    action: () => unlockPhone(),
+                                    nextScene: "Timeline_Ok"
+                                }
+                            ]
+                        }
+                    ]
+                    },
+                    Timeline_GoodResponse: {
+                        nextScreen: "#main",
+                        lines: [
+                            {
+                                name: "Paman Buas",
+                                sprite: "images/pamanbuasfake.png", 
+                                size: "120vh",
+                                text: "Ok yeah, your welcome."
+                             //can someone do their thingamajig here
+                            },
+                            
+                        ]
+                    }, 
+                    Timeline_Ok: {
+                        nextScreen: "#main",
+                        lines: [
+                            {
+                                name: "Paman Buas",
+                                sprite: "images/pamanbuasfake.png", 
+                                size: "120vh",
+                                text: "Ok"
+                            },
+                           
+                            
+
+                            
+                        ]
+                    }, 
         }
     
         
@@ -1687,7 +1968,7 @@ learnMoreButton.addEventListener("click", function(event) {
 
         // Start the 3-second delay + 3-second animation
         jumpscare.classList.add("shrinking");
-    }, 100);
+    }, 50);
 });
 
 window.addEventListener("hashchange", function() {

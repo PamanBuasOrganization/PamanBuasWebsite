@@ -1066,18 +1066,22 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
 /* da box */
 .thumbsup-card {
     position: relative;
-    background: var(--myvar-popup-bg);             
-    color: var(--myvar-text-dark);     /* text color */
+    background: var(--myvar-paper-bg);             
+    color: var(--myvar-text-dark);     
     font-size: 1.35rem;
     border: 3px solid var(--myvar-popup-border);  
     border-radius: 16px;              
     padding: 1.5rem 2rem;
     width: min(90vw, 350px);
-    box-shadow: 6px 6px 0px var(--myvar-shadow-color);  
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
+}
+
+.thumbsup-hint {
+    font-size: 15px;
+    position: relative;
 }
 
 .thumbsup-close {
@@ -1148,17 +1152,27 @@ body:has(.vn-screen:target, .vn-overlay:target) #main {
     pointer-events: none;
 }
 
-#black-fade-overlay {
-    position: fixed;
-    inset: 0;
-    background: var(--myvar-black);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 950;
-    transition: opacity 2.6s ease; /* length of fade to black */
+#black-fade-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
 }
 
-#black-fade-overlay.active {
+#act-title {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    letter-spacing: 0.3em;
+    color: var(--myvar-text-light, #ffffff);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 960;           /* above the black overlay (950) */
+    transition: opacity 0.8s ease;
+}
+
+#act-title.show {
     opacity: 1;
 }
 

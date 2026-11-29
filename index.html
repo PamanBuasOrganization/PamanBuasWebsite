@@ -341,15 +341,17 @@
                     <circle class="thumbsup-ring-bg" cx="32" cy="32" r="26" />
                     <circle class="thumbsup-ring-fill" id="thumbsup-ring-fill" cx="32" cy="32" r="26" />
                 </svg>
-                <span class="thumbsup-icon">👍</span> <!-- sus banget jir ada emoji gitu kwkwkw -->
             </div>
 
-            <small id="thumbsup-hint">Hold a thumbs up for 3 seconds to begin!</small>
+            <small class="thumbsup-hint">Hold a thumbs up for 3 seconds!!!</small>
         </div>
     </div> 
 
     <!-- FADE TO BLACK OVERLAY -->
     <div id="black-fade-overlay"></div>
+
+    <!-- ACT TITLE -->
+    <div id="act-title" aria-hidden="true">Act 1</div>
 
 
     <!-- AFFECTION METER POPUP -->
@@ -1683,8 +1685,6 @@
 
         loadScene("story");
 
-        loadScene("story");
-
         const mainScreen       = document.getElementById("main");
         const thumbsupModal    = document.getElementById("thumbsup-modal");
         const thumbsupVideo    = document.getElementById("thumbsup-video");
@@ -1692,60 +1692,136 @@
         const thumbsupRingFill = document.getElementById("thumbsup-ring-fill");
         const blackFadeOverlay = document.getElementById("black-fade-overlay");
 
-        document.getElementById("thumbsup-close")?.addEventListener("click", () => {
+                const HOLD_MS = 3000;
+        const FADE_TO_BLACK_MS = 2500; // fade to black length
+        const ACT_HOLD_MS = 1500;      // how long it stays fully black with the text
+        const FADE_TO_STORY_MS = 2500; // how long the black fadey takes to disappear
+        const ACT_SFX = null;          // extra sound at the very start?
+
+        // making the black screen and the act text here so they work even if the css for them is missing
+        blackFadeOverlay.style.cssText = "position:fixed;inset:0;background:var(--myvar-black,#000);opacity:0;pointer-events:none;z-index:950;";
+
+        let actTitle = document.getElementById("act-title");
+        if (!actTitle) {
+            actTitle = document.createElement("div");
+            actTitle.id = "act-title";
+            actTitle.textContent = "Act 1";
+            document.body.appendChild(actTitle);
+        }
+        actTitle.style.cssText = "position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(2.5rem,8vw,6rem);letter-spacing:0.3em;color:#fff;opacity:0;pointer-events:none;z-index:960;";
+
+        let startAttempt = 0;        // goes up on every open/cancel so a late camera can't start the story by accident
+        let sequenceRunning = false; // so you can't hit start again in the middle of the fade
+        const waitMs = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        // little helper: set how long the fade takes (and an optional delay), then change the opacity and the browser does the rest
+        function fade(el, opacity, ms, delay = 0) {
+            el.style.transition = `opacity ${ms}ms ease ${delay}ms`;
+            el.style.opacity = opacity;
+        }
+
+        //close cameracheck
+        function closeCameraCheck() {
+            startAttempt++;
             thumbsupModal.hidden = true;
             thumbsupVideo.srcObject = null;
             thumbsupRingFill.style.strokeDashoffset = 163.36;
             SignManager.setChallenge(null);
             if (!document.getElementById("opt-cam")?.checked) SignManager.stopCamera();
-        });
+        }
+
+        document.getElementById("thumbsup-close")?.addEventListener("click", closeCameraCheck);
 
         //The script for starting animation camera thang
-        document.querySelectorAll("[data-dialogue]").forEach((trigger) => {
-            trigger.addEventListener("click", async (event) => {
-                event.preventDefault();
-                const targetScene = dialogues[trigger.dataset.dialogue] ? trigger.dataset.dialogue : "story";
+        async function openCameraCheck(targetScene) {
+            const attempt = ++startAttempt;
 
-                thumbsupRingFill.style.strokeDashoffset = 163.36;
-                thumbsupStatus.textContent = "Starting camera...";
-                thumbsupModal.hidden = false;
+            thumbsupRingFill.style.strokeDashoffset = 163.36;
+            thumbsupStatus.textContent = "Starting camera...";
+            thumbsupModal.hidden = false;
 
-                try {
-                    await SignManager.startCamera({ silentHud: true, mirrorVideo: thumbsupVideo });
-                    thumbsupStatus.textContent = "Show a thumbs up!";
+            try {
+                await SignManager.startCamera({ silentHud: true, mirrorVideo: thumbsupVideo });
+            } catch {
+                if (attempt === startAttempt) thumbsupStatus.textContent = "no camera access :(";
+                return;
+            }
 
-                    SignManager.setChallenge({
-                        sign: "Thumb_Up",
-                        sfx: "beginning",
-                        holdMs: 3000, //change for the lenght
+            // they closed it (or clicked again) while the camera was still loading
+            if (attempt !== startAttempt) {
+                if (thumbsupModal.hidden) {
+                    thumbsupVideo.srcObject = null;
+                    if (!document.getElementById("opt-cam")?.checked) SignManager.stopCamera();
+                }
+                return;
+            }
+
+            thumbsupStatus.textContent = "Show a thumbs up!";
+
+            SignManager.setChallenge({
+                sign: "Thumb_Up",
+                sfx: "beginning",
+                holdMs: HOLD_MS, //change for the lenght
 
 
-                        onProgress: (p) => {
-                            thumbsupRingFill.style.strokeDashoffset = 163.36 * (1 - p);
-                            thumbsupStatus.textContent = p > 0 ? `Keep holding... ${Math.ceil((1 - p) * 5)}s` : "Show a 👍 thumbs up!";
-                        },
-                        onSuccess: () => {
-                            thumbsupModal.hidden = true;
-                            thumbsupVideo.srcObject = null;
-                            if (!document.getElementById("opt-cam")?.checked) SignManager.stopCamera();
-
-                            mainScreen.classList.add("zoom-fade-out");
-                            blackFadeOverlay.classList.add("active");
-
-                            setTimeout(() => {
-                                activeSceneKey = targetScene;
-                                currentLine = 0;
-                                window.location.hash = "#story";
-                                showLine(0);
-                                mainScreen.classList.remove("zoom-fade-out");
-                                blackFadeOverlay.classList.remove("active");
-                            }, 2800); // fade to black length
-                        }
-                    });
-                } catch {
-                    thumbsupStatus.textContent = "no camera access :(";
+                onProgress: (p) => {
+                    thumbsupRingFill.style.strokeDashoffset = 163.36 * (1 - p);
+                    thumbsupStatus.textContent = p > 0 ? `Keep holding... ${Math.ceil((1 - p) * HOLD_MS / 1000)}s` : "Show a 👍 thumbs up!";
+                },
+                onSuccess: () => {
+                    startAttempt++;
+                    playStartSequence(targetScene);
                 }
             });
+        }
+
+        //story start animation
+        async function playStartSequence(targetScene) {
+            if (sequenceRunning) return;
+            sequenceRunning = true;
+
+            thumbsupModal.hidden = true;
+            thumbsupVideo.srcObject = null;
+            if (!document.getElementById("opt-cam")?.checked) SignManager.stopCamera();
+
+            // sfx ("beginning" already played when the thumbs up finished)
+            if (ACT_SFX && window.AudioManager) AudioManager.playSFX(ACT_SFX);
+
+            // fade to black, act 1 shows up near the end of it
+            blackFadeOverlay.style.pointerEvents = "auto";
+            mainScreen.classList.add("zoom-fade-out");
+            fade(blackFadeOverlay, 1, FADE_TO_BLACK_MS);
+            fade(actTitle, 1, FADE_TO_BLACK_MS * 0.6, FADE_TO_BLACK_MS * 0.4);
+            await waitMs(FADE_TO_BLACK_MS + ACT_HOLD_MS);
+
+            // story starts underneath,
+            activeSceneKey = targetScene;
+            currentLine = 0;
+            window.location.hash = "#story";
+
+            showLine(0);
+
+            // magic runes taught by ai
+            mainScreen.classList.remove("zoom-fade-out");
+            blackFadeOverlay.style.pointerEvents = "none";
+            fade(actTitle, 0, FADE_TO_STORY_MS * 0.5);
+            fade(blackFadeOverlay, 0, FADE_TO_STORY_MS);
+
+            await waitMs(FADE_TO_STORY_MS);
+
+            sequenceRunning = false;
+        }
+
+        // one listener for every start button, the disc one gets made later so it needs this
+        document.addEventListener("click", (event) => {
+            const trigger = event.target.closest("[data-dialogue]");
+            if (!trigger) return;
+
+            event.preventDefault();
+            if (sequenceRunning) return;
+
+            const targetScene = dialogues[trigger.dataset.dialogue] ? trigger.dataset.dialogue : "story";
+            openCameraCheck(targetScene);
         });
 
         vnOverlay.addEventListener("click", (event) => {
@@ -2011,7 +2087,7 @@ window.addEventListener("hashchange", function() {
             });
         }
 
-        async function startCamera({ silentHud = false, mirrorVideo = null } = {}) {
+        async function startCameraNow({ silentHud = false, mirrorVideo = null } = {}) {
             if (isRunning) {
                 if (mirrorVideo && stream) {
                     mirrorVideo.srcObject = stream;
@@ -2051,6 +2127,14 @@ window.addEventListener("hashchange", function() {
                 throw err;
             }
         }
+        // runs camera starts one at a time so a double click donn open two streams
+        let startQueue = Promise.resolve();
+        function startCamera(options) {
+            const run = startQueue.then(() => startCameraNow(options));
+            startQueue = run.catch(() => {});
+            return run;
+}
+
 
         function stopCamera() {
             isRunning = false;

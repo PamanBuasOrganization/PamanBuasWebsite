@@ -57,13 +57,14 @@ body {
     position: fixed;
     inset: 0;
     z-index: 1990; /* just under the start screen */
+    font-size: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: var(--myvar-black, #000);
-    color: #fff;
-    font-size: clamp(1.6rem, 5vw, 3rem);
-    letter-spacing: 0.2em;
+    color: #d0e3f3;
+    box-shadow: 10px 50px 0 10 #bad1e4;
+    letter-spacing: 0.1em;
 }
 
 /* MAIN */

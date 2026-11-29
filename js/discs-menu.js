@@ -8,7 +8,7 @@ const GAP_DEG       = 0;     // gap between wedges
 const START_ANGLE   = -110.5; // where the first wedge begins, touchesss the footerr heck yeah
 const TOTAL_SPAN    = 148;   // total angle covered by the blue wedges
 
-// ---------- spring animation ----------
+// spring animation 
 const STIFFNESS = 0.08;
 const DAMPING   = 0.82;
 

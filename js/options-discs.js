@@ -1,3 +1,6 @@
+// wiring the disc
+
+
 import { bgmTracks, playBGM, playSFX } from "./audio.js";
 
 const MIN_ANGLE = -135;

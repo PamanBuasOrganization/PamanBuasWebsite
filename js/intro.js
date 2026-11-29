@@ -6,8 +6,8 @@
 import { onBGMStart, playBGM } from "./audio.js";
 
 // timings (ms)
-const INTRO_MS      = 4800;           
-const TEXT_MS       = 3400;                // how long the text stays
+const INTRO_MS      = 4400;           
+const TEXT_MS       = 2500;                // how long the text stays
 const BLACK_FADE_MS = 1500;                 // black fade out
 const ROLL_MS       = INTRO_MS - TEXT_MS;  // animation rule
 const BACKUP_MS     = 2000;                // backup

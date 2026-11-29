@@ -147,8 +147,7 @@ body.in-story .story-background {
 
 .vn-choice-btn:hover:not(:disabled) {
     transform: translateY(-2px);
-    background: var(--myvar-accent-color, #00bbfa);
-    color: #0b1020;
+
 }
 
 .vn-choice-btn.locked {

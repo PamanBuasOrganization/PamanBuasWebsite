@@ -1,74 +1,140 @@
-//Website intro
-//Website intro
-//Website intro
+//website intro
+//website intro
+//website intro
 
+import { playBGM, onBGMStart } from "./audio.js";
 
-import { onBGMStart, playBGM } from "./audio.js";
-
-// timings (ms)
-const INTRO_MS      = 4400;           
-const TEXT_MS       = 2500;                // how long the text stays
-const BLACK_FADE_MS = 1500;                 // black fade out
-const ROLL_MS       = INTRO_MS - TEXT_MS;  // animation rule
-const BACKUP_MS     = 2000;                // backup
-
-//intro function
+// handles the opening black screens and disc roll in animation
 export function initIntro() {
     const startScreen = document.getElementById("start-screen");
     const introScreen = document.getElementById("intro-screen");
     const disc = document.querySelector(".main-menu-disc");
 
-    // fail case
-    if (!startScreen || !introScreen || !disc) {
-        console.error("intro can't find:", { startScreen, introScreen, disc });
+    function isMainMenuHash() {
+        const hash = window.location.hash;
+        return !hash || hash === "#" || hash === "#main";
+    }
+
+    // skip intro if opening on story or another menu
+    if (!startScreen || !introScreen || !disc || !isMainMenuHash()) {
         startScreen?.remove();
         introScreen?.remove();
         return;
     }
 
-    let started = false;
+    
+// timings (ms)
+const INTRO_MS      = 4400;           
+const TEXT_MS       = 2500;                // how long the text stays
+const BLACK_FADE_MS = 1500;                 // black fade out
+const ROLL_MS       = INTRO_MS - TEXT_MS;  // rollanimation 
+const SKIP_DELAY_MS = 1000;
 
+const ROLL_EASING = "cubic-bezier(0.35, 0, 0.35, 1)";
+
+
+let started = false;
+    let canSkip = false;
+    let finished = false;
+    let timelineStarted = false;
+    const timers = [];
+
+    function later(fn, ms) {
+        const id = setTimeout(fn, ms);
+        timers.push(id);
+        return id;
+    }
+
+    function clearTimers() {
+        while (timers.length) {
+            clearTimeout(timers.pop());
+        }
+    }
+
+    // cleans up screens timers and listeners when intro ends
+    function finishIntro(instant = false) {
+        if (finished) return;
+        finished = true;
+        canSkip = false;
+
+        clearTimers();
+        document.removeEventListener("click", handleInput);
+        document.removeEventListener("keydown", handleInput);
+        window.removeEventListener("hashchange", handleHashChange);
+
+        startScreen.remove();
+        introScreen.remove();
+
+        if (instant) {
+            disc.style.transition = "none";
+            disc.style.transform = "";
+            void disc.offsetWidth;
+        }
+
+        disc.style.transition = "";
+        window.dispatchEvent(new Event("resize"));
+    }
+
+    // starts music fades first screen and rolls the disc in
     function startSite() {
-        if (started) return;
+        if (started || finished || !isMainMenuHash()) return;
         started = true;
 
-        // first black screen fades away
+        // wait 1s before letting clicks skip so accidental double clicks dont skip
+        later(() => {
+            if (!finished) canSkip = true;
+        }, SKIP_DELAY_MS);
+
         startScreen.classList.add("hide");
-        setTimeout(() => startScreen.remove(), 700);
+        later(() => startScreen.remove(), 700);
 
-        // set disc to the left
+        // park the disc offscreen right and calculate spin angle from distance
         const distance = window.innerWidth + 150;
-        const spinDeg = (distance / (disc.offsetWidth / 2)) * (180 / Math.PI);
+        const spin = (distance / (disc.offsetWidth / 2)) * (180 / Math.PI);
         disc.style.transition = "none";
-        disc.style.transform = `translateX(${distance}px) rotate(${spinDeg}deg)`;
+        disc.style.transform = `translateX(${distance}px) rotate(${spin}deg)`;
 
-        // the timeline starts when the music actually starts 
-        let timelineStarted = false;
         function runTimeline() {
-            if (timelineStarted) return;
+            if (timelineStarted || finished) return;
             timelineStarted = true;
 
-            setTimeout(() => {
+            later(() => {
+                if (finished) return;
                 introScreen.style.transition = `opacity ${BLACK_FADE_MS}ms ease`;
                 introScreen.style.opacity = "0";
                 introScreen.style.pointerEvents = "none";
 
-                disc.style.transition = `transform ${ROLL_MS}ms ease-out`;
+                disc.style.transition = `transform ${ROLL_MS}ms ${ROLL_EASING}`;
                 disc.style.transform = "";
             }, TEXT_MS);
 
-            setTimeout(() => {
-                disc.style.transition = ""; // hand the disc back to the CSS (options/about animations)
-                introScreen.remove();
-                window.dispatchEvent(new Event("resize"));
-            }, INTRO_MS + 100);
+            later(() => finishIntro(false), INTRO_MS + 100);
         }
 
-        setTimeout(runTimeline, BACKUP_MS);
+        // backup timer in case music takes too long to load
+        later(runTimeline, 2000);
         onBGMStart(runTimeline);
         playBGM(0);
     }
 
-    startScreen.addEventListener("click", startSite);
-    document.addEventListener("keydown", startSite);
+    function handleInput(event) {
+        if (finished) return;
+        if (event.type === "keydown" && event.target.matches("input, textarea")) return;
+
+        if (!started) {
+            startSite();
+        } else if (canSkip) {
+            finishIntro(true);
+        }
+    }
+
+    function handleHashChange() {
+        if (!isMainMenuHash()) {
+            finishIntro(true);
+        }
+    }
+
+    document.addEventListener("click", handleInput);
+    document.addEventListener("keydown", handleInput);
+    window.addEventListener("hashchange", handleHashChange);
 }

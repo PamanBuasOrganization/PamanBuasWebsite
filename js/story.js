@@ -1,11 +1,11 @@
-import { dialogues } from "./story-data.js";
+import { dialogues } from "./dialogue.js";
 import { playSFX, playBGM, stopBGM } from "./audio.js";
 import { unlockPhone, openPhone, closePhone } from "./phone.js";
 
 
 const simState = {
     playerName: "",
-    affection: 0,
+    affection: 40,
     somethingUnlocked: false
 };
 
@@ -155,16 +155,17 @@ export function initStory() {
             void affectionHud.offsetWidth;
             affectionHud.classList.add("shaking");
 
-            playSFX("affection");
-        }, 800);
+            //added sfx logic for different conditionss
+            playSFX(amount >= 0 ? "affectionPlus" : "affectionMinus");
+        }, 600); //delay before sfx
 
         const fadeOutTimer = setTimeout(() => {
             affectionHud.classList.remove("visible", "shaking");
-        }, 1550);
+        }, 2400);
 
         const hideTimer = setTimeout(() => {
             affectionHud.hidden = true;
-        }, 1950);
+        }, 2800);
 
         affectionTimers.push(animateTimer, fadeOutTimer, hideTimer);
     }

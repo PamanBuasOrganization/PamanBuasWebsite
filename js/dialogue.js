@@ -2,7 +2,9 @@ import { unlockPhone, openPhone } from "./phone.js";
 
 
 export const SPRITES = {
-    girlPeace:  "images/girl-omb-sway.png",
+    girlsway1:  "images/girl-omb-sway1.png",
+    girlsway2:  "images/girl-omb-sway2.png",
+    girlsway3:  "images/girl-omb-sway3.png",
 
     uncle: "images/pamanbuasfake.png"
 };
@@ -10,15 +12,16 @@ export const SPRITES = {
 const FULL = "120vh"; // sprite height used when a character is on screen
 
 // Make constants here to use in the story
-const inner       = { name: "{name}", size: "0vh" };                             
-const me          = { name: "{name}",     sprite: SPRITES.girlPeace,  size: FULL };
-const celine      = { name: "Celine III", sprite: SPRITES.girlPeace,  size: FULL };
+const idk           = { name: "???", size: "0vh" };    
+const inner         = { name: "{name}", size: "0vh" };                             
+const me            = { name: "{name}",     sprite: SPRITES.girlPeace,  size: FULL };
 
+const unknown       = { name: "???",        sprite: SPRITES.girlPeace,  size: FULL };    
+const celine        = { name: "Celine III", size: FULL };
 
-const unknown     = { name: "???",        sprite: SPRITES.girlPeace,  size: FULL };    
-const pic         = { name: "PIC" };   
-const uncle       = { name: "Uncle Buas", sprite: SPRITES.uncle, size: FULL };
-const meWithUncle = { ...me, sprite: SPRITES.uncle };
+const pic           = { name: "PIC" };   
+const uncle         = { name: "Uncle Buas", sprite: SPRITES.uncle, size: FULL };
+const meWithUncle   = { ...me, sprite: SPRITES.uncle };
 
 const line = (speaker, text, extra = {}) => ({ ...speaker, text, ...extra });
 
@@ -33,7 +36,7 @@ const playerOmbCard = {
 
         <div class="paper-content">
             <div class="paper-photo">
-                <img src="images/orangdongo.jpeg" alt="muka ganteng/cantik njay"> 
+                <img src="images/profile.png" alt="muka ganteng/cantik njay"> 
             </div>
 
             <div class="paper-info">
@@ -47,11 +50,7 @@ const playerOmbCard = {
                     <input type="text" id="player-nim-input" placeholder="...">
                 </div>
             
-                <div class="paper-field">
-                    <label for="player-domicile-input">DOMISILI</label>
-                    <input type="text" id="player-domicile-input" placeholder="...">
-                </div>
-            
+
                 <div class="paper-field">
                     <label for="player-major-input">JURUSAN</label>
                     <input type="text" id="player-major-input" placeholder="...">
@@ -70,13 +69,24 @@ const playerOmbCard = {
         `
 };
 
+const paper1 = {
+    html: 
+        `
+        <div class="sticky-note">
+            <h3>Hiiiii whats your name? :)</h3>
+        </div>
+    `
+};
+
 
 export const dialogues = {
 
     // Act 1
     story: {
         lines: [
-            line(inner, "It was around late august.", { bg: "images/black.jpg" }),
+            //black bg sequence
+            /*
+            line(inner, "It was around late august.", { bg: "images/black.jpg", }),
             line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
             line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
             line(inner, "About a year ago I graduated high school and that's the last time i was really around a group of people."),
@@ -84,40 +94,47 @@ export const dialogues = {
             line(inner, "My parents were just worried i would end up jobless."),
             line(inner, "They want me to be more like my uncle, but im not really fond of being the teacher role."),
             line(inner, "Truth be told, i dont even remember how i ended up here."),
-
+            
             //start omb scene
-            line(inner, "", { bg: "images/omb_bg.jpg", sfx: "crowd" }), //change visual or sfx pake {}, text pake ""
+            line(inner, "", { bg: "images/omb_bg.jpg", sfx: "crowd" }), // visual or sfx or function or action pake {}, text pake ""
             line(inner,"..."),
             line(inner, "(its so loud here)", { bg: "images/omb_bg.jpg" }),
-
+            
             //pic moment
             line(pic, "Everyone! please check your attire and namecard."),
             line(pic, "Make sure you have them ON!"),
-
+            
             line(inner, "Oh yeah, i should probably put this on now"),
             line(inner, "(enter your name)", {paper: playerOmbCard}),
             
-
-
+            
+            
             line(inner, "(i think im supposed to find my group)"),
             line(inner, "(i wish they could just find me instead tho)"),
-
-            { name: "???", size: "0vh", text: "(someone taps your back)" },
-            line(me,      "he-Hey heyyy uh... um"),
-            line(me,      "Hello there?"),
-
+            line(inner, "Damn its so hot here"),
+            { name: "???", size: "0vh", text: "(someone taps your back)", sfx:"touch" },
+            {sfx:"footstep"},
+            
             //celine appears
-            { name: "???", size: FULL, text: "..." },
+            { name: "???", size: FULL, sprite: SPRITES.girlsway1, text: "..." },
+            line(me,      "Oh-Hey heyyy uh... um"),
+            line(me,      "uh... um"),
+            line(me,      "Hello there?"),
+            
+            { name: "???", size: FULL, sprite: SPRITES.girlsway2, text: "..." },
             line(me,      "(i dont think she can hear me admist all the noise)"),
-            line(me,      "I DIDNT HEAR YOU THEREE! hehe...uhh"),
-
-            { name: "???", size: FULL, text: "..." },
-            line(me,      "(is she deaf)?"),
-            line(me,      "(nevermind)"),
-
+            line(me,      "HELLO THEREEEEEEEEEEEEEEEEEEEEEEEE!"),
+            { name: "???", size: FULL, sprite: SPRITES.girlsway3, text: "...", affection: -10 },
+            line(me,      "um"),
+            
+            
+            line(me,      "(is she ignoring me on purpose)?"),
+            
             { name: "???", size: FULL, text: "(starts writing on a yellow sticky note)" },
-            { name: "??? (in writing)", size: FULL, text: "[hi whats ur name?]" },
-
+            */
+            { name: "{player}", paper: paper1},
+            { name: "{player}", text: "my name?"},
+            
             line(me, "Hi whats ur name?", {
                 choices: [
                     { label: "tell her my name", nextScene: "sayYourName" },
@@ -256,7 +273,7 @@ export const dialogues = {
     askUncle: {
         lines: [
             line(uncle,       "Hey there kiddo, you said you wanted to learn sign language"),
-            line(meWithUncle, "yes uncle", { action: unlockPhone, action: openPhone}),
+            line(meWithUncle, "yes uncle", { action: unlockPhone}),
             line(uncle,       "fone"),
         ]
     }

@@ -25,7 +25,7 @@
         3px 3px 0 var(--myvar-paper-shadow-1),
         7px 7px 0 var(--myvar-paper-shadow-2);
     font-family: "Caveat", cursive;
-    font-weight: normal;
+    font-weight: bold;
     animation: paperPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
@@ -166,18 +166,19 @@
     pointer-events: none;
 }
 
+/* put away */
 #paper-close {
     position: absolute;
-    bottom: -54px;
-    left: 50%;
+    rotate: -10deg;
+    bottom: 35px;
+    right: -48px;
     transform: translateX(-50%);
     padding: 6px 14px;
     opacity: 80%;
     background: transparent;
     border: none;
     color: var(--myvar-paper-close);
-    font-family: inherit;
-    font-size: 1.8rem;
+    font-size: 1.3rem;
     font-weight: bold;
     cursor: pointer;
     transition: transform 0.12s ease, color 0.15s ease, opacity 0.15s ease;
@@ -199,7 +200,24 @@
     to   { opacity: 0; transform: translate(-50%, -40%) scale(0.92); }
 }
 
-/* OMB namecard screens */
+
+/* sticky note colors */
+.paper-card:has(.sticky-note) {
+    aspect-ratio: 1 / 1;
+    width: min(40vw, 600px);
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    --paper: #fff3a1;
+    --ink: #3b3724;
+    --border: #c9b85b;
+    --frame: #dfd07a;
+}
+
+
+/* 
 .omb-menu {
     position: relative;
     z-index: 10;
@@ -268,3 +286,4 @@
     background-color: var(--myvar-accent-color);
     color: var(--myvar-text-light);
 }
+*/

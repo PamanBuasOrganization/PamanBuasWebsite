@@ -8,6 +8,10 @@ const sfxFiles = {
     beginning:  "audio/beginning.mp3",
     tinitus:    "audio/tinitus.mp3",
     crowd:      "audio/crowd.mp3",
+    touch:      "audio/touch.mp3",
+    footstep:   "audio/footstep.mp3",
+    affectionPlus: "audio/affectionPlus.mp3",
+    affectionMinus: "audio/affectionMinus.mp3",
 
     // character voices, empty = silent
     mc: "",

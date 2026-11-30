@@ -6,8 +6,9 @@ import { initStartSequence } from "./start-sequence.js";
 import { initDiscMenu } from "./discs-menu.js";
 import { initOptionsDiscs } from "./options-discs.js";
 import { initPhone } from "./phone.js";
+import { initSignQuiz } from "./sign-quiz.js";
 
-
+initSignQuiz();
 bindOptionsControls();
 playBGM(0);
 initIntro();

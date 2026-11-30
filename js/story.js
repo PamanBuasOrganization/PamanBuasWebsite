@@ -158,6 +158,9 @@ export function initStory() {
             playSFX("affection");
         }, 800);
 
+        window.addStoryAffection = changeAffection;
+        window.getStoryAffection = () => simState.affection;
+        
         const fadeOutTimer = setTimeout(() => {
             affectionHud.classList.remove("visible", "shaking");
         }, 1550);

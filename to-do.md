@@ -28,3 +28,4 @@ Accessibility Menu
  
 Gameplay
 - [o] thumbs up to check camera before start
+- [ ] quiz

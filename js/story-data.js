@@ -76,8 +76,20 @@ export const dialogues = {
     // Act 1
     story: {
         lines: [
-            line(meWithUncle, "yes uncle", { action: openPhone }),
-            line(inner, "It was around late august.", { bg: "images/black.jpg" }),
+            line(inner, "[TEST 1/3] Remembering Uncle's lesson: What is your major?", {
+                bg: "images/black.jpg",
+                action: () => window.openSignQuiz?.("major")
+            }),
+            line(inner, "[TEST 2/3] Night practice with Paman Buas (4 greetings + I love you)", {
+                action: () => window.openSignQuiz?.("night_practice")
+            }),
+            line(inner, "[TEST 3/3] Next day meeting Celine (4 greetings + 100% affection confession check)", {
+                action: () => window.openSignQuiz?.("celine_reunion", {
+                    onConfess:  () => console.log("Signed I love you to Celine!"), //100 affection
+                    onContinue: () => console.log(" continuing normal story.") // - affection
+                })
+            }),
+            line(inner, "It was a   round late august.", { bg: "images/black.jpg" }),
             line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
             line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
             line(inner, "About a year ago I graduated high school and that's the last time i was really around a group of people."),

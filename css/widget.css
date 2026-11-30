@@ -265,3 +265,81 @@
     stroke-dasharray: 163.36;
     stroke-dashoffset: 163.36;
 }
+
+/* ASL Sign Quiz Modal extensions */
+.sign-quiz-card {
+    width: min(92vw, 400px);
+    text-align: center;
+}
+
+.quiz-step-badge {
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
+    border: 2px solid var(--myvar-accent-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.quiz-prompt {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--myvar-accent-color);
+}
+
+#quiz-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+/* Affection Meter HUD */
+.affection-hud {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    width: min(86vw, 280px);
+    padding: 8px 14px;
+    background: var(--myvar-panel-bg);
+    color: var(--myvar-panel-text);
+    border: 3px solid var(--myvar-accent-color);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--myvar-shadow-color);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.affection-hud[hidden] { display: none; }
+
+.affection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+#affection-delta {
+    color: #e53935;
+    margin-left: 4px;
+}
+
+.affection-track {
+    width: 100%;
+    height: 10px;
+    background: var(--myvar-secondary-light);
+    border: 2px solid var(--myvar-accent-color);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.affection-fill {
+    width: 0%;
+    height: 100%;
+    background: #e53935;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -49,7 +49,7 @@
     pointer-events: none;
 }
 
-.paper-card[hidden] { display: none; }
+.paper-card[hidden] { display: none !important; }
 
 /* closing animation */
 .paper-card.closing {

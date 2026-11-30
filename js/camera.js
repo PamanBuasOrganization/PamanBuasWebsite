@@ -307,6 +307,9 @@ export const SignManager = (() => {
             lastVideoTime = video.currentTime;
             const results = recognizer.recognizeForVideo(video, performance.now());
 
+            tempRecorderTick(results); //TEMP DELETE THIS LATER
+
+
             if (results.landmarks?.length > 0) {
                 latestPoseVector = extractPoseVector(results.landmarks, results.handednesses);
                 if (latestPoseVector) {
@@ -353,3 +356,139 @@ export const SignManager = (() => {
 
 // for recording signs from the browser console
 window.SignManager = SignManager;
+
+
+
+// ==================== TEMPORARY SIGN RECORDER (DELETE LATER) ====================
+const TEMP_CONFIG = {
+    staticDelayMs: 2000,     // 2s delay before static snapshot
+    dynamicDelayMs: 2000,    // 2s get-ready countdown before dynamic timer starts
+    dynamicDurationMs: 1500, // 1.5s active recording timer for dynamic motion
+    dynamicFrames: 16
+};
+
+const tempRec = {
+    mode: null,        // "static" | "dynamic" | null
+    phase: "idle",     // "idle" | "countdown" | "recording"
+    phaseEnd: 0,
+    frames: []
+};
+
+function setTempHudText(text) {
+    const promptEl = document.getElementById("sign-prompt");
+    if (promptEl) promptEl.textContent = text;
+}
+
+function buildTempPoseVector(results) {
+    const landmarksList = results?.landmarks || [];
+    if (!landmarksList.length) return null;
+
+    const hands = landmarksList.map((lm, i) => ({
+        side: results.handednesses?.[i]?.[0]?.categoryName || (i === 0 ? "Left" : "Right"),
+        lm
+    }));
+    hands.sort((a, b) => (a.side === b.side ? 0 : a.side === "Left" ? -1 : 1));
+
+    const origin = hands[0].lm[0];
+    const raw = new Array(126).fill(0);
+
+    hands.slice(0, 2).forEach((hand, hIdx) => {
+        const offset = hIdx * 63;
+        hand.lm.forEach((pt, pIdx) => {
+            raw[offset + pIdx * 3]     = pt.x - origin.x;
+            raw[offset + pIdx * 3 + 1] = pt.y - origin.y;
+            raw[offset + pIdx * 3 + 2] = pt.z - origin.z;
+        });
+    });
+
+    const len = Math.hypot(...raw) || 1;
+    return raw.map((v) => v / len);
+}
+
+function finalizeDynamicFrames(frames) {
+    const flat = [];
+    for (let i = 0; i < TEMP_CONFIG.dynamicFrames; i++) {
+        const idx = Math.min(
+            frames.length - 1,
+            Math.round((i / (TEMP_CONFIG.dynamicFrames - 1)) * (frames.length - 1))
+        );
+        flat.push(...frames[idx]);
+    }
+    const len = Math.hypot(...flat) || 1;
+    return flat.map((v) => v / len);
+}
+
+window.addEventListener("keydown", (e) => {
+    if (e.repeat || ["INPUT", "TEXTAREA"].includes(e.target?.tagName)) return;
+
+    if (e.code === "Digit1") {
+        tempRec.mode = "static";
+        tempRec.phase = "countdown";
+        tempRec.phaseEnd = performance.now() + TEMP_CONFIG.staticDelayMs;
+        tempRec.frames = [];
+    } else if (e.code === "Digit2") {
+        tempRec.mode = "dynamic";
+        tempRec.phase = "countdown";
+        tempRec.phaseEnd = performance.now() + TEMP_CONFIG.dynamicDelayMs;
+        tempRec.frames = [];
+    } else if (e.code === "Escape" && tempRec.phase !== "idle") {
+        tempRec.phase = "idle";
+        tempRec.mode = null;
+        setTempHudText("Recording cancelled");
+    }
+});
+
+function tempRecorderTick(results) {
+    if (tempRec.phase === "idle") return;
+
+    const now = performance.now();
+    const vec = buildTempPoseVector(results);
+
+    // 1. Pre-record countdown (both static and dynamic)
+    if (tempRec.phase === "countdown") {
+        const left = Math.max(0, (tempRec.phaseEnd - now) / 1000);
+        if (left > 0) {
+            setTempHudText(`${tempRec.mode.toUpperCase()} in ${left.toFixed(1)}s...`);
+            return;
+        }
+
+        if (tempRec.mode === "static") {
+            tempRec.phase = "idle";
+            if (!vec) {
+                setTempHudText("No hand seen — press 1 again");
+                console.warn("[TEMP REC] Static capture failed: no hand detected.");
+                return;
+            }
+            setTempHudText("STATIC saved! Check Console (F12)");
+            console.log(`"new_static": ${JSON.stringify(vec)},`);
+            return;
+        }
+
+        // Switch dynamic into active timed recording
+        tempRec.phase = "recording";
+        tempRec.phaseEnd = now + TEMP_CONFIG.dynamicDurationMs;
+    }
+
+    // 2. Active timed recording (dynamic only)
+    if (tempRec.phase === "recording") {
+        if (vec) tempRec.frames.push(vec);
+
+        const remaining = Math.max(0, (tempRec.phaseEnd - now) / 1000);
+        const total = TEMP_CONFIG.dynamicDurationMs / 1000;
+        const elapsed = (total - remaining).toFixed(1);
+        setTempHudText(`REC DYNAMIC: ${elapsed}s / ${total.toFixed(1)}s`);
+
+        if (remaining <= 0) {
+            tempRec.phase = "idle";
+            if (tempRec.frames.length < 4) {
+                setTempHudText("Too few frames — press 2 again");
+                console.warn("[TEMP REC] Dynamic capture failed: keep hand in frame.");
+                return;
+            }
+            const dynamicVec = finalizeDynamicFrames(tempRec.frames);
+            setTempHudText(`DYNAMIC saved (${tempRec.frames.length} frames)! Check Console`);
+            console.log(`"new_dynamic": ${JSON.stringify(dynamicVec)},`);
+        }
+    }
+}
+// ================== END TEMPORARY SIGN RECORDER ==================

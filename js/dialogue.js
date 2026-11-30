@@ -2,9 +2,35 @@ import { unlockPhone, openPhone } from "./phone.js";
 
 
 export const SPRITES = {
-    girlsway1:  "images/girl-omb-sway1.png",
-    girlsway2:  "images/girl-omb-sway2.png",
-    girlsway3:  "images/girl-omb-sway3.png",
+
+    //Celine Sprites
+    girlSway1:  "images/girl-omb-sway1.png",
+    girlSway2:  "images/girl-omb-sway2.png",
+    girlSway3:  "images/girl-omb-sway3.png",
+
+    girlStandDefault: "images/girl-omb-stand-default.png",
+    girlStandSmug1: "images/girl-omb-stand-smug1.png",
+    girlStandSmug2: "images/girl-omb-stand-smug2.png",
+    girlStandAnoyyed: "images/girl-omb-stand-anoyyed.png",
+    girlStandTsundere1: "images/girl-omb-stand-tsundere1.png",
+    girlStandTsundere2: "images/girl-omb-stand-tsundere2.png",
+
+    girlBandStandDefault: "images/girlband-omb-stand-default.png",
+    girlBandStandSmug1: "images/girlband-omb-stand-smug1.png",
+    girlBandStandSmug2: "images/girlband-omb-stand-smug2.png",
+    girlBandStandAnoyyed: "images/girlband-omb-stand-anoyyed.png",
+    girlBandStandTsundere1: "images/girlband-omb-stand-tsundere1.png",
+    girlBandStandTsundere2: "images/girlband-omb-stand-tsundere2.png",
+    
+    girlDrawSmug1: "images/girl-omb-draw-smug1.png",
+    girlDrawTsundere1: "images/girl-omb-draw-tsundere1.png",
+
+    girlDrawFxSmug1: "images/girl-omb-drawfx-smug1.png",
+    girlDrawFxSmug2: "images/girl-omb-drawfx-smug2.png",
+    
+    girlHandsupSmug1: "images/girl-omb-handsup-smug1.png",
+    girlHandsupAnoyyed: "images/girl-omb-handsup-anoyyed.png",
+
 
     uncle: "images/pamanbuasfake.png"
 };
@@ -85,7 +111,7 @@ export const dialogues = {
     story: {
         lines: [
             //black bg sequence
-            /*
+            
             line(inner, "It was around late august.", { bg: "images/black.jpg", }),
             line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
             line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
@@ -107,8 +133,6 @@ export const dialogues = {
             line(inner, "Oh yeah, i should probably put this on now"),
             line(inner, "(enter your name)", {paper: playerOmbCard}),
             
-            
-            
             line(inner, "(i think im supposed to find my group)"),
             line(inner, "(i wish they could just find me instead tho)"),
             line(inner, "Damn its so hot here"),
@@ -116,31 +140,31 @@ export const dialogues = {
             {sfx:"footstep"},
             
             //celine appears
-            { name: "???", size: FULL, sprite: SPRITES.girlsway1, text: "..." },
-            line(me,      "Oh-Hey heyyy uh... um"),
+            { name: "???", size: FULL, sprite: SPRITES.girlSway1, text: "..." },
+            line(me,      "Oh-Hey heyyy"),
             line(me,      "uh... um"),
             line(me,      "Hello there?"),
             
-            { name: "???", size: FULL, sprite: SPRITES.girlsway2, text: "..." },
+            { name: "???", size: FULL, sprite: SPRITES.girlSway2, text: "..." },
             line(me,      "(i dont think she can hear me admist all the noise)"),
             line(me,      "HELLO THEREEEEEEEEEEEEEEEEEEEEEEEE!"),
-            { name: "???", size: FULL, sprite: SPRITES.girlsway3, text: "...", affection: -10 },
+            { name: "???", size: FULL, sprite: SPRITES.girlSway3, text: "...", affection: -10 },
             line(me,      "um"),
             
             
             line(me,      "(is she ignoring me on purpose)?"),
             
-            { name: "???", size: FULL, text: "(starts writing on a yellow sticky note)" },
-            */
-            { name: "{player}", paper: paper1},
-            { name: "{player}", text: "my name?"},
+            { name: "???", size: FULL, text: "(starts writing on a yellow sticky note)", sprite: SPRITES.girlDrawTsundere1},
             
-            line(me, "Hi whats ur name?", {
+            { name: "{name}", paper: paper1, sprite: SPRITES.girlDrawSmug1},
+            { name: "{name}", text: "my name?",
+            
+            
                 choices: [
                     { label: "tell her my name", nextScene: "sayYourName" },
                     { label: "show namecard",    nextScene: "showNameCard" }
                 ]
-            })
+            }
         ]
     },
 
@@ -148,9 +172,12 @@ export const dialogues = {
         lines: [
             line(me, "my names {name}"),
             { name: "???", size: FULL, text: "..." },
-            line(me, "(no response again)?", { nextScene: "celineIntroduces" })
+            line(me, "um"),
+            { name: "???", size: FULL, text: "...", affection: -10, sprite: SPRITES.girlHandsupAnoyyed}, //anoyyed
+            line(me, "UH, here just take my namecard", { nextScene: "celineIntroduces" })
         ]
     },
+
 
     showNameCard: {
         lines: [
@@ -162,6 +189,7 @@ export const dialogues = {
         lines: [
             // TODO: show Celine's OMB card here
             { name: "???", size: FULL, text: "(nods)" },
+            line(me, "can i see yours?"),
             { name: "???", size: FULL, text: "(she gleefully points at her card)" },
             { name: "???", size: FULL, text: "//shows omb card here" },
 

@@ -2,7 +2,7 @@
     position: fixed;
     bottom: 24px;
     right: 26px;
-    z-index: 50;
+    z-index: 9999;
 
     width: 70px;
     height: 128px;
@@ -141,15 +141,12 @@
     display: none;
 }
 
-/* ===== PHONE PANEL ===== */
-
-/* ===== PHONE LAUNCHER ===== */
 
 #phone-toggle {
     position: fixed;
     bottom: 24px;
     right: 24px;
-    z-index: 50;
+    z-index: 9999;
 
     width: 65px;
     height: 115px;

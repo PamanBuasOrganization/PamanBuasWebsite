@@ -50,12 +50,46 @@ export function startScene(sceneKey = "story") {
     stoppedForStory = true;
     stopBGM();
     setTrackSelectorHidden(true);
+    
+    const wrap = document.querySelector(".vn-character");
+    if (wrap) wrap.style.opacity = "";
+    
     window.location.hash = "#story";
     if (showLineRef) showLineRef(0);
 }
 
 export const startStoryScene = startScene;
 export const hasDialogueScene = (sceneKey) => Boolean(dialogues[sceneKey]);
+
+// fades character sprite in
+export function fadeInSprite(durationMs = 500) {
+    return () => {
+        const wrap = document.querySelector(".vn-character");
+        if (!wrap) return;
+        wrap.style.transition = "none";
+        wrap.style.opacity = "0";
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                wrap.style.transition = `height 0.25s ease, opacity ${durationMs}ms ease`;
+                wrap.style.opacity = "1";
+            });
+        });
+    };
+}
+
+// fades character sprite out
+export function fadeOutSprite(durationMs = 500) {
+    return () => {
+        const wrap = document.querySelector(".vn-character");
+        if (!wrap) return;
+        wrap.style.transition = `height 0.25s ease, opacity ${durationMs}ms ease`;
+        wrap.style.opacity = "0";
+    };
+}
+
+
+
+
 
 // sets up story state and input listeners
 export function initStory() {
@@ -323,7 +357,13 @@ export function initStory() {
             }
         }
 
+        //fade logicss
         if (typeof line.affection === "number") changeAffection(line.affection);
+        if (line.action === fadeInSprite || line.action === fadeOutSprite) {
+            line.action(500)();
+        } else if (typeof line.action === "function") {
+            line.action();
+        }
 
         updatePaper(line.paper);
 

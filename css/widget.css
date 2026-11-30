@@ -269,7 +269,7 @@
 /* affection meter popup */
 .affection-hud {
     position: relative;
-    top: 20px;
+    bottom: -650px;
     left: 35%;
     z-index: 110;
     width: 30%;

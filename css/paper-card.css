@@ -144,8 +144,8 @@
     background: transparent;
     color: var(--ink);
     font-family: inherit;
-    font-size: clamp(13px, 3.3vw, 17px);
-    font-weight: normal;
+    font-size: clamp(4px, 3.3vw, 30px);
+    font-weight: bold;
 }
 
 .paper-field input::placeholder { color: var(--myvar-paper-placeholder); }

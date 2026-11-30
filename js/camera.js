@@ -1,14 +1,13 @@
-
 import { STATIC_SIGNS, DYNAMIC_SIGNS } from "./sign-data.js";
 import { playSFX } from "./audio.js";
 
 const MEDIAPIPE_WASM  = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
 const GESTURE_MODEL   = "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task";
 
-const MOTION_FRAMES    = 16;   
-const MOTION_BUFFER_MAX = 24;  
+const MOTION_FRAMES     = 16;
+const MOTION_WINDOW_MS  = 1600;
 const STATIC_THRESHOLD  = 0.93;
-const DYNAMIC_THRESHOLD = 0.90;
+const DYNAMIC_THRESHOLD = 0.86;
 
 //dont touch
 
@@ -25,45 +24,62 @@ export const SignManager = (() => {
 
     // the state
     const motionBuffer = [];
+    let latestHands = null;
     let latestPoseVector = null;
     let recognizer = null;
     let stream = null;
     let isRunning = false;
     let lastVideoTime = -1;
-    let activeChallenge = null; 
+    let activeChallenge = null;
     let holdStartTime = null;
+    let dynamicCooldownUntil = 0;
+    let allowMirror = true;
 
-    
+
     //DONNNNTTT TOUCHHHHH
 
-    // friggin magic, use vector data from hands to detect hand signs
-    function extractPoseVector(landmarksList, handednesses) {
+    // grab left + right hand landmarks for one frame
+    function grabHands(landmarksList, handednesses) {
         if (!landmarksList || landmarksList.length === 0) return null;
 
-        // keep hands in a stable order (Left, then Right)
-        const hands = landmarksList.map((landmarks, i) => ({
-            landmarks,
-            side: handednesses?.[i]?.[0]?.categoryName || (i === 0 ? "Left" : "Right")
-        }));
-        hands.sort((a, b) => a.side.localeCompare(b.side));
+        let left = null;
+        let right = null;
 
-        const wrist = hands[0].landmarks[0];
-        const middleKnuckle = hands[0].landmarks[9];
-        const palmScale = Math.hypot(
-            middleKnuckle.x - wrist.x,
-            middleKnuckle.y - wrist.y,
-            middleKnuckle.z - wrist.z
-        ) || 1;
+        landmarksList.forEach((landmarks, i) => {
+            const side = handednesses?.[i]?.[0]?.categoryName || (i === 0 ? "Left" : "Right");
+            const flat = new Array(63);
+            for (let p = 0; p < landmarks.length; p++) {
+                flat[p * 3]     = landmarks[p].x;
+                flat[p * 3 + 1] = landmarks[p].y;
+                flat[p * 3 + 2] = landmarks[p].z;
+            }
+            if (side === "Left" && !left) left = flat;
+            else if (!right) right = flat;
+        });
+
+        return { left, right };
+    }
+
+    // friggin magic, turns hand landmarks into static vector data
+    function buildStaticVector(hands) {
+        if (!hands) return null;
+        const ordered = [hands.left, hands.right].filter(Boolean);
+        if (!ordered.length) return null;
+
+        const base = ordered[0];
+        const wx = base[0], wy = base[1], wz = base[2];
+        const palmScale = Math.hypot(base[27] - wx, base[28] - wy, base[29] - wz) || 1;
 
         //lowky dont even know
         const raw = [];
         for (let h = 0; h < 2; h++) {
-            if (hands[h]) {
-                for (const point of hands[h].landmarks) {
+            const hand = ordered[h];
+            if (hand) {
+                for (let p = 0; p < 63; p += 3) {
                     raw.push(
-                        (point.x - wrist.x) / palmScale,
-                        (point.y - wrist.y) / palmScale,
-                        (point.z - wrist.z) / palmScale
+                        (hand[p] - wx) / palmScale,
+                        (hand[p + 1] - wy) / palmScale,
+                        (hand[p + 2] - wz) / palmScale
                     );
                 }
             } else {
@@ -76,6 +92,95 @@ export const SignManager = (() => {
         return raw.map((v) => v / length);
     }
 
+    // checks how much the main hand moved between two frames
+    function frameMoveDist(a, b) {
+        const hA = a.left || a.right;
+        const hB = b.left || b.right;
+        if (!hA || !hB) return 0;
+
+        const wrist = Math.hypot(hB[0] - hA[0], hB[1] - hA[1], hB[2] - hA[2]);
+        const palm  = Math.hypot(hB[27] - hA[27], hB[28] - hA[28], hB[29] - hA[29]);
+        return (wrist + palm) * 0.5;
+    }
+
+    // trims idle dead space and locks anchor to frame 0 so movement across screen stays intact
+    function buildDynamicVector(frames, targetCount = MOTION_FRAMES) {
+        if (!frames || frames.length < 5) return null;
+
+        let start = 0;
+        let end = frames.length - 1;
+        while (start < end - 4 && frameMoveDist(frames[start], frames[start + 1]) < 0.008) start++;
+        while (end > start + 4 && frameMoveDist(frames[end - 1], frames[end]) < 0.008) end--;
+
+        const active = frames.slice(start, end + 1);
+        if (active.length < 5) return null;
+
+        const first = active[0].left || active[0].right;
+        const ox = first[0], oy = first[1], oz = first[2];
+        const palmScale = Math.hypot(first[27] - ox, first[28] - oy, first[29] - oz) || 1;
+
+        const flat = [];
+        for (let i = 0; i < targetCount; i++) {
+            const idx = Math.min(
+                Math.round((i / (targetCount - 1)) * (active.length - 1)),
+                active.length - 1
+            );
+            const f = active[idx];
+
+            for (const hand of [f.left, f.right]) {
+                if (!hand) {
+                    for (let k = 0; k < 63; k++) flat.push(0);
+                } else {
+                    for (let p = 0; p < 63; p += 3) {
+                        flat.push(
+                            (hand[p] - ox) / palmScale,
+                            (hand[p + 1] - oy) / palmScale,
+                            (hand[p + 2] - oz) / palmScale
+                        );
+                    }
+                }
+            }
+        }
+
+        const length = Math.hypot(...flat) || 1;
+        return flat.map((v) => v / length);
+    }
+
+    // flips saved 1-hand or 2-hand vectors so left/right both work
+    function mirrorVector(vec) {
+        if (!vec || vec.length < 126) return vec;
+
+        let twoHand = false;
+        for (let offset = 0; offset < vec.length; offset += 126) {
+            if (vec.slice(offset + 63, offset + 126).some((v) => v !== 0)) {
+                twoHand = true;
+                break;
+            }
+        }
+
+        if (!twoHand) {
+            return vec.map((v, i) => ((i % 126) < 63 && i % 3 === 0 && v !== 0 ? -v : v));
+        }
+
+        const wx = vec[63], wy = vec[64], wz = vec[65];
+        const out = new Array(vec.length);
+
+        for (let offset = 0; offset < vec.length; offset += 126) {
+            for (let i = 0; i < 63; i += 3) {
+                out[offset + i]     = -(vec[offset + 63 + i]     - wx) || 0;
+                out[offset + i + 1] =  (vec[offset + 63 + i + 1] - wy) || 0;
+                out[offset + i + 2] =  (vec[offset + 63 + i + 2] - wz) || 0;
+
+                out[offset + 63 + i]     = -(vec[offset + i]     - wx) || 0;
+                out[offset + 63 + i + 1] =  (vec[offset + i + 1] - wy) || 0;
+                out[offset + 63 + i + 2] =  (vec[offset + i + 2] - wz) || 0;
+            }
+        }
+
+        const length = Math.hypot(...out) || 1;
+        return out.map((v) => (v / length) || 0);
+    }
+
     // math magic, respectfully i choose to not understand ts
     function cosineSimilarity(vecA, vecB) {
         if (!vecA || !vecB || vecA.length !== vecB.length) return 0;
@@ -84,76 +189,49 @@ export const SignManager = (() => {
         return dot;
     }
 
-    function resampleSequence(frames, targetCount = MOTION_FRAMES) {
-        if (!frames || frames.length < 6) return null;
-
-        const flat = [];
-        for (let i = 0; i < targetCount; i++) {
-            const idx = Math.min(
-                Math.floor((i / (targetCount - 1)) * (frames.length - 1)),
-                frames.length - 1
-            );
-            flat.push(...frames[idx]);
-        }
-
-        const length = Math.hypot(...flat) || 1;
-        return flat.map((v) => v / length);
-    }
-
-    // find best match i think
-    function bestMatch(vector, library, threshold) {
+    // find best match i think (supports single vector or array of recordings)
+    function bestMatch(vector, library, threshold, useMirror = allowMirror) {
         let bestLabel = null;
         let bestScore = threshold;
 
-        for (const [label, saved] of Object.entries(library)) {
-            const score = cosineSimilarity(vector, saved);
-            if (score > bestScore) {
-                bestScore = score;
-                bestLabel = label;
+        for (const [label, entry] of Object.entries(library)) {
+            if (!entry || !entry.length) continue;
+            const templates = Array.isArray(entry[0]) ? entry : [entry];
+
+            for (const saved of templates) {
+                let score = cosineSimilarity(vector, saved);
+                if (useMirror) {
+                    score = Math.max(score, cosineSimilarity(vector, mirrorVector(saved)));
+                }
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestLabel = label;
+                }
             }
         }
         return bestLabel ? { label: bestLabel, confidence: bestScore } : null;
     }
 
-    // match the signs
-    const matchStaticSign  = (liveVec) => bestMatch(liveVec, STATIC_SIGNS, STATIC_THRESHOLD);
-    const matchDynamicSign = () => {
-        const liveSeq = resampleSequence(motionBuffer);
-        return liveSeq ? bestMatch(liveSeq, DYNAMIC_SIGNS, DYNAMIC_THRESHOLD) : null;
-    };
+    // match the signs across fast, medium, and slow windows
+    const matchStaticSign = (liveVec, useMirror) =>
+        bestMatch(liveVec, STATIC_SIGNS, STATIC_THRESHOLD, useMirror);
 
-    // Function just to record the vector data
+    function matchDynamicSign(now, useMirror) {
+        if (now < dynamicCooldownUntil || motionBuffer.length < 5) return null;
 
-    // record static
-    function recordStatic(label) {
-        if (!latestPoseVector) {
-            console.warn("No hand detected");
-            return;
+        let top = null;
+        for (const spanMs of [750, 1150, 1550]) {
+            const slice = motionBuffer
+                .filter((item) => now - item.t <= spanMs)
+                .map((item) => item.hands);
+
+            const liveSeq = buildDynamicVector(slice);
+            if (!liveSeq) continue;
+
+            const match = bestMatch(liveSeq, DYNAMIC_SIGNS, DYNAMIC_THRESHOLD, useMirror);
+            if (match && (!top || match.confidence > top.confidence)) top = match;
         }
-        STATIC_SIGNS[label] = latestPoseVector;
-        console.log(`Saved static sign "${label}". Copy this into STATIC_SIGNS:\n"${label}": ${JSON.stringify(latestPoseVector)},`);
-    }
-
-    //record motion
-    function recordMotion(label, durationMs = 1500) {
-        console.log(`Recording "${label}" in 1 second... get ready!`);
-        setTimeout(() => {
-            const captured = [];
-            const interval = setInterval(() => {
-                if (latestPoseVector) captured.push(latestPoseVector);
-            }, 50);
-
-            setTimeout(() => {
-                clearInterval(interval);
-                const sequenceVec = resampleSequence(captured);
-                if (!sequenceVec) {
-                    console.warn("Not enough hand frames captured.");
-                    return;
-                }
-                DYNAMIC_SIGNS[label] = sequenceVec;
-                console.log(`Saved moving sign "${label}". Copy this into DYNAMIC_SIGNS:\n"${label}": ${JSON.stringify(sequenceVec)},`);
-            }, durationMs);
-        }, 1000);
+        return top;
     }
 
 
@@ -165,7 +243,6 @@ export const SignManager = (() => {
         if (recognizer) return;
         statusEl.textContent = "Loading AI model...";
 
-        //moved from top
         const { FilesetResolver, GestureRecognizer } = await import(
             "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs"
         );
@@ -236,6 +313,7 @@ export const SignManager = (() => {
         video.srcObject = null;
         hud.hidden = true;
         if (camCheckbox) camCheckbox.checked = false;
+        latestHands = null;
         latestPoseVector = null;
         motionBuffer.length = 0;
         resetHold();
@@ -272,7 +350,7 @@ export const SignManager = (() => {
 
         const target = String(activeChallenge.sign);
         const isMatch = target === "Thumb_Up"
-            ? builtinGesture === "Thumb_Up"  
+            ? builtinGesture === "Thumb_Up"
             : detectedSign === target;
 
         const isMotionSign = Boolean(DYNAMIC_SIGNS[target]);
@@ -284,6 +362,7 @@ export const SignManager = (() => {
 
         if (isMotionSign) {
             motionBuffer.length = 0;
+            dynamicCooldownUntil = performance.now() + 650;
             completeChallenge();
             return;
         }
@@ -302,23 +381,32 @@ export const SignManager = (() => {
     function detectLoop() {
         if (!isRunning) return;
 
-        // only analyse when the video has a new frame
         if (video.readyState >= 2 && video.currentTime !== lastVideoTime) {
             lastVideoTime = video.currentTime;
-            const results = recognizer.recognizeForVideo(video, performance.now());
+            const now = performance.now();
+            const results = recognizer.recognizeForVideo(video, now);
 
-            tempRecorderTick(results); //TEMP DELETE THIS LATER
-
+            tempRecorderTick(now); // temp delete later
 
             if (results.landmarks?.length > 0) {
-                latestPoseVector = extractPoseVector(results.landmarks, results.handednesses);
-                if (latestPoseVector) {
-                    motionBuffer.push(latestPoseVector);
-                    if (motionBuffer.length > MOTION_BUFFER_MAX) motionBuffer.shift();
+                latestHands = grabHands(results.landmarks, results.handednesses);
+                latestPoseVector = buildStaticVector(latestHands);
+
+                if (latestHands) {
+                    motionBuffer.push({ t: now, hands: latestHands });
+                    while (motionBuffer.length && now - motionBuffer[0].t > MOTION_WINDOW_MS) {
+                        motionBuffer.shift();
+                    }
                 }
 
-                const staticMatch  = matchStaticSign(latestPoseVector);
-                const dynamicMatch = matchDynamicSign();
+                const useMirror    = activeChallenge?.mirror ?? allowMirror;
+                const staticMatch  = matchStaticSign(latestPoseVector, useMirror);
+                const dynamicMatch = matchDynamicSign(now, useMirror);
+
+                if (dynamicMatch) {
+                    motionBuffer.length = 0;
+                    dynamicCooldownUntil = now + 650;
+                }
 
                 const topGesture = results.gestures?.[0]?.[0];
                 const builtinGesture = (topGesture && topGesture.categoryName !== "None" && topGesture.score > 0.6)
@@ -335,6 +423,7 @@ export const SignManager = (() => {
 
                 evaluateSign(detectedSign, builtinGesture);
             } else {
+                latestHands = null;
                 latestPoseVector = null;
                 motionBuffer.length = 0;
                 detectedEl.textContent = "No hand";
@@ -351,144 +440,76 @@ export const SignManager = (() => {
     });
     closeBtn?.addEventListener("click", stopCamera);
 
-    return { startCamera, stopCamera, setChallenge, recordStatic, recordMotion };
-})();
+    // temp recorder, delete later
+    const tempRec = { mode: null, phase: "idle", phaseEnd: 0, frames: [] };
 
-// for recording signs from the browser console
-window.SignManager = SignManager;
+    window.addEventListener("keydown", (e) => {
+        if (e.repeat || ["INPUT", "TEXTAREA"].includes(e.target?.tagName)) return;
 
-
-
-// ==================== TEMPORARY SIGN RECORDER (DELETE LATER) ====================
-const TEMP_CONFIG = {
-    staticDelayMs: 2000,     // 2s delay before static snapshot
-    dynamicDelayMs: 2000,    // 2s get-ready countdown before dynamic timer starts
-    dynamicDurationMs: 1500, // 1.5s active recording timer for dynamic motion
-    dynamicFrames: 16
-};
-
-const tempRec = {
-    mode: null,        // "static" | "dynamic" | null
-    phase: "idle",     // "idle" | "countdown" | "recording"
-    phaseEnd: 0,
-    frames: []
-};
-
-function setTempHudText(text) {
-    const promptEl = document.getElementById("sign-prompt");
-    if (promptEl) promptEl.textContent = text;
-}
-
-function buildTempPoseVector(results) {
-    const landmarksList = results?.landmarks || [];
-    if (!landmarksList.length) return null;
-
-    const hands = landmarksList.map((lm, i) => ({
-        side: results.handednesses?.[i]?.[0]?.categoryName || (i === 0 ? "Left" : "Right"),
-        lm
-    }));
-    hands.sort((a, b) => (a.side === b.side ? 0 : a.side === "Left" ? -1 : 1));
-
-    const origin = hands[0].lm[0];
-    const raw = new Array(126).fill(0);
-
-    hands.slice(0, 2).forEach((hand, hIdx) => {
-        const offset = hIdx * 63;
-        hand.lm.forEach((pt, pIdx) => {
-            raw[offset + pIdx * 3]     = pt.x - origin.x;
-            raw[offset + pIdx * 3 + 1] = pt.y - origin.y;
-            raw[offset + pIdx * 3 + 2] = pt.z - origin.z;
-        });
+        if (e.code === "Digit1" || e.code === "Digit2") {
+            tempRec.mode = e.code === "Digit1" ? "static" : "dynamic";
+            tempRec.phase = "countdown";
+            tempRec.phaseEnd = performance.now() + 2000;
+            tempRec.frames = [];
+        } else if (e.code === "Escape" && tempRec.phase !== "idle") {
+            tempRec.phase = "idle";
+            tempRec.mode = null;
+            if (promptEl) promptEl.textContent = "Recording cancelled";
+        }
     });
 
-    const len = Math.hypot(...raw) || 1;
-    return raw.map((v) => v / len);
-}
+    function tempRecorderTick(now) {
+        if (tempRec.phase === "idle") return;
 
-function finalizeDynamicFrames(frames) {
-    const flat = [];
-    for (let i = 0; i < TEMP_CONFIG.dynamicFrames; i++) {
-        const idx = Math.min(
-            frames.length - 1,
-            Math.round((i / (TEMP_CONFIG.dynamicFrames - 1)) * (frames.length - 1))
-        );
-        flat.push(...frames[idx]);
-    }
-    const len = Math.hypot(...flat) || 1;
-    return flat.map((v) => v / len);
-}
-
-window.addEventListener("keydown", (e) => {
-    if (e.repeat || ["INPUT", "TEXTAREA"].includes(e.target?.tagName)) return;
-
-    if (e.code === "Digit1") {
-        tempRec.mode = "static";
-        tempRec.phase = "countdown";
-        tempRec.phaseEnd = performance.now() + TEMP_CONFIG.staticDelayMs;
-        tempRec.frames = [];
-    } else if (e.code === "Digit2") {
-        tempRec.mode = "dynamic";
-        tempRec.phase = "countdown";
-        tempRec.phaseEnd = performance.now() + TEMP_CONFIG.dynamicDelayMs;
-        tempRec.frames = [];
-    } else if (e.code === "Escape" && tempRec.phase !== "idle") {
-        tempRec.phase = "idle";
-        tempRec.mode = null;
-        setTempHudText("Recording cancelled");
-    }
-});
-
-function tempRecorderTick(results) {
-    if (tempRec.phase === "idle") return;
-
-    const now = performance.now();
-    const vec = buildTempPoseVector(results);
-
-    // 1. Pre-record countdown (both static and dynamic)
-    if (tempRec.phase === "countdown") {
-        const left = Math.max(0, (tempRec.phaseEnd - now) / 1000);
-        if (left > 0) {
-            setTempHudText(`${tempRec.mode.toUpperCase()} in ${left.toFixed(1)}s...`);
-            return;
-        }
-
-        if (tempRec.mode === "static") {
-            tempRec.phase = "idle";
-            if (!vec) {
-                setTempHudText("No hand seen — press 1 again");
-                console.warn("[TEMP REC] Static capture failed: no hand detected.");
+        if (tempRec.phase === "countdown") {
+            const left = Math.max(0, (tempRec.phaseEnd - now) / 1000);
+            if (left > 0) {
+                if (promptEl) promptEl.textContent = `${tempRec.mode.toUpperCase()} in ${left.toFixed(1)}s...`;
                 return;
             }
-            setTempHudText("STATIC saved! Check Console (F12)");
-            console.log(`"new_static": ${JSON.stringify(vec)},`);
-            return;
-        }
 
-        // Switch dynamic into active timed recording
-        tempRec.phase = "recording";
-        tempRec.phaseEnd = now + TEMP_CONFIG.dynamicDurationMs;
-    }
-
-    // 2. Active timed recording (dynamic only)
-    if (tempRec.phase === "recording") {
-        if (vec) tempRec.frames.push(vec);
-
-        const remaining = Math.max(0, (tempRec.phaseEnd - now) / 1000);
-        const total = TEMP_CONFIG.dynamicDurationMs / 1000;
-        const elapsed = (total - remaining).toFixed(1);
-        setTempHudText(`REC DYNAMIC: ${elapsed}s / ${total.toFixed(1)}s`);
-
-        if (remaining <= 0) {
-            tempRec.phase = "idle";
-            if (tempRec.frames.length < 4) {
-                setTempHudText("Too few frames — press 2 again");
-                console.warn("[TEMP REC] Dynamic capture failed: keep hand in frame.");
+            if (tempRec.mode === "static") {
+                tempRec.phase = "idle";
+                if (!latestPoseVector) {
+                    if (promptEl) promptEl.textContent = "No hand seen — press 1 again";
+                    return;
+                }
+                if (promptEl) promptEl.textContent = "STATIC saved! Check console";
+                console.log(`"new_static": ${JSON.stringify(latestPoseVector)},`);
                 return;
             }
-            const dynamicVec = finalizeDynamicFrames(tempRec.frames);
-            setTempHudText(`DYNAMIC saved (${tempRec.frames.length} frames)! Check Console`);
-            console.log(`"new_dynamic": ${JSON.stringify(dynamicVec)},`);
+
+            tempRec.phase = "recording";
+            tempRec.phaseEnd = now + 1500;
+        }
+
+        if (tempRec.phase === "recording") {
+            if (latestHands) tempRec.frames.push(latestHands);
+
+            const remaining = Math.max(0, (tempRec.phaseEnd - now) / 1000);
+            const elapsed = (1.5 - remaining).toFixed(1);
+            if (promptEl) promptEl.textContent = `REC DYNAMIC: ${elapsed}s / 1.5s`;
+
+            if (remaining <= 0) {
+                tempRec.phase = "idle";
+                const seq = buildDynamicVector(tempRec.frames);
+                if (!seq) {
+                    if (promptEl) promptEl.textContent = "Too few frames — press 2 again";
+                    return;
+                }
+                if (promptEl) promptEl.textContent = `DYNAMIC saved (${tempRec.frames.length} frames)! Check console`;
+                console.log(`"new_dynamic": ${JSON.stringify(seq)},`);
+            }
         }
     }
-}
-// ================== END TEMPORARY SIGN RECORDER ==================
+
+    return {
+        startCamera,
+        stopCamera,
+        setChallenge,
+        mirrorVector,
+        setMirror: (enabled) => { allowMirror = Boolean(enabled); }
+    };
+})();
+
+window.SignManager = SignManager;

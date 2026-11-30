@@ -174,7 +174,6 @@ export const dialogues = {
     story: {
         
         lines: [
-            {affection: -10},
             //black bg sequence
             line(inner, "It was around late august.", { bg: "images/black.jpg", }),
             line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
@@ -293,7 +292,7 @@ askIfDeaf: {
         
         line(me,      "(i couldve handled that better)"),
         line(me,      "(damn it)"),
-        line(me,      "(anyways, the PIC (person in charge) seems to be hard at work)"),
+        line(me,      "(anyways, the PIC seems to be hard at work)"),
         
         line(pic,    "Cane, is Cane present!"),
         { name: "distant voice", text: "im here your honor"},
@@ -384,7 +383,7 @@ foundCeline: {
         { name: "{name}", text: "(i wonder how it's like to live that life)"},
         { name: "{name}", text: "(her eyes has that same lonely glimmer to it)"},
         { name: "{name}", text: "(oh yeah im still talking to someone)", sprite: SPRITES.girlStandTsundere1},
-        { name: "{name}", text: '"akward thumbs up"'},
+        { name: "{name}", text: "[akward thumbs up]"},
         { name: "Celine III", text: "...", sprite: SPRITES.girlStandSmug2},
 
         { name: "Celine III", size: FULL, text: "(starts writing on a yellow sticky note)", sprite: SPRITES.girlDrawFxSmug2},

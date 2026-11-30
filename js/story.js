@@ -322,7 +322,7 @@ export function initStory() {
             }
         }
 
-        if (typeof line.action === "function") line.action();
+        if (typeof line.affection === "number") changeAffection(line.affection);
 
         updatePaper(line.paper);
 

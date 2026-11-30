@@ -90,7 +90,7 @@ body.in-story .story-background {
     color: var(--myvar-text-light, #0b1020);
     border-radius: 999px;
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.2rem;
     letter-spacing: 0.03em;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
@@ -100,20 +100,21 @@ body.in-story .story-background {
 }
 
 .vn-text {
-    margin: 6px 0 0;
-    font-size: 20px;
+    margin: 8px 8px 0;
+    font-size: 1.3rem;
     line-height: 1.55;
     white-space: pre-wrap;
-    font-weight: 530;
+    font-weight: bold;
 }
 
 .vn-next-indicator {
     position: absolute;
-    right: 22px;
-    bottom: 14px;
+    left:16px;
+    bottom: 87.5px;
     font-size: 1rem;
     color: var(--myvar-accent-color, #00bbfa);
     animation: vnBounce 1s infinite ease-in-out;
+    rotate: -90deg;
 }
 
 @keyframes vnBounce {

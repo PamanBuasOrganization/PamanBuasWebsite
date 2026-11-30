@@ -76,7 +76,7 @@ export const dialogues = {
     // Act 1
     story: {
         lines: [
-            line(meWithUncle, "yes uncle", { action: openPhone }),
+            line(inner, "yes uncle", { affection: 15 }),
             line(inner, "It was around late august.", { bg: "images/black.jpg" }),
             line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
             line(inner, "Honestly, i didn't plan on going to university at all before i got here."),

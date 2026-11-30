@@ -265,3 +265,76 @@
     stroke-dasharray: 163.36;
     stroke-dashoffset: 163.36;
 }
+
+/* affection meter popup */
+.affection-hud {
+    position: relative;
+    top: 20px;
+    left: 35%;
+    z-index: 110;
+    width: 30%;
+    padding: 8px 14px;
+    background-color: var(--myvar-panel-bg);
+    color: var(--myvar-panel-text);
+    border: 4px solid var(--myvar-accent-color);
+    border-radius: 12px;
+    
+    font-size: 1rem;
+    font-weight: bold;
+    pointer-events: none;
+    opacity: 0;
+ 
+    transition: opacity 0.5s ease, transform 0.35s ease;
+}
+
+.affection-hud[hidden] {
+    display: none;
+}
+
+.affection-hud.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.affection-hud.shaking {
+    animation: affectionShake 0.4s ease;
+}
+
+.affection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    color: var(--myvar-accent-color);
+    letter-spacing: 0.04em;
+}
+
+#affection-delta {
+    color: var(--myvar-secondary-color);
+    font-weight: 700;
+}
+
+.affection-track {
+    width: 100%;
+    height: 12px;
+    background-color: var(--myvar-secondary-light);
+    border: 2px solid var(--myvar-accent-color);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.affection-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff5d8f, #ff8fab);
+    border-radius: 999px;
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes affectionShake {
+    0%, 100% { transform: translate(0, 0); }
+    20%      { transform: translate(-5px, 2px) rotate(-1deg); }
+    40%      { transform: translate(5px, -2px) rotate(1deg); }
+    60%      { transform: translate(-4px, -1px) rotate(-0.5deg); }
+    80%      { transform: translate(4px, 1px) rotate(0.5deg); }
+}

@@ -1,7 +1,3 @@
-import {
-    FilesetResolver,
-    GestureRecognizer
-} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 
 import { STATIC_SIGNS, DYNAMIC_SIGNS } from "./sign-data.js";
 import { playSFX } from "./audio.js";
@@ -168,6 +164,11 @@ export const SignManager = (() => {
     async function initModel() {
         if (recognizer) return;
         statusEl.textContent = "Loading AI model...";
+
+        //moved from top
+        const { FilesetResolver, GestureRecognizer } = await import(
+            "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs"
+        );
 
         const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_WASM);
         recognizer = await GestureRecognizer.createFromOptions(vision, {

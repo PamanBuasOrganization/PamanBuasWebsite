@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="css/story.css">
     <link rel="stylesheet" href="css/paper-card.css">
     <link rel="stylesheet" href="css/widget.css">
+    <link rel="stylesheet" href="css/phone.css">
     <link rel="stylesheet" href="css/dark-mode.css">
 </head>
 
@@ -33,7 +34,7 @@
 
     <!-- second black screen, shows while the music intro plays -->
     <div id="intro-screen">
-        <p>hands on ASL experience</p>
+        <p>An ASL learning experience</p>
     </div>
 
 
@@ -248,7 +249,7 @@
 
         <div class="vn-dialogue-box">
             <div class="vn-name-tag" id="vn-name">Paman Buas</div>
-            <p class="vn-text" id="vn-text">Thinking...</p>
+            <p class="vn-text" id="vn-text">Yo i think u broke something</p>
             <span class="vn-next-indicator">▼</span>
         </div>
     </section>
@@ -292,7 +293,7 @@
                 <span>camera ui</span>
             </label>
             
-            <!-- option 2-->
+            <!-- option 2--> 
             <label class="acc-item acc-option">
                 <input type="checkbox" id="opt-2">
                 <span>option 2</span>
@@ -365,22 +366,96 @@
         </div>
     </div>
 
-    <!-- Jumpscare overlay -->
+    <!-- fnaf overlay -->
     <div id="jumpscare">
         <img src="images/horse.webp" alt="BOO!">
     </div>
 
-    <!-- all behaviour lives in js/ (main.js imports the rest) -->
-    <script type="module" src="js/main.js"></script>
+    
+    <!--
+        <div id="secretSongVisual">
+            <img src="images/tuff.png" alt="Secret Song Easter Egg">
+        </div>
+        
+        <div id="musicVisual">
+            <img id="musicVisualImage" src="" alt="Music artwork">
+        </div>
+    -->
+    
+    
+    <!-- pone launcher -->
+    <button id="phone-toggle" aria-label="Open phone">
+        <div class="phone-brand-mini">MRBIST</div>
+        <div class="phone-screen-mini">▣</div>
+        <div class="phone-home-mini"></div>
+    </button>
+    
+    <!-- full pone -->
+    <div id="phone-panel">
+        
+        <!-- Brand -->
+        <div class="phone-brand">MRBIST</div> 
+        
+        <!-- Earpiece + camera -->
+        <div class="phone-speaker">
+            <div class="phone-earpiece"></div>
+            <div class="phone-camera"></div>
+        </div>
+        
+    <!-- Screen -->
+    <div class="phone-screen">
+        
+        <div class="phone-statusbar">
+            <span>09:41</span>
+            <span>● ● ● ▰</span>
+        </div>
+        
+        <div class="phone-app-header">
+            <span>PHONE</span>
+            <button id="phone-close">×</button>
+        </div>
+        
+        <div class="phone-app-content" id="phone-app-content">
+            
+            <!-- HOME SCREEN -->
+            <div id="phone-home-screen">
+                <div class="phone-app-grid">
+                    
+                    <button class="phone-app-icon" data-app="messages">
+                        <div class="app-icon-img">💬</div>
+                        <span>Messages</span>
+                    </button>
+                    
+                    <button class="phone-app-icon" data-app="dictionary">
+                        <div class="app-icon-img">🤟</div>
+                        <span>Dictionary</span>
+                    </button>
+                    
+                    <button class="phone-app-icon" data-app="notes">
+                        <div class="app-icon-img">📝</div>
+                <span>Notes</span>
+            </button>
+            
+            <button class="phone-app-icon" data-app="settings">
+                <div class="app-icon-img">⚙️</div>
+                <span>Settings</span>
+            </button>
+            
+            </div>
+        </div>
+    
+        <!-- APP VIEW -->
+        <div id="phone-app-view" hidden></div>
+    
+        </div>
+    </div>
+
+<!-- Home button -->
+<button class="phone-home" aria-label="Home"></button>
+
+</div>
+
+<!-- all behaviour lives in js, (main.js imports the rest) -->
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
-
-    <!--
-    <div id="secretSongVisual">
-        <img src="images/tuff.png" alt="Secret Song Easter Egg">
-    </div>
-
-    <div id="musicVisual">
-        <img id="musicVisualImage" src="" alt="Music artwork">
-    </div>
-    -->

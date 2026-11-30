@@ -1,5 +1,7 @@
 import { dialogues } from "./story-data.js";
 import { playSFX, playBGM, stopBGM } from "./audio.js";
+import { unlockPhone, openPhone, closePhone } from "./phone.js";
+
 
 const simState = {
     playerName: "",
@@ -320,7 +322,7 @@ export function initStory() {
             }
         }
 
-        if (typeof line.affection === "number") changeAffection(line.affection);
+        if (typeof line.action === "function") line.action();
 
         updatePaper(line.paper);
 
@@ -411,7 +413,7 @@ export function initStory() {
     syncStoryHash();
 
     vnOverlay?.addEventListener("click", (event) => {
-        if (event.target.closest(".vn-skip, .paper-card")) return;
+        if (event.target.closest(".vn-skip, .paper-card, #phone-toggle, #phone-panel")) return;
         advanceDialogue();
     });
 

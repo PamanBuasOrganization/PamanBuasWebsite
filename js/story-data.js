@@ -1,3 +1,6 @@
+import { unlockPhone, openPhone } from "./phone.js";
+
+
 export const SPRITES = {
     girlPeace:  "images/girl-omb-sway.png",
 
@@ -73,6 +76,7 @@ export const dialogues = {
     // Act 1
     story: {
         lines: [
+            line(meWithUncle, "yes uncle", { action: openPhone }),
             line(inner, "It was around late august.", { bg: "images/black.jpg" }),
             line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
             line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
@@ -253,7 +257,8 @@ export const dialogues = {
     askUncle: {
         lines: [
             line(uncle,       "Hey there kiddo, you said you wanted to learn sign language"),
-            line(meWithUncle, "yes uncle")
+            line(meWithUncle, "yes uncle", { action: unlockPhone, action: openPhone}),
+            line(uncle,       "fone"),
         ]
     }
 };

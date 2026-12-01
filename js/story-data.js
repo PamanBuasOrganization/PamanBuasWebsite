@@ -76,19 +76,6 @@ export const dialogues = {
     // Act 1
     story: {
         lines: [
-            line(inner, "[TEST 1/3] Remembering Uncle's lesson: What is your major?", {
-                bg: "images/black.jpg",
-                action: () => window.openSignQuiz?.("major")
-            }),
-            line(inner, "[TEST 2/3] Night practice with Paman Buas (4 greetings + I love you)", {
-                action: () => window.openSignQuiz?.("night_practice")
-            }),
-            line(inner, "[TEST 3/3] Next day meeting Celine (4 greetings + 100% affection confession check)", {
-                action: () => window.openSignQuiz?.("celine_reunion", {
-                    onConfess:  () => console.log("Signed I love you to Celine!"), //100 affection
-                    onContinue: () => console.log(" continuing normal story.") // - affection
-                })
-            }),
             line(inner, "It was a   round late august.", { bg: "images/black.jpg" }),
             line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
             line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
@@ -254,7 +241,10 @@ export const dialogues = {
             }),
             line(celine, "she stares at the armband wondering what it means"),
             line(me,     "(I catch her attention by waving my arm)"),
-            // TODO: sign quiz here: "what's ur major?"
+            line(inner, "[TEST 1/3] Remembering Uncle's lesson: What is your major?", { //quiz 1
+                bg: "images/omb_bg.jpg",
+                action: () => window.openSignQuiz?.("major")
+            }),
             line(celine, "(she starts signing something, but its too fast for me to understand)"),
             line(celine, "(she looks at my confused face)"),
             line(celine, "(then starts writing on her sticky note)"),
@@ -271,6 +261,15 @@ export const dialogues = {
             line(uncle,       "Hey there kiddo, you said you wanted to learn sign language"),
             line(meWithUncle, "yes uncle", { action: unlockPhone, action: openPhone}),
             line(uncle,       "fone"),
+            line(inner, "[TEST 2/3] Night practice with Paman Buas (4 greetings + I love you)", {
+                action: () => window.openSignQuiz?.("night_practice")
+            }),
+            line(inner, "[TEST 3/3] Next day meeting Celine (4 greetings + 100% affection confession check)", {
+                action: () => window.openSignQuiz?.("celine_reunion", {
+                    onConfess:  () => console.log("Signed I love you to Celine!"), //100 affection
+                    onContinue: () => console.log(" continuing normal story.") // - affection
+                })
+            }),
         ]
     }
 };

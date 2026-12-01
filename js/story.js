@@ -158,6 +158,10 @@ export function initStory() {
             playSFX("affection");
         }, 800);
 
+        window.storyAffection = {
+        get: () => simState.affection,
+        change: (amount) => changeAffection(amount)
+    };
         window.addStoryAffection = changeAffection;
         window.getStoryAffection = () => simState.affection;
         

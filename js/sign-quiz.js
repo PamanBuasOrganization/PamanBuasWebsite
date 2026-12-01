@@ -1,19 +1,20 @@
 import { SignManager } from "./camera.js";
-import { playSFX } from "./audio.js";
 
 const HOLD_MS = 3000;
 const RING_RADIUS = 26;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ~163.36
 
-// Sign keys must match keys recorded in STATIC_SIGNS or DYNAMIC_SIGNS 
 export const QUIZ_STAGES = {
     major: {
         title: "Remembering Paman Buas's Lesson",
         steps: [
             {
-                sign: "what_is_your_major",
-                prompt: 'Sign: "What is your major?"',
-                hint: "Hold the sign steady for 3 seconds",
+                phrase: "What is your major?",
+                words: [
+                    { sign: "what",  label: "WHAT" },
+                    { sign: "your",  label: "YOUR" },
+                    { sign: "major", label: "MAJOR" }
+                ],
                 points: 25
             }
         ]
@@ -21,47 +22,106 @@ export const QUIZ_STAGES = {
     night_practice: {
         title: "Night Practice with Paman Buas",
         steps: [
-            { sign: "hi_how_are_you", prompt: '1/5 — Sign: "Hi, how are you?"', points: 15 },
-            { sign: "how_is_your_day", prompt: '2/5 — Sign: "How is your day?"', points: 15 },
-            { sign: "bye_bye",         prompt: '3/5 — Sign: "Bye bye"', points: 15 },
-            { sign: "whats_your_name", prompt: '4/5 — Sign: "What\'s your name?"', points: 15 },
-            { sign: "i_love_you",      prompt: 'Bonus 5/5 — Sign: "I love you"', points: 15 }
+            {
+                phrase: "Hi, how are you?",
+                words: [
+                    { sign: "hi",  label: "HI" },
+                    { sign: "how", label: "HOW" },
+                    { sign: "you", label: "YOU" }
+                ],
+                points: 15
+            },
+            {
+                phrase: "How is your day?",
+                words: [
+                    { sign: "how",  label: "HOW" },
+                    { sign: "your", label: "YOUR" },
+                    { sign: "day",  label: "DAY" }
+                ],
+                points: 15
+            },
+            {
+                phrase: "Bye bye",
+                words: [
+                    { sign: "bye", label: "BYE-BYE" }
+                ],
+                points: 15
+            },
+            {
+                phrase: "What's your name?",
+                words: [
+                    { sign: "what", label: "WHAT" },
+                    { sign: "your", label: "YOUR" },
+                    { sign: "name", label: "NAME" }
+                ],
+                points: 15
+            },
+            {
+                phrase: "Bonus: I love you",
+                words: [
+                    { sign: "i_love_you", label: "I LOVE YOU 🤟" }
+                ],
+                points: 15
+            }
         ]
     },
     celine_reunion: {
         title: "Signing with Celine",
         steps: [
-            { sign: "hi_how_are_you", prompt: '1/4 — Sign: "Hi, how are you?"', points: 10 },
-            { sign: "how_is_your_day", prompt: '2/4 — Sign: "How is your day?"', points: 10 },
-            { sign: "bye_bye",         prompt: '3/4 — Sign: "Bye bye"', points: 10 },
-            { sign: "whats_your_name", prompt: '4/4 — Sign: "What\'s your name?"', points: 10 }
+            {
+                phrase: "Hi, how are you?",
+                words: [
+                    { sign: "hi",  label: "HI" },
+                    { sign: "how", label: "HOW" },
+                    { sign: "you", label: "YOU" }
+                ],
+                points: 10
+            },
+            {
+                phrase: "How is your day?",
+                words: [
+                    { sign: "how",  label: "HOW" },
+                    { sign: "your", label: "YOUR" },
+                    { sign: "day",  label: "DAY" }
+                ],
+                points: 10
+            },
+            {
+                phrase: "Bye bye",
+                words: [
+                    { sign: "bye", label: "BYE-BYE" }
+                ],
+                points: 10
+            },
+            {
+                phrase: "What's your name?",
+                words: [
+                    { sign: "what", label: "WHAT" },
+                    { sign: "your", label: "YOUR" },
+                    { sign: "name", label: "NAME" }
+                ],
+                points: 10
+            }
         ],
         confessionStep: {
-            sign: "i_love_you",
-            prompt: '♥ 100% Affection Unlocked! Sign: "I love you"',
+            phrase: "♥ 100% Affection Unlocked! Confess to Celine:",
+            words: [
+                { sign: "i_love_you", label: "I LOVE YOU 🤟" }
+            ],
             hint: "Confess your feelings to Celine!",
             points: 0
         }
     }
 };
 
-// Affection state (persists across scenes)
-let affection = 0;
-
 export function getAffection() {
-    return typeof window.getStoryAffection === "function"
-        ? window.getStoryAffection()
-        : affection;
+    return window.storyAffection ? window.storyAffection.get() : 0;
 }
 
 export function addAffection(delta) {
-    if (typeof window.addStoryAffection === "function") {
-        window.addStoryAffection(delta);
-        affection = window.getStoryAffection();
-        return;
+    if (window.storyAffection) {
+        window.storyAffection.change(delta);
     }
-    // fallback if called outside story
-    affection = Math.max(0, Math.min(100, affection + delta));
 }
 
 export function initSignQuiz() {
@@ -99,44 +159,54 @@ export function initSignQuiz() {
         releaseCamera();
     }
 
-    function runSingleStep(step, labelText, token) {
+    function waitForWord(wordObj, step, wordIdx, labelText, token) {
         return new Promise((resolve) => {
             if (token !== sessionToken) return resolve(false);
 
             setRing(0);
             if (stepBadge) stepBadge.textContent = labelText;
-            if (promptEl)  promptEl.textContent  = step.prompt;
-            if (hintEl)    hintEl.textContent    = step.hint || "Hold your hand sign for 3 seconds";
-            if (statusEl)  statusEl.textContent  = "Waiting for sign...";
+
+            const breakdown = step.words
+                .map((w, idx) => (idx === wordIdx ? `[ ${w.label} ]` : w.label))
+                .join(" → ");
+
+            if (promptEl) {
+                promptEl.innerHTML = `"${step.phrase}"<br><small style="font-size:0.95rem;">${breakdown}</small>`;
+            }
+            if (hintEl)   hintEl.textContent   = step.hint || `Sign "${wordObj.label}" and hold for 3 seconds`;
+            if (statusEl) statusEl.textContent = `Waiting for: ${wordObj.label}`;
 
             SignManager.setChallenge({
-                sign: step.sign,
+                sign: wordObj.sign,
                 holdMs: HOLD_MS,
                 onProgress: (p) => {
                     if (token !== sessionToken) return;
                     setRing(p);
                     if (statusEl) {
                         statusEl.textContent = p > 0
-                            ? `Hold steady... ${Math.ceil((1 - p) * (HOLD_MS / 1000))}s`
-                            : "Waiting for sign...";
+                            ? `Hold "${wordObj.label}"... ${Math.ceil((1 - p) * (HOLD_MS / 1000))}s`
+                            : `Waiting for: ${wordObj.label}`;
                     }
                 },
                 onSuccess: () => {
                     if (token !== sessionToken) return resolve(false);
                     setRing(1);
-                    if (statusEl) statusEl.textContent = "Nice! Correct sign!";
-                    if (step.points) addAffection(step.points);
-                    setTimeout(() => resolve(true), 650);
+                    if (statusEl) statusEl.textContent = `✓ "${wordObj.label}" matched!`;
+                    setTimeout(() => resolve(true), 450);
                 }
             });
         });
     }
 
-    /**
-     * Opens the ASL Quiz popup for a given stage.
-     * @param {"major" | "night_practice" | "celine_reunion"} stageKey
-     * @param {{ onComplete?: Function, onConfess?: Function, onContinue?: Function }} callbacks
-     */
+    async function runSingleStep(step, labelText, token) {
+        for (let w = 0; w < step.words.length; w++) {
+            const ok = await waitForWord(step.words[w], step, w, labelText, token);
+            if (!ok || token !== sessionToken) return false;
+        }
+        if (step.points) addAffection(step.points);
+        return true;
+    }
+
     async function openSignQuiz(stageKey, callbacks = {}) {
         const stage = QUIZ_STAGES[stageKey];
         if (!stage) {
@@ -165,7 +235,6 @@ export function initSignQuiz() {
             return;
         }
 
-        // Run main steps sequentially
         for (let i = 0; i < stage.steps.length; i++) {
             const ok = await runSingleStep(
                 stage.steps[i],
@@ -175,9 +244,8 @@ export function initSignQuiz() {
             if (!ok || token !== sessionToken) return;
         }
 
-        // Special branching for Celine reunion (Stage 3)
         if (stageKey === "celine_reunion") {
-            if (affection >= 100 && stage.confessionStep) {
+            if (getAffection() >= 100 && stage.confessionStep) {
                 const confessed = await runSingleStep(
                     stage.confessionStep,
                     "FINAL SIGN",
@@ -197,11 +265,8 @@ export function initSignQuiz() {
         callbacks.onComplete?.();
     }
 
-    skipBtn?.addEventListener("click", () => {
-        closeQuiz();
-    });
+    skipBtn?.addEventListener("click", closeQuiz);
 
-    // Expose globally so story.js / story-data.js can call it easily
     window.openSignQuiz = openSignQuiz;
     return { openSignQuiz, closeQuiz, getAffection, addAffection };
 }

@@ -5,94 +5,48 @@ const RING_RADIUS = 26;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS; // ~163.36
 
 export const QUIZ_STAGES = {
-    major: {
-        title: "Remembering Paman Buas's Lesson",
+    Paman_buas: {
+        title: "Paman Buas's Lesson",
         steps: [
             {
-                phrase: "What is your major?",
+                phrase: "Hi",
                 words: [
-                    { sign: "what",  label: "WHAT" },
-                    { sign: "your",  label: "YOUR" },
-                    { sign: "major", label: "MAJOR" }
+                    { sign: "Hi",  label: "Hi" },
+                    
                 ],
-                points: 25
-            }
+            },
+            {
+                phrase: "How are you?",
+                words: [
+                    { sign: "Hi",  label: "HI" },
+                    { sign: "How", label: "HOW" },
+                    { sign: "you", label: "YOU" }
+                    
+                ],
+            },
+            {
+                phrase: "bye",
+                words: [
+                    { sign: "Bye",  label: "bye" },
+                    
+                ],
+            },
         ]
     },
-    night_practice: {
-        title: "Night Practice with Paman Buas",
+
+    celine_time: {
+        title: "Asking her out",
         steps: [
             {
-                phrase: "Hi, how are you?",
+                phrase: "Hi, How is your day?",
                 words: [
-                    { sign: "hi",  label: "HI" },
-                    { sign: "how", label: "HOW" },
-                    { sign: "you", label: "YOU" }
-                ],
-                points: 15
-            },
-            {
-                phrase: "How is your day?",
-                words: [
-                    { sign: "how",  label: "HOW" },
+                    { sign: "Hi",  label: "HI" },
+                    { sign: "How",  label: "HOW" },
                     { sign: "your", label: "YOUR" },
-                    { sign: "day",  label: "DAY" }
+                    { sign: "Day",  label: "DAY" }
                 ],
-                points: 15
             },
-            {
-                phrase: "Bye bye",
-                words: [
-                    { sign: "bye", label: "BYE-BYE" }
-                ],
-                points: 15
-            },
-            {
-                phrase: "What's your name?",
-                words: [
-                    { sign: "what", label: "WHAT" },
-                    { sign: "your", label: "YOUR" },
-                    { sign: "name", label: "NAME" }
-                ],
-                points: 15
-            },
-            {
-                phrase: "Bonus: I love you",
-                words: [
-                    { sign: "i_love_you", label: "I LOVE YOU 🤟" }
-                ],
-                points: 15
-            }
-        ]
-    },
-    celine_reunion: {
-        title: "Signing with Celine",
-        steps: [
-            {
-                phrase: "Hi, how are you?",
-                words: [
-                    { sign: "hi",  label: "HI" },
-                    { sign: "how", label: "HOW" },
-                    { sign: "you", label: "YOU" }
-                ],
-                points: 10
-            },
-            {
-                phrase: "How is your day?",
-                words: [
-                    { sign: "how",  label: "HOW" },
-                    { sign: "your", label: "YOUR" },
-                    { sign: "day",  label: "DAY" }
-                ],
-                points: 10
-            },
-            {
-                phrase: "Bye bye",
-                words: [
-                    { sign: "bye", label: "BYE-BYE" }
-                ],
-                points: 10
-            },
+
             {
                 phrase: "What's your name?",
                 words: [
@@ -101,7 +55,15 @@ export const QUIZ_STAGES = {
                     { sign: "name", label: "NAME" }
                 ],
                 points: 10
-            }
+            },
+            {
+                phrase: "Bye bye",
+                words: [
+                    { sign: "Bye", label: "BYE-BYE" }
+                ],
+                points: 10
+            },
+            
         ],
         confessionStep: {
             phrase: "♥ 100% Affection Unlocked! Confess to Celine:",

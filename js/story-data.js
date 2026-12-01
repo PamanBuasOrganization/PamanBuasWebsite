@@ -177,18 +177,19 @@ export const dialogues = {
         
     
         lines: [
-            //black bg sequence
-            
-            
-            line(inne, "It was around late august.", { bg: "images/black.jpg", voice: "", action: openPhone,unlock_sign: "a" }),
-            line(inne, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media", { voice: "" }),
-            line(inne, "Honestly, i didn't plan on going to university at all before i got here.", { voice: "" }),
-            line(inne, "About a year ago I graduated high school and that's the last time i was really around a group of people.", { voice: "" }),
-            line(inne, "I would stay in my room all day and all night.", { voice: "" }),
-            line(inne, "My parents were just worried i would end up jobless.", { voice: "" }),
-            line(inne, "They want me to be more like my uncle, but im not really fond of being the teacher role.", { voice: "" }),
-            line(inne, "Truth be told, i dont even remember how i ended up here.", { voice: "" }),
-            
+             line(inner, "lets see what you", { //quiz 1
+                bg: "images/omb_bg.jpg",
+                action: () => window.openSignQuiz?.("Paman_buas")
+            }),
+            line(inner, "It was a   round late august.", { bg: "images/black.jpg" }),
+            line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
+            line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
+            line(inner, "About a year ago I graduated high school and that's the last time i was really around a group of people."),
+            line(inner, "I would stay in my room all day and all night."),
+            line(inner, "My parents were just worried i would end up jobless."),
+            line(inner, "They want me to be more like my uncle, but im not really fond of being the teacher role."),
+            line(inner, "Truth be told, i dont even remember how i ended up here."),
+
             //start omb scene
             line(inne, "", { bg: "images/omb_bg.jpg", loopSfx: "crowd", voice: "" }), // visual or sfx or function or action pake {}, text pake ""
             line(inne,"...", { voice: "" }),
@@ -609,10 +610,7 @@ LearnSign:{
             }),
             line(celine, "she stares at the armband wondering what it means"),
             line(me,     "(I catch her attention by waving my arm)"),
-            line(inner, "[TEST 1/3] Remembering Uncle's lesson: What is your major?", { //quiz 1
-                bg: "images/omb_bg.jpg",
-                action: () => window.openSignQuiz?.("major")
-            }),
+            
             line(celine, "(she starts signing something, but its too fast for me to understand)"),
             line(celine, "(she looks at my confused face)"),
             line(celine, "(then starts writing on her sticky note)"),

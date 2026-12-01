@@ -373,6 +373,37 @@
     stroke-dashoffset: 163.36;
 }
 
+/* ASL Sign Quiz Modal extensions */
+.sign-quiz-card {
+    width: min(92vw, 400px);
+    text-align: center;
+}
+
+.quiz-step-badge {
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
+    border: 2px solid var(--myvar-accent-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.quiz-prompt {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--myvar-accent-color);
+}
+
+#quiz-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+
 /* affection meter popup */
 .affection-hud {
     position: relative;

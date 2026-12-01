@@ -1,65 +1,6 @@
 // add new signs and image paths here later
 const sign_catalog = {
-    a: {
-        title: "letter a",
-        img: "images/signs/a.png",
-        desc: "closed fist with your thumb resting along the side."
-    },
-    b: {
-        title: "letter b",
-        img: "images/signs/b.png",
-        desc: "flat open palm with fingers straight up and thumb tucked in."
-    },
-    c: {
-        title: "letter c",
-        img: "images/signs/c.png",
-        desc: "curve your fingers and thumb into a c shape."
-    },
-    d: {
-        title: "letter d",
-        img: "images/signs/d.png",
-        desc: "index finger pointing up while the other fingers touch the thumb."
-    },
-    e: {
-        title: "letter e",
-        img: "images/signs/e.png",
-        desc: "curl all four fingers down toward your tucked thumb."
-    },
-    f: {
-        title: "letter f",
-        img: "images/signs/f.png",
-        desc: "index and thumb tips pinched together, other three fingers up."
-    },
-    g: {
-        title: "letter g",
-        img: "images/signs/g.png",
-        desc: "index finger and thumb pointing sideways parallel to each other."
-    },
-    h: {
-        title: "letter h",
-        img: "images/signs/h.png",
-        desc: "index and middle fingers extended sideways together."
-    },
-    i: {
-        title: "letter i",
-        img: "images/signs/i.png",
-        desc: "closed fist with only your pinky finger raised."
-    },
-    s: {
-        title: "letter s",
-        img: "images/signs/s.png",
-        desc: "closed fist with your thumb wrapped across the front."
-    },
-    twin: {
-        title: "twin",
-        img: "images/signs/twin.png",
-        desc: "two fingers held up together."
-    },
-    major1: {
-        title: "major",
-        img: "images/signs/major1.png",
-        desc: "special sign taught by uncle."
-    }
+    
 };
 
 const unlocked_signs = [];

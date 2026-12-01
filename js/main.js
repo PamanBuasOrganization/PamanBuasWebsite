@@ -1,3 +1,4 @@
+import { initEffects } from "./effects.js";
 import { bindOptionsControls, playBGM } from "./audio.js";
 import { initIntro } from "./intro.js";
 import { initScreenRouter, initJumpscare } from "./screen-router.js";
@@ -19,3 +20,4 @@ initStartSequence();
 initDiscMenu();
 initOptionsDiscs();
 initPhone();
+initEffects();

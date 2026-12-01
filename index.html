@@ -223,16 +223,68 @@
   </footer>
 
 
-    <!-- LEARN MORE -->
+    <!-- LEARN MORE / ABOUT US -->
     <main class="screen main-menu" id="LearnMore">
         <h1 class="game-title">About Us</h1>
-
         <nav class="main-menu-list">
             <ul>
-                <li><a href="#" id="scareButton">awdawd</a></li>
+                <li><a href="https://github.com/" id="scareButton" target="_blank" rel="noopener">Our GitHub Page</a></li>
+                <li><a href="#credits">Credits</a></li>
                 <li><a href="#main">Back to Menu</a></li>
             </ul>
         </nav>
+        <img id="github-pointer" src="images/redpoin.png" alt="" aria-hidden="true">
+        <video id="myVideo" controls playsinline>
+            <source src="images/learnmoresecret.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </main>
+
+    <!-- ROLLING CREDITS -->
+    <main class="screen main-menu credits-screen" id="credits">
+        <div class="credits-viewport">
+            <div class="credits-roll">
+                <h1>Credits</h1>
+                <p class="credits-gap"></p>
+                <h1>Paman Buas™</h1>
+                <p>An ASL Learning Experience</p>
+                <p class="credits-gap"></p>
+                <h2>Created By</h2>
+                <p>Paman Buas Foundation™</p>
+                <p class="credits-gap"></p>
+                <h2>Developer</h2>
+                <p>Miechello Alfahri Lubnaa</p>
+                <p>Laurentius Kayne Nathaniel</p>
+                <p>Steve Erwin</p>
+                <p class="credits-gap"></p>
+                <h2>Artist</h2>
+                <p>Miechello Alfahri Lubnaa</p>
+                <p class="credits-gap"></p>
+                <h2>Jade Emperor (ASL Interpreter)</h2>
+                <p>Laurentius Kayne Nathaniel</p>
+                <p class="credits-gap"></p>
+                <h2>Crocodile Hunter</h2>
+                <p>Steve Irwin</p>
+                <p class="credits-gap"></p>
+                <h2>Special Thanks</h2>
+                <img src="images/horse.webp" alt="Special Thanks">
+                <p>For being a placeholder on alot of stuff here</p>
+                <p class="credits-gap"></p>
+                <p>Zero sugar soda</p>
+                <p class="credits-gap"></p>
+                <img src="images/pillow.jpeg" alt="That one pillow from IKEA that I like and motivates me to work on this project so i can purchase it for myself -Steve">
+                <p>For inspiring me to create this project so I can purchase it for myself</p>
+                <p class="credits-gap"></p>
+                <p>that one restaurant FOR SCAMMING US VIA 5 PIECE CHICKEN NUGGETS WITH RIDICULOUS PRICES CAUSING ME TO DELAY MY PILLOW PURCHASE</p>
+                <p class="credits-gap"></p>
+                <p>our laptop ofc</p>
+                <p class="credits-gap"></p>
+                <h2>Thank You For Playing</h2>
+                <p>And for learning something new.</p>
+                <p class="credits-gap"></p>
+                <a class="credits-back" href="#main">Back to Menu</a>
+            </div>
+        </div>
     </main>
 
     <!-- STORY -->
@@ -296,7 +348,7 @@
             <!-- option 2--> 
             <label class="acc-item acc-option">
                 <input type="checkbox" id="opt-2">
-                <span>option 2</span>
+                <span>Attention span increaser</span>
             </label>
             
             <!-- dark mode -->
@@ -389,9 +441,18 @@
         </div>
     </div>
 
-    <!-- fnaf overlay -->
-    <div id="jumpscare">
-        <img src="images/horse.webp" alt="BOO!">
+    <!-- haha fnaf -->
+    <div id="jumpscare" aria-hidden="true">
+        <img src="images/pamanbuasfake.png" alt="">
+        <audio id="jumpscareAudio" preload="auto">
+            <source src="audio/jamsker.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Attention Span Increaser floating YouTube player -->
+    <div id="attention-video" aria-label="Attention Span Increaser">
+        <iframe id="mrbeast-video" src="" title="Attention Span Increaser"
+            allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     </div>
 
     

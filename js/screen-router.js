@@ -57,28 +57,42 @@ export function initScreenRouter() {
 }
 
 export function initJumpscare() {
-    const learnMoreButton = document.getElementById("learnMoreButton");
     const jumpscare = document.getElementById("jumpscare");
-    if (!learnMoreButton || !jumpscare) return;
+    const jumpscareAudio = document.getElementById("jumpscareAudio");
+    if (!jumpscare) return;
 
-    learnMoreButton.addEventListener("click", (event) => {
-        event.preventDefault();
-        window.location.hash = "LearnMore";
+    let triggeredForVisit = false;
 
-        // wait a moment for the section to appear, then restart the animation
-        setTimeout(() => {
-            jumpscare.style.display = "flex";
-            jumpscare.classList.remove("shrinking");
-            void jumpscare.offsetWidth; // force reflow so the animation restarts
-            jumpscare.classList.add("shrinking");
-        }, 100);
-    });
-
-    // leaving About Us hides it again
-    window.addEventListener("hashchange", () => {
-        if (window.location.hash !== "#LearnMore") {
-            jumpscare.style.display = "none";
-            jumpscare.classList.remove("shrinking");
+    function hideJumpscare() {
+        jumpscare.style.display = "none";
+        jumpscare.classList.remove("shrinking");
+        if (jumpscareAudio) {
+            jumpscareAudio.pause();
+            jumpscareAudio.currentTime = 0;
         }
-    });
+        triggeredForVisit = false;
+    }
+
+    function triggerJumpscare() {
+        if (triggeredForVisit) return;
+        triggeredForVisit = true;
+        jumpscare.style.display = "flex";
+        jumpscare.classList.remove("shrinking");
+        void jumpscare.offsetWidth;
+        jumpscare.classList.add("shrinking");
+        if (jumpscareAudio) {
+            jumpscareAudio.currentTime = 0;
+            jumpscareAudio.play().catch((error) => {
+                console.warn("Jumpscare audio could not play:", error);
+            });
+        }
+    }
+
+    function sync() {
+        if (window.location.hash === "#LearnMore") triggerJumpscare();
+        else hideJumpscare();
+    }
+
+    window.addEventListener("hashchange", sync);
+    sync();
 }

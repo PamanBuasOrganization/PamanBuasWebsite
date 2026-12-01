@@ -476,3 +476,9 @@
     60%      { transform: translate(-4px, -1px) rotate(-0.5deg); }
     80%      { transform: translate(4px, 1px) rotate(0.5deg); }
 }
+
+/* Attention Span Increaser floating video */
+#attention-video { display: none; position: fixed; bottom: 15px; left: 15px;
+    width: 320px; height: 180px; z-index: 9990; }
+#attention-video iframe { width: 100%; height: 100%; border: 3px solid white; border-radius: 10px; }
+@media (max-width: 600px) { #attention-video { width: 240px; height: 135px; } }

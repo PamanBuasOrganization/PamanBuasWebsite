@@ -10,7 +10,7 @@
 
 <div align="left">
 
-idk
+An Based learning game where you discover what it means to learn for someone important.
 
 </div>
 
@@ -18,7 +18,7 @@ idk
 
 <img src="images/readmepage.jpeg" alt="mbg" width="60%">
 
-<sub>cool learning thingamajig asl yaaaaay.</sub>
+<sub>Learning disguised as an "Dating simulator" game.</sub>
 
 </div>
 
@@ -29,23 +29,23 @@ idk
 <table>
 <tr>
 <td width="25%" valign="top">
-<img src="images/horse.webp" alt="cool umn pic" width="100%">
-<br><b>horse</b><br>
+<img src="images/pre1.png" alt="cool umn pic" width="100%">
+<br><b>MrBist</b><br>
 horse
 </td>
 <td width="25%" valign="top">
-<img src="images/horse.webp" alt="cool umn pic" width="100%">
-<br><b>horse</b><br>
+<img src="images/pre2.gif" alt="cool umn pic" width="100%">
+<br><b>Cool track changer</b><br>
 horse
 </td>
   <td width="25%" valign="top">
-<img src="images/horse.webp" alt="cool umn pic" width="100%">
-<br><b>horse</b><br>
+<img src="images/pre3.gif" alt="cool umn pic" width="100%">
+<br><b>Cool menu thingy</b><br>
 horse
 </td>
   <td width="25%" valign="top">
-<img src="images/horse.webp" alt="cool umn pic" width="100%">
-<br><b>horse</b><br>
+<img src="images/pre4.gif" alt="cool umn pic" width="100%">
+<br><b> Novel (Semi) working ASL detection</b><br>
 horse
 </td>
 </tr>

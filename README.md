@@ -1,38 +1,25 @@
 <div align="center">
 
-<h1>Website Name</h1>
-***
+<h1>Paman Buas Foundation™</h1>
+
+<br>
+
+[Showcase](#showcase) &nbsp;
+
+<br>
 
 <div align="left">
 
-> This is passion project website made for the Horizon Website Competition
-> bla bla bla
-> yappadoodle
+idk
 
 </div>
-<table>
-<tr>
-<td width="50%" valign="top">
-<img src="images/girl-peace-sign.png" alt="image" width="100%">
-<br><b>Topleft feature blabla</b><br>
-yapyapyapyapyapyapyapypaypapyapypaypaypaypapypyay
-</td>
-<td width="50%" valign="top">
-<img src="images/dokidoki.webp" alt="image" width="100%">
-<br><b>Topleft feature blabla</b><br>
-yapyapyapyapyapyapyapypaypapyapypaypaypaypapypyay
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="images/silentvoice.jpg" alt="image" width="100%">
-<br><b>Topleft feature blabla</b><br>
-yapyapyapyapyapyapyapypaypapyapypaypaypaypapypyay
-</td>
-<td width="50%" valign="top">
-<img src="images/tuff.png" alt="image" width="100%">
-<br><b>Topleft feature blabla</b><br>
-yapyapyapyapyapyapyapypaypapyapypaypaypaypapypyay
-</td>
-</tr>
-</table>
+
+<br>
+
+<img src="assets/shot-desktop-widgets.png" alt="SekaiPop desktop with clock, weather, calendar, to-do, palette, user card, sticky notes and lyrics widgets" width="100%">
+
+<sub>cool learning thingamajig asl yaaaaay.</sub>
+
+</div>
+
+<img src="images/border.jpeg" alt="cool looking line" width="100%">

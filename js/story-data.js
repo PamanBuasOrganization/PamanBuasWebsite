@@ -76,6 +76,10 @@ export const dialogues = {
     // Act 1
     story: {
         lines: [
+             line(inner, "lets see what you", { //quiz 1
+                bg: "images/omb_bg.jpg",
+                action: () => window.openSignQuiz?.("Paman_buas")
+            }),
             line(inner, "It was a   round late august.", { bg: "images/black.jpg" }),
             line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
             line(inner, "Honestly, i didn't plan on going to university at all before i got here."),

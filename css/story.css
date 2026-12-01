@@ -23,15 +23,18 @@ body.in-story .story-background {
 /* Character Spritee */
 .vn-character {
     position: absolute;
-    bottom: -120px;
+    bottom: -100px;
     left: 50%;
     transform: translateX(-50%);
-    height: 110vh;
+    height: var(--sprite-height, 85vh);
+ 
     display: flex;
     align-items: flex-end;
     justify-content: center;
     pointer-events: none;
     transition: height 0.25s ease, opacity 0.25s ease;
+    translate: var(--sprite-x, 0px) var(--sprite-y, 0px);
+   
 }
 
 #story-sprite {

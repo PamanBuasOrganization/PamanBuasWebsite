@@ -1,5 +1,5 @@
 import { dialogues } from "./dialogue.js";
-import { playSFX, playBGM, stopBGM } from "./audio.js";
+import { playSFX, loopSFX, stopSFX, playBGM, stopBGM } from "./audio.js";
 import { unlockPhone, openPhone, closePhone } from "./phone.js";
 
 
@@ -14,6 +14,7 @@ let currentLine = 0;
 let hasActiveChoices = false;
 let currentBg = "";
 let currentSprite = "";
+let currentVoice = "";
 let stoppedForStory = false;
 let showLineRef = null;
 
@@ -47,15 +48,59 @@ function setTrackSelectorHidden(hidden) {
 export function startScene(sceneKey = "story") {
     activeSceneKey = dialogues[sceneKey] ? sceneKey : "story";
     currentLine = 0;
+    currentSprite = "";
+    currentVoice = "";
     stoppedForStory = true;
     stopBGM();
     setTrackSelectorHidden(true);
+
+    const spriteEl = document.getElementById("story-sprite");
+    if (spriteEl) spriteEl.removeAttribute("src");
+
+    const wrap = document.querySelector(".vn-character");
+    if (wrap) {
+        wrap.style.display = "none";
+        wrap.style.opacity = "";
+        wrap.style.transition = "";
+    }
+
+    const stage = document.querySelector(".story-background");
+    if (stage) stage.style.setProperty("--bg-opacity", "1");
+
+    const alreadyOnStory = window.location.hash === "#story";
     window.location.hash = "#story";
-    if (showLineRef) showLineRef(0);
+    if (alreadyOnStory && showLineRef) showLineRef(0);
 }
 
 export const startStoryScene = startScene;
 export const hasDialogueScene = (sceneKey) => Boolean(dialogues[sceneKey]);
+
+// fades character sprite in
+export function fadeInSprite(durationMs = 500) {
+    return () => {
+        const wrap = document.querySelector(".vn-character");
+        if (!wrap) return;
+        wrap.style.transition = "none";
+        wrap.style.opacity = "0";
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                wrap.style.transition = `height 0.25s ease, opacity ${durationMs}ms ease`;
+                wrap.style.opacity = "1";
+            });
+        });
+    };
+}
+
+// fades character sprite out
+export function fadeOutSprite(durationMs = 500) {
+    return () => {
+        const wrap = document.querySelector(".vn-character");
+        if (!wrap) return;
+        wrap.style.transition = `height 0.25s ease, opacity ${durationMs}ms ease`;
+        wrap.style.opacity = "0";
+    };
+}
+
 
 // sets up story state and input listeners
 export function initStory() {
@@ -188,7 +233,7 @@ export function initStory() {
     }
 
     // types out dialogue text character by character
-    function typeDialogue(text, { speed = 35, voice = "mc", choices = null } = {}) {
+    function typeDialogue(text, { speed = 35, voice = "", choices = null } = {}) {
         stopTyping();
         fullCurrentText = text;
         pendingChoices = choices;
@@ -293,6 +338,7 @@ export function initStory() {
     function loadScene(sceneKey) {
         activeSceneKey = dialogues[sceneKey] ? sceneKey : "story";
         currentLine = 0;
+        if (characterWrap) characterWrap.style.opacity = "";
         showLine(0);
     }
 
@@ -308,36 +354,69 @@ export function initStory() {
             stageEl.style.setProperty("--scene-bg", currentBg ? `url('${currentBg}')` : "none");
         }
 
+        //el donut touchas
         if (stageSprite && line.sprite !== undefined && line.sprite !== currentSprite) {
             currentSprite = line.sprite || "";
-            if (currentSprite) stageSprite.src = currentSprite;
-            else stageSprite.removeAttribute("src");
+            if (currentSprite) {
+                stageSprite.src = currentSprite;
+                if (characterWrap) characterWrap.style.opacity = "";
+            } else {
+                stageSprite.removeAttribute("src");
+            }
         }
 
         if (stageEl) {
-            const spriteSize = line.size || "85vh";
+            const spriteSize = line.size || "105vh";
             stageEl.style.setProperty("--sprite-height", spriteSize);
             if (characterWrap) {
                 const hideSprite = spriteSize === "0vh" || spriteSize === "0" || !currentSprite;
                 characterWrap.style.display = hideSprite ? "none" : "flex";
             }
+
+            // Sprite position logic for dialogue js
+            const posPresets = { left: "-25vw", center: "0px", right: "25vw" };
+            if (line.pos !== undefined) {
+                stageEl.style.setProperty("--sprite-x", posPresets[line.pos] ?? line.pos);
+            }
+            if (line.x !== undefined) stageEl.style.setProperty("--sprite-x", line.x);
+            if (line.y !== undefined) stageEl.style.setProperty("--sprite-y", line.y);
         }
 
+        //sprite fade logicss
         if (typeof line.affection === "number") changeAffection(line.affection);
+        if (line.action === fadeInSprite || line.action === fadeOutSprite) {
+            line.action(500)();
+        } else if (typeof line.action === "function") {
+            line.action();
+        }
 
         updatePaper(line.paper);
 
         if (window.location.hash === "#story") {
+            if (line.stopSfx) {
+                if (typeof line.stopSfx === "object") {
+                    const target = line.stopSfx.name === true ? undefined : line.stopSfx.name;
+                    stopSFX(target, line.stopSfx.duration ?? 800);
+                } else {
+                    const target = line.stopSfx === true ? undefined : line.stopSfx;
+                    stopSFX(target, line.stopSfxDuration ?? 800);
+                }
+            }
+            if (line.loopSfx) loopSFX(line.loopSfx);
             if (line.sfx) playSFX(line.sfx);
             if (line.bgm !== undefined) {
                 if (line.bgm === null) stopBGM();
                 else playBGM(line.bgm);
+            }
         }
-    }
+
+        if (line.voice !== undefined) {
+            currentVoice = line.voice;
+        }
 
         typeDialogue(fillName(line.text), {
             speed: line.speed,
-            voice: line.voice,
+            voice: currentVoice,
             choices: line.choices
         });
 
@@ -400,6 +479,7 @@ export function initStory() {
             showLine(currentLine);
         } else {
             stopTyping();
+            stopSFX();
             if (!hash || hash === "#" || hash === "#main") {
                 setTrackSelectorHidden(false);
                 if (stoppedForStory) {

@@ -4,7 +4,7 @@
 
 <br>
 
-[Showcase](#showcase) &nbsp;|&nbsp; [Lomba](#lomba) &nbsp;|&nbsp; [Website](#website) &nbsp;
+[Showcase](#showcase) &nbsp;|&nbsp; [Lomba](#lomba) &nbsp;|&nbsp; [Website](#website) &nbsp;|&nbsp; [Credits](#credits) &nbsp;
 
 <br>
 
@@ -56,4 +56,21 @@ horse
 <img src="images/horse.webp" alt="Description" height="120"></h2>
 <h2 id="lomba"><img src="images/horse.webp" alt="Horizon" height="80"></h2>
 
+words
 
+<h2 id="website"><img src="images/horse.webp" alt="website" height="80"></h2>
+
+neigh
+
+<h2 id="credits"><img src="images/horse.webp" alt="credits" height="80"></h2>
+
+<h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
+<h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
+<h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
+<h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
+<h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
+<h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
+<h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
+<h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
+                      
+ok makasih

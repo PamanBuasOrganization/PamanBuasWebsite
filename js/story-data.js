@@ -231,7 +231,7 @@ export const dialogues = {
             
             choices: [
                 { label: "tell her my name", nextScene: "sayYourName" },
-                { label: "show namecard",    nextScene: "LearnSign" }
+                { label: "show namecard",    nextScene: "showNameCard" }
             ]
         }
     ]
@@ -550,6 +550,7 @@ LearnSign:{
 
 learnSignQuiz:{
     lines:[
+        
          line(inner, "lets see what you can do", { //quiz 1
                 action: () => window.openSignQuiz?.("Paman_buas")
             }),

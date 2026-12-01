@@ -1,3 +1,4 @@
+import { bgmTracks, loopSFX, playSFX } from "./audio.js";
 import { unlockPhone, openPhone } from "./phone.js";
 import { fadeInSprite, fadeOutSprite } from "./story.js";
 
@@ -33,22 +34,23 @@ export const SPRITES = {
     
     girlNamecardSmug1: "images/girl-omb-namecard-smug1.png",
 
-    uncle: "images/pamanbuasfake.png"
+    uncleDefault: "images/pamanbuasfake.png"
 };
 
-const FULL = "120vh"; // sprite height used when a character is on screen
+const FULL = "105vh"; // sprite height used when a character is on screen
 
 // Make constants here to use in the story
 const idk           = { name: "???", size: "0vh" };    
-const inner         = { name: "{name}", size: "0vh" };                             
-const me            = { name: "{name}",     sprite: SPRITES.girlPeace,  size: FULL };
+const inne         = { size: "0vh" };                             
+const inner        = { name: "{name}", size: "0vh", voice:"mc" };                             
+const me            = { name: "{name}",voice: "mc" };
 
 const unknown       = { name: "???",        sprite: SPRITES.girlPeace,  size: FULL };    
 const celine        = { name: "Celine III", size: FULL };
 
-const pic           = { name: "PIC" };   
-const uncle         = { name: "Uncle Buas", sprite: SPRITES.uncle, size: FULL };
-const meWithUncle   = { ...me, sprite: SPRITES.uncle };
+const pic           = { name: "PIC", voice: "far" };   
+const uncle         = { name: "Uncle Buas", sprite: SPRITES.uncleDefault, size: FULL };
+const meWithUncle   = { ...me, sprite: SPRITES.uncleDefault };
 
 const line = (speaker, text, extra = {}) => ({ ...speaker, text, ...extra });
 
@@ -173,33 +175,34 @@ export const dialogues = {
     // Act 1
     story: {
         
+    
         lines: [
             //black bg sequence
-            line(inner, "It was around late august.", { bg: "images/black.jpg", }),
-            line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
-            line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
-            line(inner, "About a year ago I graduated high school and that's the last time i was really around a group of people."),
-            line(inner, "I would stay in my room all day and all night."),
-            line(inner, "My parents were just worried i would end up jobless."),
-            line(inner, "They want me to be more like my uncle, but im not really fond of being the teacher role."),
-            line(inner, "Truth be told, i dont even remember how i ended up here."),
+            line(inne, "It was around late august.", { bg: "images/black.jpg", voice: "" }),
+            line(inne, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
+            line(inne, "Honestly, i didn't plan on going to university at all before i got here."),
+            line(inne, "About a year ago I graduated high school and that's the last time i was really around a group of people."),
+            line(inne, "I would stay in my room all day and all night."),
+            line(inne, "My parents were just worried i would end up jobless."),
+            line(inne, "They want me to be more like my uncle, but im not really fond of being the teacher role."),
+            line(inne, "Truth be told, i dont even remember how i ended up here."),
             
             //start omb scene
-            line(inner, "", { bg: "images/omb_bg.jpg", sfx: "crowd" }), // visual or sfx or function or action pake {}, text pake ""
-            line(inner,"..."),
-            line(inner, "(its so loud here)", { bg: "images/omb_bg.jpg" }),
+            line(inne, "", { bg: "images/omb_bg.jpg", loopSfx: "crowd" }), // visual or sfx or function or action pake {}, text pake ""
+            line(inne,"..."),
+            line(inne, "(its so loud here)", { bg: "images/omb_bg.jpg" }),
             
             //pic moment
-            line(pic, "Everyone! please check your attire and namecard."),
+            line(pic, "Everyone! please check your attire and namecard.", {voice: "far"}),
             line(pic, "Make sure you have them ON!"),
             
-            line(inner, "Oh yeah, i should probably put this on now"),
-            line(inner, "(enter your name)", {paper: playerOmbCard}),
+            line(inne, "Oh yeah, i should probably put this on now", {voice: "mc"}),
+            line(inne, "(enter your name)", {paper: playerOmbCard, voice:""}),
             
-            line(inner, "(i think im supposed to find my group)"),
-            line(inner, "(i wish they could just find me instead tho)"),
-            line(inner, "Damn its so hot here"),
-            { name: "???", size: "0vh", text: "(someone taps your back)", sfx:"touch" },
+            line(inner, "(i should find my group then)", {voice: ""}),
+            line(inner, "(wish they could just find me instead tho)", {voice: ""}),
+            line(inner, "Damn its so hot here", {voice: "mc"}),
+            { name: "???", size: "0vh", text: "(someone taps your back)", sfx:"touch", voice:"" },
             {sfx:"footstep"},
             
             //celine appears
@@ -208,22 +211,22 @@ export const dialogues = {
                 action: fadeInSprite(600)
             },
             
-            line(me,      "Oh-Hey"),
+            line(me,      "Oh-Hey", {voice: "mc"}),
             line(me,      "um..."),
             line(me,      "Hello there?"),
             
-            { name: "???", size: FULL, sprite: SPRITES.girlSway2, text: "..." },
-            line(me,      "(i dont think she can hear me admist all the noise)"),
+            { name: "???", size: FULL, sprite: SPRITES.girlSway2, text: "...", voice: ""},
+            line(me,      "(i dont think she can hear me admist all the noise)", {voice: "mc"}),
             line(me,      "HELLO THEREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE!"),
-            { name: "???", size: FULL, sprite: SPRITES.girlSway3, text: "...", affection: -10 },
-            line(me,      "um"),
+            { name: "???", size: FULL, sprite: SPRITES.girlSway3, text: "...", affection: -10,  voice: "" },
+            line(me,      "um", {voice: "mc"}),
             
             
             line(me,      "(is she ignoring me on purpose)?"),
             
-            { name: "???", size: FULL, text: "", sprite: SPRITES.girlDrawTsundere1},
+            { name: "???", size: FULL, text: "", sprite: SPRITES.girlDrawTsundere1, voice: "" },
             { name: "???", size: FULL, text: "(starts writing on a yellow sticky note)",},
-            { name: "{name}", paper: paper1, sprite: SPRITES.girlDrawSmug1},
+            { name: "{name}", paper: paper1, sprite: SPRITES.girlDrawSmug1, voice: "mc"},
             { name: "{name}", text: "my name?",
             
             
@@ -238,11 +241,11 @@ export const dialogues = {
 sayYourName: {
     lines: [
         line(me, "my names {name}"),
-        { name: "???", size: FULL, text: "...", sprite: SPRITES.girlHandsupSmug1 },
+        { name: "???", size: FULL, text: "...", sprite: SPRITES.girlHandsupSmug1, voice: "" },
         line(me, "um helooooooooow?"),
-        { name: "???", size: FULL, text: "..."},
+        { name: "???", size: FULL, text: "...", voice: ""},
         line(me, "(is she serious)?"),
-        { name: "???", size: FULL, text: "(she reads your anoyyed face)", sprite: SPRITES.girlHandsupAnoyyed}, //anoyyed
+        { name: "???", size: FULL, text: "(she reads your anoyyed face)", sprite: SPRITES.girlHandsupAnoyyed, voice: ""}, //anoyyed
         line(me, "UH, here just take my namecard", { nextScene: "celineIntroduces" })
     ]
 },
@@ -257,13 +260,13 @@ showNameCard: {
 celineIntroduces: {
     lines: [
         
-    { name: "???", size: FULL, text: "(She takes your namecard)", sprite: SPRITES.girlNamecardSmug1 },
+    { name: "???", size: FULL, text: "(She takes your namecard)", sprite: SPRITES.girlNamecardSmug1, voice:"" },
     line(me, "can i see yours?"),
-    { name: "???", size: FULL, text: "(she gleefully gives you her card)" },
-    { name: "???", size: FULL, paper: celineOmbCard },
+    { name: "???", size: FULL, text: "(she gleefully gives you her card)", voice:"" },
+    { name: "???", size: FULL, paper: celineOmbCard, voice:"" },
     
-    { name: "{name}", size: FULL, text: "Celine... the third?" },
-    { name: "Celine III", size: FULL, text: "(she looks at the face your making and laughs)" },
+    { name: "{name}", size: FULL, text: "Celine... the third?",voice:"mc" },
+    { name: "Celine III", size: FULL, text: "(she looks at the face your making and laughs)", voice:"" },
     { name: "Celine III", size: FULL, text: "(she nods with a grin on her face)",sprite: SPRITES.girlStandSmug1, nextScene: "askIfDeaf" }
 ]
 },
@@ -271,49 +274,50 @@ celineIntroduces: {
 askIfDeaf: {
     lines: [
         line(me,      "oh, so how much celines are there in your family then, must be a lot huh"),
-        { name: "Celine III", size: FULL, text: "..." },
+        { name: "Celine III", size: FULL, text: "...", voice:"" },
         
         line(me,      "uh..."),
-        { name: "Celine III", size: FULL, text: "..." },
+        { name: "Celine III", size: FULL, text: "...", voice:"" },
         
         line(me,      "are you deaf?"),
-        { name: "Celine III", size: FULL, text: "..." },
+        { name: "Celine III", size: FULL, text: "...", voice:"" },
         
-        line(me,      "(you made a gesture pointing at your ear, indicating being able to hear)"),
-        { name: "Celine III", size: FULL, text: "she shakes her head", sprite: SPRITES.girlStandSmug2 },
+        line(me,      "(you made a gesture pointing at your ear, indicating being able to hear)", {voice:""}),
+        { name: "Celine III", size: FULL, text: "she shakes her head", sprite: SPRITES.girlStandSmug2, voice:"" },
         
         line(me,      "ohhh"),
-        line(me,      "(damn)"),
+        line(me,      "(damn)", {voice:""}),
         
         //Celine leaves
-        { name: "Celine III", size: FULL, text: "(an audible sigh)", sprite: SPRITES.girlStandDefault },
+        { name: "Celine III", size: FULL, text: "(a very audible sigh)", sprite: SPRITES.girlStandDefault },
+        { size: FULL, text: "(people around you glance over)"},
         { name: "Celine III", size: FULL, text: "(she wanders off)", action: fadeOutSprite(2000)},
         {size: "0vh"},
         
-        line(me,      "(i couldve handled that better)"),
-        line(me,      "(damn it)"),
-        line(me,      "(anyways, the PIC seems to be hard at work)"),
+        line(me,      "(i couldve handled that better)", {voice:""}),
+        line(me,      "(damn it)", {voice:""}),
+        line(me,      "(anyways, the PIC seems to be hard at work)", {voice:""}),
         
         line(pic,    "Cane, is Cane present!"),
-        { name: "distant voice", text: "im here your honor"},
+        { name: "distant voice", text: "im here your honor", voice: "far"},
         
         line(pic,    "Is {name} here!"),
-        { name: "{name}", text: "Im hereee"},
+        { name: "{name}", text: "Im hereee", voice:"mc"},
         
         line(pic,    "Bob Erwin!"),
-        { name: "distant voice", text: "Hereee"},
+        { name: "distant voice", text: "Hereee", voice: "far"},
         
         line(pic,    "(distant PIC noises)"),
-        { name: "{name}", text: "(i wonder what they get by doing all that work)"},
+        { name: "{name}", text: "(i wonder what they get by doing all that work)", voice:""},
         
         line(pic,    "Celine!, is celine here?"),
-        { name: "{name}", text: "(Oh shoot)"},
+        { name: "{name}", text: "(Oh shoot)",  voice:""},
         line(pic,    "Celine!!!"),
-        { name: "{name}", text: "(i should do something)"},
+        { name: "{name}", text: "(i should do something)", size: "0vh", sprite: "", voice:""},
         
         {choices: [
             { label: "go find her", affection: 10, nextScene: "goFindHer" },
-            { label: "do nothing", affection: -20, nextScene: "doNothing" },
+            { label: "do nothing", affection: -10, nextScene: "doNothing" },
         ]
     }
 ]
@@ -324,7 +328,7 @@ doNothing: {
         { name: "{name}",bg: "images/omb_bg.jpg", text: "(this really doesnt feel right)"},
         { name: "{name}", text: "(im just gonna...)"},
         { name: "{name}", text: "(i think im just gonna find a drink)"},
-        { name: "future {name}", text: "i remember walking far to find something", bg: "images/black.jpg" },
+        { name: "future {name}", text: "i remember walking far to find something", bg: "images/black.jpg", stopSfx: {name: "crowd", duration: 4000}  },
         { name: "future {name}", text: "i don't remember what exactly"},
         { name: "future {name}", text: "i think i subconsciously walked in the same direction that she left in tho"},
         { name: "{name}", bg: "images/umn2.jpg", text: "Finally a vending machine"}, //PRETEND THIS IS AN APROPRIATE PHOTO
@@ -338,7 +342,7 @@ doNothing: {
             { name: "{name}", text: "I definitely gotta find her!"},
             { name: "{name}", text: "(maybe its best if i just walk in the same direction)"},
             
-            { name: "future {name}", text: "i remember walking far to find her", bg: "images/black.jpg" },
+            { name: "future {name}", text: "i remember walking far to find her", bg: "images/black.jpg",  stopSfx: {name: "crowd", duration: 4000} },
             { name: "future {name}", text: "i don't remember exactly how long"},
             { name: "future {name}", text: "but the thought of finding her made minutes feels like seconds"},
             
@@ -353,17 +357,18 @@ doNothing: {
 
 
 foundCeline: {
-
+    
     lines: [
         //celine appears
         {sfx:"footstep"},
-    
+        
         { 
             name: "Celine III", size: FULL, sprite: SPRITES.girlSway1, text: "..." ,
             action: fadeInSprite(600)
         },
 
-        { name: "{name}", text: "I FOUND YOU"},
+
+        { name: "{name}", text: "I FOUND YOU", voice: "mc"},
         { name: "{name}", text: "(yeah she the one who found me)"},
         
         
@@ -385,17 +390,130 @@ foundCeline: {
         { name: "{name}", text: "(oh yeah im still talking to someone)", sprite: SPRITES.girlStandTsundere1},
         { name: "{name}", text: "[akward thumbs up]"},
         { name: "Celine III", text: "...", sprite: SPRITES.girlStandSmug2},
-
         { name: "Celine III", size: FULL, text: "(starts writing on a yellow sticky note)", sprite: SPRITES.girlDrawFxSmug2},
         { name: "{name}", paper: paper3, sprite: SPRITES.girlStandSmug2},
         { name: "{name}", text: "(nods profusely)"},
         {sprite: SPRITES.girlStandSmug1},
         { name: "Celine III", size: FULL, text: "(she wanders off again)", action: fadeOutSprite(2000)},
+        { name: "{name}", text: "..."},
+        { name: "{name}", text: "is it really time to meet my uncle?"},
+        { name: "{name}", text: "i never really talk to him after all this time"},
+        { name: "{name}", text: "will he mind tho?"},
+        { name: "{name}", text: "i know being a teacher is hard so i worry i'll burden him by asking"},
+        { name: "{name}", text: "..."},
+        { name: "{name}", text: "alrighttttttttttttt i'll ask him"},
+        { name: "Passerby", text: "you good bro?"},
+        { name: "{name}", text: "(i said all of that outloud did i)"},
+        { name: "{name}", text: "(DAMN)", nextScene: "PamanBuasIntro", size: "0vh", sprite: "" },
+    ]
+},
+
+PamanBuasIntro: {
+    
+    lines:[
+        {bg: "images/black.jpg"},
+        { name: "{name}", text: "HOLYYY HECKKK!"},
+        
+        { name: "{name}", text: "...", bg: "images/school2.webp", loopSfx: "outside", sfx:"bell" },
+        
+        { name: "{name}", text: "HOW COME HE NEVER MENTION THAT HE TEACHES IN THIS MANSION LOOKING THING!"},
+        { name: "{name}", text: "THIS IS CRAZY!"},
+        { name: "Passerby", text: "you good bro?"},
+        { name: "{name}", text: "..."},
+        
+        { name: "{name}", text: "...", bg: "images/schoolHall.jpg",
+            stopSfx: {name: "outside", duration: 0},
+            loopSfx: "room",
+            sfx: "footstep",
+        },
+
+        { name: "{name}", text: "his class should be around here..."},
+
+        { name: "{name}", text: "...", sfx: "footstep",},
+        { sfx: "door"},
+        
+
+        //Paman buas intro
+        { name: "Paman Buas", text: "HELLO THERE KIDOOOOO!", bg: "images/school.webp", stopSfx: "bell",
+            sprite: SPRITES.uncleDefault, size: "50vh", y: "-35vh",
+            sfx: "mlg"
+        },
+        { name: "{name}", text: "Hi unc", size: "50vh", y: "-35vh"},
+        { name: "{name}", text: "So-um", size: "50vh", y: "-35vh"},
+        { name: "Paman Buas", text: "YOU WANNA LEARN ASL?",
+            size: "60vh", y: "-35vh",
+
+        },
+        { name: "Paman Buas", text: "OR SHOULD I SAY",
+            size: "60vh", y: "-35vh",
+        },
+        
+        { name: "Paman Buas", text: "American Sign Language™",
+            size: "75vh", y: "-35vh",
+        },
+        
+        { name: "{name}", text: "HOW...",
+            size: "50vh", y: "-35vh",
+        },
+
+        { name: "{name}", text: "did you know?",
+            size: "50vh", y: "-35vh",
+        },
+
+        { name: "Paman Buas", text: "I KNOW ALL SORTS OF THINGS KIDDO",
+            size: "60vh", y: "-35vh",
+        },
+
+        { name: "{name}", text: "Alright thats perfect",
+            size: "50vh", y: "-35vh",
+        },
+
+        { name: "{name}", text: "So, will you teach me ASL?",
+            size: "50vh", y: "-35vh",
+        },
+
+        { name: "Paman Buas", text: "American Sign Language™",
+            size: "80vh", y: "-35vh",
+        },
+
+        { name: "{name}", text: "UM... yeah, will you teach me American Sign Language TM?",
+            size: "60vh", y: "-35vh",
+        },
+
+        { name: "Paman Buas", text: "...",
+            size: "100vh", y: "-35vh",
+        },
+
+        { name: "Paman Buas", text: "YEEEEEEEEEEEEEEEEEEEEEEEEEESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSs",
+            size: "60vh", y: "-35vh",
+            sfx: "mlg"
+        },
+
+        { name: "Paman Buas", text: "HERE WE GO!",
+            size: "60vh", y: "-35vh",
+            nextScene: "LearnSign"
+        },
+
+    ]
+
+},
+
+LearnSign:{
+    lines:[
+        { name: "Paman Buas", text: "HERE WE GO!",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgmTracks: "menu",
+        },
+        
+
+
+
+
+
     ]
 
 
-
-}
+},
 
 
 

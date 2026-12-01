@@ -1,22 +1,28 @@
 const sfxFiles = {
+    mlg:        "audio/mlg.mp3",
+    bell:       "audio/bell.mp3",
+    door:       "audio/door.mp3",
+    blip:       "audio/blip1.mp3",
+    room:       "audio/room.mp3", 
     click:      "audio/click.mp3",
     hover:      "audio/hover.mp3",
-    blip:       "audio/blip.mp3",
     start:      "audio/click.mp3",
-    crystal:    "audio/crystal_sfx.mp3",
-    affection:  "audio/crystal_sfx.mp3",
-    beginning:  "audio/beginning.mp3",
-    tinitus:    "audio/tinitus.mp3",
     crowd:      "audio/crowd.mp3",
     touch:      "audio/touch.mp3",
+    outside:    "audio/outside.mp3",
+    tinitus:    "audio/tinitus.mp3",
     footstep:   "audio/footstep.mp3",
+    beginning:  "audio/beginning.mp3",
+    crystal:    "audio/crystal_sfx.mp3",
+    affection:  "audio/crystal_sfx.mp3",
     affectionPlus: "audio/affectionPlus.mp3",
     affectionMinus: "audio/affectionMinus.mp3",
 
     // character voices, empty = silent
-    mc: "",
+    mc: "audio/blip1.mp3",
+    far: "audio/blipFar.mp3",
     celine: "",     // probably paper-writing sounds
-    pamanBuas: ""   // asgore sound?
+    pamanBuas: "audio/blip2.mp3"   // asgore sound?
 };
 
 // MUSIC HERE
@@ -67,15 +73,21 @@ export function playSFX(name, options = {}) {
     }
 
     // sound setup
+    if (sound._fadeRaf) {
+        cancelAnimationFrame(sound._fadeRaf);
+        sound._fadeRaf = null;
+    }
     sound.pause();
     sound.currentTime = 0;
     sound.volume = sfxVolume;
+    sound.loop = Boolean(options.loop);
 
     // pitch wobble for typewriter
     sound.playbackRate = options.pitchJitter
         ? 1 + (Math.random() * 2 - 1) * options.pitchJitter
         : 1;
 
+    trackSfx(name, sound);
     sound.play().catch(() => {});
 }
 
@@ -211,3 +223,71 @@ export function bindOptionsControls() {
     }
 }
 
+//to stop sfx and loop sfx
+const activeSfx = new Map();
+
+function trackSfx(name, audio) {
+    if (!activeSfx.has(name)) activeSfx.set(name, new Set());
+    activeSfx.get(name).add(audio);
+
+    audio.addEventListener("ended", () => activeSfx.get(name)?.delete(audio), { once: true });
+}
+
+//Looptyloop
+export function loopSFX(name, options = {}) {
+    const existing = activeSfx.get(name);
+    if (existing && [...existing].some((audio) => audio.loop && !audio.paused)) 
+        return;
+
+    playSFX(name, { ...options, loop: true });
+}
+
+//Fade out audio
+function fadeOutAudio(audio, durationMs) {
+    //cancel animation wkwkwkw
+    if (audio._fadeRaf) cancelAnimationFrame(audio._fadeRaf);
+
+    //stop loop 
+    if (durationMs <= 0 || audio.paused) {
+        audio.loop = false;
+        audio.pause();
+        audio.currentTime = 0;
+        return;
+    }
+
+    const startVol = audio.volume;
+    const startTime = performance.now();
+
+    //math brainstormed with ai and implemented here
+    const step = (now) => {
+        const progress = Math.min(1, (now - startTime) / durationMs);
+
+        //decrements volume
+        audio.volume = Math.max(0, startVol * (1 - progress));
+
+        
+        if (progress < 1 && !audio.paused) {
+            audio._fadeRaf = requestAnimationFrame(step);
+        } else {
+            audio.loop = false;
+            audio.pause();
+            audio.currentTime = 0;
+            audio._fadeRaf = null;
+        }
+    };
+
+    audio._fadeRaf = requestAnimationFrame(step);
+}
+
+export function stopSFX(name, durationMs = 800) {
+    const groups = name ? [activeSfx.get(name)] : activeSfx.values();
+
+    for (const group of groups) {
+
+        //select only selected
+        if (!group) continue;
+
+        group.forEach((audio) => fadeOutAudio(audio, durationMs));
+        group.clear();
+    }
+}

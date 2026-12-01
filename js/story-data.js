@@ -609,7 +609,10 @@ LearnSign:{
             }),
             line(celine, "she stares at the armband wondering what it means"),
             line(me,     "(I catch her attention by waving my arm)"),
-            // TODO: sign quiz here: "what's ur major?"
+            line(inner, "[TEST 1/3] Remembering Uncle's lesson: What is your major?", { //quiz 1
+                bg: "images/omb_bg.jpg",
+                action: () => window.openSignQuiz?.("major")
+            }),
             line(celine, "(she starts signing something, but its too fast for me to understand)"),
             line(celine, "(she looks at my confused face)"),
             line(celine, "(then starts writing on her sticky note)"),
@@ -626,6 +629,15 @@ LearnSign:{
             line(uncle,       "Hey there kiddo, you said you wanted to learn sign language"),
             line(meWithUncle, "yes uncle", { action: unlockPhone}),
             line(uncle,       "fone"),
+            line(inner, "[TEST 2/3] Night practice with Paman Buas (4 greetings + I love you)", {
+                action: () => window.openSignQuiz?.("night_practice")
+            }),
+            line(inner, "[TEST 3/3] Next day meeting Celine (4 greetings + 100% affection confession check)", {
+                action: () => window.openSignQuiz?.("celine_reunion", {
+                    onConfess:  () => console.log("Signed I love you to Celine!"), //100 affection
+                    onContinue: () => console.log(" continuing normal story.") // - affection
+                })
+            }),
         ]
         }
 */

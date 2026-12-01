@@ -11,9 +11,8 @@ export const QUIZ_STAGES = {
             {
                 phrase: "Hi",
                 words: [
-                    { sign: "Hi",  label: "Hi" },
-                    
-                ],
+                    { sign: "Hi", label: "Hi" }
+                ]
             },
             {
                 phrase: "How are you?",
@@ -21,16 +20,14 @@ export const QUIZ_STAGES = {
                     { sign: "Hi",  label: "HI" },
                     { sign: "How", label: "HOW" },
                     { sign: "you", label: "YOU" }
-                    
-                ],
+                ]
             },
             {
                 phrase: "bye",
                 words: [
-                    { sign: "Bye",  label: "bye" },
-                    
-                ],
-            },
+                    { sign: "Bye", label: "bye" }
+                ]
+            }
         ]
     },
 
@@ -40,19 +37,18 @@ export const QUIZ_STAGES = {
             {
                 phrase: "Hi, How is your day?",
                 words: [
-                    { sign: "Hi",  label: "HI" },
+                    { sign: "Hi",   label: "HI" },
                     { sign: "How",  label: "HOW" },
                     { sign: "your", label: "YOUR" },
                     { sign: "Day",  label: "DAY" }
                 ]
             }
         ]
-        },
+    },
 
-    
-        celine_time2: {
-            title: "asking her name 2 electric boogaloo",
-            steps: [
+    celine_time2: {
+        title: "asking her name 2 electric boogaloo",
+        steps: [
             {
                 phrase: "What's your name?",
                 words: [
@@ -71,25 +67,24 @@ export const QUIZ_STAGES = {
                 phrase: "Bye bye",
                 words: [
                     { sign: "Bye", label: "BYE-BYE" }
-                ],
-            },
-            
-        ],
-
+                ]
+            }
+        ]
     },
 
- confession: {
-    title: "♥ 100% Affection Unlocked! Confess to Celine:",
-    steps: [
-        {
-            phrase: "I love you",
-            hint: "Confess your feelings to Celine!",
-            words: [
-                { sign: "i_love_you", label: "I LOVE YOU 🤟" }
-            ]
-        }
-    ]
-}
+    confession: {
+        title: "♥ 100% Affection Unlocked! Confess to Celine:",
+        steps: [
+            {
+                phrase: "I love you",
+                hint: "Confess your feelings to Celine!",
+                words: [
+                    { sign: "i_love_you", label: "I LOVE YOU 🤟" }
+                ]
+            }
+        ]
+    }
+};
 
 export function getAffection() {
     return window.storyAffection ? window.storyAffection.get() : 0;
@@ -220,7 +215,6 @@ export function initSignQuiz() {
             );
             if (!ok || token !== sessionToken) return;
         }
-
 
         closeQuiz();
         callbacks.onComplete?.();

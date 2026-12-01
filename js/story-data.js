@@ -231,7 +231,7 @@ export const dialogues = {
             
             choices: [
                 { label: "tell her my name", nextScene: "sayYourName" },
-                { label: "show namecard",    nextScene: "showNameCard" }
+                { label: "show namecard",    nextScene: "LearnSign" }
             ]
         }
     ]

@@ -8,7 +8,7 @@ import { initOptionsDiscs } from "./options-discs.js";
 import { initPhone } from "./phone.js";
 import { initSignQuiz } from "./sign-quiz.js";
 
-initSignQuiz();
+//initSignQuiz();
 bindOptionsControls();
 playBGM(0);
 initIntro();

@@ -62,6 +62,8 @@ words
 
 neigh
 
+<img src="images/border.png" alt="cool looking line" width="100%">
+
 <h2 id="credits"><img src="images/horse.webp" alt="credits" height="80"></h2>
 
 <h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
@@ -72,5 +74,7 @@ neigh
 <h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
 <h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
 <h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
+
+<img src="images/border.png" alt="cool looking line" width="100%">
                       
 ok makasih

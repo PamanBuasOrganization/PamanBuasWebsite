@@ -1,6 +1,8 @@
 const sfxFiles = {
     mlg:        "audio/mlg.mp3",
     bell:       "audio/bell.mp3",
+    cloth1:       "audio/cloth.mp3",
+    alarm:      "audio/alarm.mp3",
     door:       "audio/door.mp3",
     blip:       "audio/blip1.mp3",
     room:       "audio/room.mp3", 

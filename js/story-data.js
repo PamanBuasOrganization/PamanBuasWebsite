@@ -34,14 +34,14 @@ export const SPRITES = {
     
     girlNamecardSmug1: "images/girl-omb-namecard-smug1.png",
 
-    uncleDefault: "images/pamanbuasfake.png"
+    uncleDefault: "images/Buas.png"
 };
 
 const FULL = "105vh"; // sprite height used when a character is on screen
 
 // Make constants here to use in the story
 const idk           = { name: "???", size: "0vh", voice: "" };    
-const inne         = { size: "0vh", voice: "" };                             
+const inne         = { name: "",size: "0vh", voice: "" };                             
 const inner        = { name: "{name}", size: "0vh", voice: "" };                             
 const me            = { name: "{name}", voice: "mc" };
 
@@ -174,17 +174,18 @@ const paper3 = {
 export const dialogues = {
     // Act 1
     story: {
+        /*
         
     
         lines: [
-            line(inner, "It was a   round late august.", { bg: "images/black.jpg" }),
-            line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
-            line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
-            line(inner, "About a year ago I graduated high school and that's the last time i was really around a group of people."),
-            line(inner, "I would stay in my room all day and all night."),
-            line(inner, "My parents were just worried i would end up jobless."),
-            line(inner, "They want me to be more like my uncle, but im not really fond of being the teacher role."),
-            line(inner, "Truth be told, i dont even remember how i ended up here."),
+            line(inne, "It was around late august.", { bg: "images/black.jpg" }),
+            line(inne, "I somehow got enrolled in UMN, one of the most prestigious universities for design and media"),
+            line(inne, "Honestly, i didn't plan on going to university at all before i got here."),
+            line(inne, "About a year ago I graduated high school and that's the last time i was really around a group of people."),
+            line(inne, "I would stay in my room all day and all night."),
+            line(inne, "My parents were just worried i would end up jobless."),
+            line(inne, "They want me to be more like my uncle, but im not really fond of being the teacher role."),
+            line(inne, "Truth be told, i dont even remember how i ended up here."),
 
             //start omb scene
             line(inne, "", { bg: "images/omb_bg.jpg", loopSfx: "crowd", voice: "" }), // visual or sfx or function or action pake {}, text pake ""
@@ -231,7 +232,7 @@ export const dialogues = {
             
             choices: [
                 { label: "tell her my name", nextScene: "sayYourName" },
-                { label: "show namecard",    nextScene: "LearnSign" }
+                { label: "show namecard",    nextScene: "showNameCard" }
             ]
         }
     ]
@@ -408,8 +409,9 @@ foundCeline: {
 },
 
 PamanBuasIntro: {
+    */
     
-    lines:[
+    lines:[/*
         {bg: "images/black.jpg", voice:""},
         { name: "{name}", text: "HOLYYY HECKKK!", voice:"mc"},
         
@@ -432,121 +434,123 @@ PamanBuasIntro: {
         { name: "{name}", text: "...", sfx: "footstep", voice:""},
         { sfx: "door", voice:""},
         
-
+        
         //Paman buas intro
         { name: "Paman Buas", text: "HELLO THERE KIDOOOOO!", bg: "images/school.webp", stopSfx: "bell",
-            sprite: SPRITES.uncleDefault, size: "50vh", y: "-35vh",
+            sprite: SPRITES.uncleDefault, size: "90vh", y: "-10vh",
             sfx: "mlg",
             voice: "pamanBuas"
         },
-        { name: "{name}", text: "Hi unc", size: "50vh", y: "-35vh", voice:"mc"},
-        { name: "{name}", text: "So-um", size: "50vh", y: "-35vh", voice:"mc"},
+        { name: "{name}", text: "Hi unc", size: "90vh", y: "-10vh", voice:"mc"},
+        { name: "{name}", text: "So-um", size: "90vh", y: "-10vh", voice:"mc"},
         { name: "Paman Buas", text: "YOU WANNA LEARN ASL?",
-            size: "60vh", y: "-35vh",
+            size: "100vh", y: "-10vh",
             voice: "pamanBuas"
         },
         { name: "Paman Buas", text: "OR SHOULD I SAY",
-            size: "60vh", y: "-35vh",
+            size: "100vh", y: "-10vh",
             voice: "pamanBuas"
         },
         
         { name: "Paman Buas", text: "American Sign Language™",
-            size: "75vh", y: "-35vh",
+            ssize: "130vh", y: "-10vh",
             voice: "pamanBuas"
         },
         
         { name: "{name}", text: "HOW...",
-            size: "50vh", y: "-35vh",
+            size: "90vh", y: "-10vh",
             voice: "mc"
         },
 
         { name: "{name}", text: "did you know?",
-            size: "50vh", y: "-35vh",
+            size: "90vh", y: "-10vh",
             voice: "mc"
         },
 
         { name: "Paman Buas", text: "I KNOW ALL SORTS OF THINGS KIDDO",
-            size: "60vh", y: "-35vh",
+            size: "90vh", y: "-10vh",
             voice: "pamanBuas"
         },
 
         { name: "{name}", text: "Alright thats perfect",
-            size: "50vh", y: "-35vh",
+            size: "90vh", y: "-10vh",
             voice: "mc"
         },
 
         { name: "{name}", text: "So, will you teach me ASL?",
-            size: "50vh", y: "-35vh",
+            size: "90vh", y: "-10vh",
             voice: "mc"
         },
 
         { name: "Paman Buas", text: "American Sign Language™",
-            size: "80vh", y: "-35vh",
+            size: "160vh", y: "40vh",
             voice: "pamanBuas"
         },
 
         { name: "{name}", text: "UM... yeah, will you teach me American Sign Language TM?",
-            size: "60vh", y: "-35vh",
+            size: "90vh", y: "-10vh",
             voice: "mc"
         },
 
         { name: "Paman Buas", text: "...",
-            size: "100vh", y: "-35vh",
+            size: "160vh", y: "40vh",
             voice: ""
         },
 
         { name: "Paman Buas", text: "YEEEEEEEEEEEEEEEEEEEEEEEEEESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSs",
-            size: "60vh", y: "-35vh",
+            size: "90vh", y: "-10vh",
             sfx: "mlg",
             voice: "pamanBuas"
         },
 
         { name: "Paman Buas", text: "HERE WE GO!",
-            size: "60vh", y: "-35vh",
+            size: "90vh", y: "-10vh",
             voice: "pamanBuas",
             nextScene: "LearnSign"
         },
 
     ]
-
 },
 
 LearnSign:{
     lines:[
-        { name: "Paman Buas", text: "you see you can learn ASL in a fun way by playing this game",size: "60vh", y: "-35vh", x:"-30vh",bgm: "menu",voice: "pamanBuas"
+        { name: "Paman Buas", text: "you see you can learn ASL in a fun way by playing this game",size: "90vh", y: "-10vh", x:"-60vh",bgm: "menu",voice: "pamanBuas",
             //add phone pop up here
-},
-         { name: "Paman Buas", text: "see the app i downloaded on your phone?",size: "60vh", y: "-35vh", x:"-30vh",voice: "pamanBuas"},
-         { name: "Paman Buas", text: "that app keeps track of your ASL dictionary",size: "60vh", y: "-35vh", x:"-30vh",voice: "pamanBuas"
+            action: unlockPhone, stopBgm: "mlg", bg: "images/school.webp", sprite: SPRITES.uncleDefault
+        },
+         { name: "Paman Buas", text: "see the app i downloaded on your phone? (look at bottom right)",size: "90vh", y: "-10vh", x:"-60vh",voice: "pamanBuas"},
+         { name: "Paman Buas", text: "that app keeps track of your ASL dictionary",size: "90vh", y: "-10vh", x:"-60vh",voice: "pamanBuas"
         },                  
          { name: "Paman Buas", text: "i've already added some words to your dictionary, but you can add more by progressing",
-            size: "60vh", y: "-35vh", x:"-30vh",
-            bgm: "menu",
+            size: "90vh", y: "-10vh", x:"-60vh",
+            
             voice: "pamanBuas"
             //add index words here
         },
-         { name: "Paman {name}", text: "Wow thats so cool", size: "60vh", y: "-35vh", x:"-30vh",
-            bgm: "menu",
+         { name: "Paman {name}", text: "Wow thats so cool", size: "90vh", y: "-10vh", x:"-60vh",
             voice: "mc"
         },
          { name: "Paman Buas", text: "yeah, ill give you a moment to try out the signs",
-            size: "60vh", y: "-35vh", x:"-30vh",
-            bgm: "menu",
+            size: "90vh", y: "-10vh", x:"-60vh",
             voice: "pamanBuas"
         },
         { name: "Paman Buas", text: "if you want to practice the signs click the accesibility button on the top left corner of your screen",
-            size: "60vh", y: "-35vh", x:"-30vh",
-            bgm: "menu",
+            size: "90vh", y: "-10vh", x:"-60vh",
             voice: "pamanBuas"
         },
          { name: "Paman Buas", text: "if you're done we can continue with a small quiz to test your knowledge",
-            size: "60vh", y: "-35vh", x:"-30vh",
-            bgm: "menu",
+            size: "90vh", y: "-10vh", x:"-60vh",
             voice: "pamanBuas",
-            nextScene: "learnSignQuiz"
+            nextScene: "",
+            choices: [
+                { label: "Start test",    nextScene: "learnSignQuiz" }
+            ]
         },
     ]
 },
+
+
+
 
 learnSignQuiz:{
     lines:[
@@ -555,42 +559,42 @@ learnSignQuiz:{
             }),
              { 
             name: "Paman Buas", text: "Good job, now that you've learned some greetings",
-            size: "60vh", y: "-35vh", x:"-30vh",
+            size: "90vh", y: "-10vh", x:"-60vh",
             bgm: "menu",
             voice: "pamanBuas"
         },  { 
             name: "Paman Buas", text: "you can finally talk to that girl you're chasing",
-            size: "60vh", y: "-35vh", x:"-30vh",
+            size: "90vh", y: "-10vh", x:"-60vh",
             bgm: "menu",
             voice: "pamanBuas"
         },    
         { 
             name: "{name}", text: "what, how did you... (/////) i'm not chasing her!",
-            size: "60vh", y: "-35vh", x:"-30vh",
+            size: "90vh", y: "-10vh", x:"-60vh",
             bgm: "menu",
             voice: "mc"
         },       
         { 
             name: "Paman Buas", text: "sure... whatever you say kiddo",
-            size: "60vh", y: "-35vh", x:"-30vh",
+            size: "90vh", y: "-10vh", x:"-60vh",
             bgm: "menu",
             voice: "pamanBuas"
         },  
         { 
             name: "{name}", text: "well it's getting late, thanks for teaching me a bit of ASL uncle",
-            size: "60vh", y: "-35vh", x:"-30vh",
+            size: "90vh", y: "-10vh", x:"-60vh",
             bgm: "menu",
             voice: "mc"
         },    
         { 
             name: "Paman Buas", text: "no problem kiddo, now go get some rest, you have a big day tomorrow",
-            size: "60vh", y: "-35vh", x:"-30vh",
+            size: "90vh", y: "-10vh", x:"-60vh",
             bgm: "menu",
             voice: "pamanBuas",
         },  
         { 
             name: "Paman Buas", text: "hey kid, before you go, I have a little gift for you, check you index",
-            size: "60vh", y: "-35vh", x:"-30vh",
+            size: "90vh", y: "-10vh", x:"-60vh",
             bgm: "menu",
             voice: "pamanBuas",
             nextScene: "nextDay"
@@ -602,23 +606,60 @@ learnSignQuiz:{
 
 
 
-
+    
     nextDay: {
         lines: [
-              { 
-            name: "{name}", text: "Crap, I overslept, I can't be late for my first day of class",
+            */
+        { 
+            size: "0vh", y: "0vh", x:"0vh",
+            name: "{name}", text: "",
             bg: "images/black.jpg",
-            bgm: "menu",
+            voice: "mc",
+        }, 
+        { 
+            name: "{name}", text: "mmmmmmhhhhhhhhhhhhhhhhhhhhhhhhhh",
+            sfx:"alarm",
+            voice: "mc",
+        }, 
+        { 
+            name: "{name}", text: "..",
+            voice: "mc",
+            stopSfx: {name: "alarm", duration: 5000},
+        }, 
+
+        { 
+            name: "{name}", text: "CRAP I overslept, I can't be late for my first day of class",
+            bg: "images/black.jpg",
+        
             voice: "mc",
         },  
         { 
-            name: "{name}", text: "I can't believe I stayed up all night practicing ASL",
-            bg : "images/umn2.jpg",
+            name: "{name}", text: "Maybe staying up all night practicing was a beefstake",
             voice: "mc",
-        
+            
         }, 
         { 
+            name: "{name}", text: "MISTAKE",
+            voice: "mc",
+            
+        }, 
+        { 
+            name: "{name}", text: "what am i saying",
+            voice: "mc",
+            
+        }, 
+        { 
+            sfx: "cloth1"
+            
+        }, 
+        { 
+            sfx: "outside",
+            bg : "images/umn2.jpg",
+        
+        },
+        { 
             name: "{name}", text: "wait is that Celine over there?",
+            bg : "images/umn2.jpg",
             voice: "mc",
         },
         { 

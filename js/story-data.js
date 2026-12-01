@@ -543,14 +543,14 @@ LearnSign:{
             size: "60vh", y: "-35vh", x:"-30vh",
             bgm: "menu",
             voice: "pamanBuas",
-            nextScene: "LearnSignQuiz"
+            nextScene: "learnSignQuiz"
         },
     ]
 },
 
 learnSignQuiz:{
     lines:[
-         locationbarine(inner, "lets see what you can do", { //quiz 1
+         line(inner, "lets see what you can do", { //quiz 1
                 action: () => window.openSignQuiz?.("Paman_buas")
             }),
              { 
@@ -625,30 +625,30 @@ learnSignQuiz:{
             name: "{name}", text: "I should go say hi to her",
             voice: "mc",
         },
-        locationbarine(inner, "...?", {
+        line(inner, "...?", {
                 action: () => window.openSignQuiz?.("celine_time")
             }),
-        {name: "Celine", text: "she clapped her hands",voice: "celine", affection:20},
-        {name: "Celine", text: "she starts doing sign langauge",voice: "celine"},
+        {name: "Celine", text: "she clapped her hands",voice: "", affection:20},
+        {name: "Celine", text: "she starts doing sign langauge",voice: ""},
         {name: "Celine", text: "(good) (you?)",voice: "celine"},
         {name: "{name}", text: "oh uhh... I woke up late",voice: "mc"},
-        {name: "Celine", text: "she chuckled",voice: "celine"},
+        {name: "Celine", text: "she chuckled",voice: ""},
         {name: "Celine", text: "(you) (learn) (ASL?)",voice: "celine"},
         {name: "{name}", text: "oh uh...",voice: "mc"},
-        locationbarine(inner, "...?", {
+        line(inner, "...?", {
                 action: () => window.openSignQuiz?.("celine_time2")
         }),
-        {name: "Celine", text: "she chuckled a second time",voice: "celine", affection:20},
+        {name: "Celine", text: "she chuckled a second time",voice: "", affection:20},
         {name: "{name}", text: "oh right I have classes",voice: "mc"},
         {name: "{name}", text: "uh...",voice: "mc"},
-        locationbarine(inner, "...?", {
+        line(inner, "...?", {
                 action: () => window.openSignQuiz?.("celine_time3", {
                     onConfess:  () => console.log("Signed I love you to Celine!"), //100 affection
                     onContinue: () => console.log(" continuing normal story.") // - affection
                 }) //add affection here pls
             }),
 
-        {name: "Celine", text: "claps her hands",voice: "celine",},
+        {name: "Celine", text: "claps her hands",voice: "",},
         
         ]
         }

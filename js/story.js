@@ -203,13 +203,6 @@ export function initStory() {
             //added sfx logic for different conditionss
             playSFX(amount >= 0 ? "affectionPlus" : "affectionMinus");
         }, 600); //delay before sfx
-
-        window.storyAffection = {
-        get: () => simState.affection,
-        change: (amount) => changeAffection(amount)
-    };
-        window.addStoryAffection = changeAffection;
-        window.getStoryAffection = () => simState.affection;
         
         const fadeOutTimer = setTimeout(() => {
             affectionHud.classList.remove("visible", "shaking");
@@ -221,6 +214,13 @@ export function initStory() {
 
         affectionTimers.push(animateTimer, fadeOutTimer, hideTimer);
     }
+
+    window.storyAffection = {
+        get: () => simState.affection,
+        change: (amount) => changeAffection(amount)
+    };
+    window.addStoryAffection = changeAffection;
+    window.getStoryAffection = () => simState.affection;
 
     let typingTimer = null;
     let isTyping = false;
@@ -350,7 +350,6 @@ export function initStory() {
     }
 
     // renders the current dialogue line stage visuals and audio
-    // renders the current dialogue line stage visuals and audio
     function showLine(index) {
         const line = dialogues[activeSceneKey].lines[index];
 
@@ -398,6 +397,8 @@ export function initStory() {
             } else if (typeof line.action === "function") {
                 line.action();
             }
+        }
+
         // unlock sign when uncle finishes teaching it
         if (line.unlock_sign) {
             unlock_sign(line.unlock_sign);
@@ -434,26 +435,6 @@ export function initStory() {
         });
 
         if (window.SignManager) {
-            if (line.signChallenge) {
-                const challenge = line.signChallenge;
-                window.SignManager.setChallenge({
-                    sign: challenge.sign,
-                    prompt: challenge.prompt,
-                    holdMs: challenge.holdMs || 1000,
-                    onSuccess: () => {
-                        if (challenge.unlock_sign) {
-                            unlock_sign(challenge.unlock_sign);
-                        }
-                        followTarget(challenge);
-                    }
-                });
-            } else {
-                window.SignManager.setChallenge(null);
-            }
-        }
-    }
-
-    if (window.SignManager) {
             if (line.signChallenge) {
                 const challenge = line.signChallenge;
                 window.SignManager.setChallenge({
@@ -559,5 +540,3 @@ export function initStory() {
 
     window.addEventListener("hashchange", syncStoryHash);
 }
-
-    

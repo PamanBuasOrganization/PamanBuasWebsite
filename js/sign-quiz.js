@@ -79,13 +79,16 @@ export const QUIZ_STAGES = {
     },
 
  confession: {
-            title: "♥ 100% Affection Unlocked! Confess to Celine:",
-            steps: [
-                { sign: "i_love_you", label: "I LOVE YOU 🤟" }
-            ],
+    title: "♥ 100% Affection Unlocked! Confess to Celine:",
+    steps: [
+        {
+            phrase: "I love you",
             hint: "Confess your feelings to Celine!",
-
+            words: [
+                { sign: "i_love_you", label: "I LOVE YOU 🤟" }
+            ]
         }
+    ]
 }
 
 export function getAffection() {
@@ -218,7 +221,6 @@ export function initSignQuiz() {
             if (!ok || token !== sessionToken) return;
         }
 
-        i
 
         closeQuiz();
         callbacks.onComplete?.();

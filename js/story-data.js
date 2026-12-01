@@ -241,10 +241,7 @@ export const dialogues = {
             }),
             line(celine, "she stares at the armband wondering what it means"),
             line(me,     "(I catch her attention by waving my arm)"),
-            line(inner, "[TEST 1/3] Remembering Uncle's lesson: What is your major?", { //quiz 1
-                bg: "images/omb_bg.jpg",
-                action: () => window.openSignQuiz?.("major")
-            }),
+            
             line(celine, "(she starts signing something, but its too fast for me to understand)"),
             line(celine, "(she looks at my confused face)"),
             line(celine, "(then starts writing on her sticky note)"),

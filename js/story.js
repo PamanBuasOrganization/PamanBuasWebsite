@@ -284,8 +284,12 @@ export function initStory() {
     function followTarget(target) {
         if (typeof target.action === "function") target.action();
 
-        if (target.nextScene) {
-            loadScene(target.nextScene);
+        const resolvedNextScene = typeof target.nextScene === "function"
+            ? target.nextScene()
+            : target.nextScene;
+
+        if (resolvedNextScene) {
+            loadScene(resolvedNextScene);
         } else if (target.nextScreen) {
             vnChoices.innerHTML = "";
             hasActiveChoices = false;
@@ -474,8 +478,12 @@ export function initStory() {
         const currentObj = scene.lines[currentLine];
         if (currentObj?.signChallenge) return;
 
-        if (currentObj?.nextScene) {
-            loadScene(currentObj.nextScene);
+        const resolvedNextScene = typeof currentObj?.nextScene === "function"
+            ? currentObj.nextScene()
+            : currentObj?.nextScene;
+
+        if (resolvedNextScene) {
+            loadScene(resolvedNextScene);
             return;
         }
 

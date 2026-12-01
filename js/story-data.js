@@ -176,8 +176,9 @@ export const dialogues = {
     story: {
         /*
         
-    
+ 
         lines: [
+            
             line(inne, "It was around late august.", { bg: "images/black.jpg" }),
             line(inne, "I somehow got enrolled in UMN, one of the most prestigious universities for design and media"),
             line(inne, "Honestly, i didn't plan on going to university at all before i got here."),
@@ -554,6 +555,7 @@ LearnSign:{
 
 learnSignQuiz:{
     lines:[
+        
          line(inner, "lets see what you can do", { //quiz 1
                 action: () => window.openSignQuiz?.("Paman_buas")
             }),
@@ -679,20 +681,46 @@ learnSignQuiz:{
         line(inner, "...?", {
                 action: () => window.openSignQuiz?.("celine_time2")
         }),
-        {name: "Celine", text: "she chuckled a second time",voice: "", affection:20},
+        {name: "Celine", text: "she chuckled a second time",voice: "", affection:40},
         {name: "{name}", text: "oh right I have classes",voice: "mc"},
         {name: "{name}", text: "uh...",voice: "mc"},
         line(inner, "...?", {
-                action: () => window.openSignQuiz?.("celine_time3", {
-                    onConfess:  () => console.log("Signed I love you to Celine!"), //100 affection
-                    onContinue: () => console.log(" continuing normal story.") // - affection
-                }) //add affection here pls
+            action: () => window.openSignQuiz?.("celine_time3", {
+                onConfess: () => {
+                    const current = window.getStoryAffection?.() ?? 0;
+                    if (current < 100) window.addStoryAffection?.(100 - current);
+                },
+                onContinue: () => {
+                    window.addStoryAffection?.(-20);
+                }
             }),
-
-        {name: "Celine", text: "claps her hands",voice: "",},
-        
+            nextScene: () => (window.getStoryAffection?.() >= 100 ? "confessionEnding" : "chudEnding")
+        })
         ]
-        }
+        },
+
+    confessionEnding: {
+                lines: [
+                        {name: "{name}", text: "uh...",voice: "mc"},
+                        {name: "{name}", text: "i guess i should go to class",voice: "mc"},
+                        {name: "celine", text: "she tugs at your shirt",voice: "celine"},
+                        {name: "celine", text: "(wait)",voice: "celine"},
+                         line(inner, "...?", {
+            action: () => window.openSignQuiz?.("confession")}),
+                        {name: "celine", text: "(////)",voice: "celine"},
+                ]//foto tugu together
+    },
+
+    chudEnding: {
+        lines: [
+            {name: "{name}", text: "uh...",voice: "mc"},
+            {name: "{name}", text: "i guess i should go to class",voice: "mc"},
+            {name: "{name}", text: "i'll see you later",voice: "mc"},
+            {name: "Celine", text: "she nods and waves goodbye",voice: "", affection:-20},
+            {name: "{name}", text: "(I never saw her again)",voice: "mc"}
+
+        ]
+    }
 
   
 };

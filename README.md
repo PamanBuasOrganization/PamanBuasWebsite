@@ -4,7 +4,7 @@
 
 <br>
 
-[Showcase](#showcase) &nbsp;
+[Showcase](#showcase) &nbsp;|&nbsp; [Lomba](#lomba) &nbsp;|&nbsp; [Website](#website) &nbsp;
 
 <br>
 
@@ -50,4 +50,10 @@ horse
 </td>
 </tr>
 </table>
+
+<img src="images/border.png" alt="cool looking line" width="100%">
+
+<img src="images/horse.webp" alt="Description" height="120"></h2>
+<h2 id="lomba"><img src="images/horse.webp" alt="Horizon" height="80"></h2>
+
 

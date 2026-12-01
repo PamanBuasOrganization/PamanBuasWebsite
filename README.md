@@ -53,18 +53,18 @@ horse
 
 <img src="images/border.png" alt="cool looking line" width="100%">
 
-<img src="images/horse.webp" alt="Description" height="120"></h2>
-<h2 id="lomba"><img src="images/horse.webp" alt="Horizon" height="80"></h2>
+<img src="images/desc.png" alt="Description" height="120"></h2>
+<h2 id="lomba"><img src="images/lomba.png" alt="Horizon" height="80"></h2>
 
 words
 
-<h2 id="website"><img src="images/horse.webp" alt="website" height="80"></h2>
+<h2 id="website"><img src="images/website.png" alt="website" height="80"></h2>
 
 neigh
 
 <img src="images/border.png" alt="cool looking line" width="100%">
 
-<h2 id="credits"><img src="images/horse.webp" alt="credits" height="80"></h2>
+<h2 id="credits"><img src="images/credits.png" alt="credits" height="80"></h2>
 
 <h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>
 <h2 id="creditsisi"><img src="images/horse.webp" alt="the credits" height="80" width="100%></h2>

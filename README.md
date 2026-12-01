@@ -16,7 +16,7 @@ idk
 
 <br>
 
-<img src="images/readmepage.jpeg" alt="mbg" width="100%">
+<img src="images/readmepage.jpeg" alt="mbg" width="60%">
 
 <sub>cool learning thingamajig asl yaaaaay.</sub>
 

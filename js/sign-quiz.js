@@ -79,7 +79,7 @@ export const QUIZ_STAGES = {
                 phrase: "I love you",
                 hint: "Confess your feelings to Celine!",
                 words: [
-                    { sign: "i_love_you", label: "I LOVE YOU 🤟" }
+                    { sign: "Iloveyou", label: "I LOVE YOU 🤟" }
                 ]
             }
         ]

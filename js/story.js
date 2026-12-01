@@ -405,7 +405,8 @@ export function initStory() {
 
         // unlock sign when uncle finishes teaching it
         if (line.unlock_sign) {
-            unlock_sign(line.unlock_sign);
+            const signs = Array.isArray(line.unlock_sign) ? line.unlock_sign : [line.unlock_sign];
+            signs.forEach((key) => unlock_sign(key));
         }
 
         updatePaper(line.paper);

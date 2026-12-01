@@ -174,11 +174,9 @@ const paper3 = {
 export const dialogues = {
     // Act 1
     story: {
-        
- 
         lines: [
             
-            line(inner, "It was a   round late august.", { bg: "images/black.jpg" }),
+            line(inner, "It was around late august.", { bg: "images/black.jpg" }),
             line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
             line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
             line(inner, "About a year ago I graduated high school and that's the last time i was really around a group of people."),
@@ -514,17 +512,23 @@ PamanBuasIntro: {
 
 LearnSign:{
     lines:[
-        { name: "Paman Buas", text: "you see you can learn ASL in a fun way by playing this game",size: "60vh", y: "-35vh", x:"-30vh",bgm: "menu",voice: "pamanBuas"
-            //add phone pop up here
-},
-         { name: "Paman Buas", text: "see the app i downloaded on your phone?",size: "60vh", y: "-35vh", x:"-30vh",voice: "pamanBuas"},
-         { name: "Paman Buas", text: "that app keeps track of your ASL dictionary",size: "60vh", y: "-35vh", x:"-30vh",voice: "pamanBuas"
-        },                  
-         { name: "Paman Buas", text: "i've already added some words to your dictionary, but you can add more by progressing",
-            size: "60vh", y: "-35vh", x:"-30vh",
+        {
+            name: "Paman Buas",
+            text: "you see you can learn ASL in a fun way by playing this game",
+            size: "60vh", y: "-35vh", x: "-30vh",
             bgm: "menu",
-            voice: "pamanBuas"
-            //add index words here
+            voice: "pamanBuas",
+            action: () => unlockPhone()
+        },
+        { name: "Paman Buas", text: "see the app i downloaded on your phone?", size: "60vh", y: "-35vh", x: "-30vh", voice: "pamanBuas" },
+        { name: "Paman Buas", text: "that app keeps track of your ASL dictionary", size: "60vh", y: "-35vh", x: "-30vh", voice: "pamanBuas" },
+        {
+            name: "Paman Buas",
+            text: "i've already added some words to your dictionary, but you can add more by progressing",
+            size: "60vh", y: "-35vh", x: "-30vh",
+            bgm: "menu",
+            voice: "pamanBuas",
+            unlock_sign: ["Hi", "How", "you", "Bye", "your", "Day", "What", "Name"]
         },
          { name: "Paman {name}", text: "Wow thats so cool", size: "60vh", y: "-35vh", x:"-30vh",
             bgm: "menu",
@@ -595,8 +599,9 @@ learnSignQuiz:{
             size: "60vh", y: "-35vh", x:"-30vh",
             bgm: "menu",
             voice: "pamanBuas",
-            nextScene: "nextDay"
-            //add index word for i love you here
+            nextScene: "nextDay",
+            unlock_sign: "I love you",
+
         },  
 
         ]

@@ -16,10 +16,12 @@ idk
 
 <br>
 
-<img src="assets/shot-desktop-widgets.png" alt="SekaiPop desktop with clock, weather, calendar, to-do, palette, user card, sticky notes and lyrics widgets" width="100%">
+<img src="images/horse.webp" alt="cool umn pic" width="100%">
 
 <sub>cool learning thingamajig asl yaaaaay.</sub>
 
 </div>
 
 <img src="images/border.png" alt="cool looking line" width="100%">
+
+<h2 id="showcase"><img src="images/showcase.png" alt="Showcase" height="80"></h2>

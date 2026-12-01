@@ -185,7 +185,7 @@ const paper5 = {
     html: 
         `
         <div class="sticky-note">
-            <h3>You already know my name silly :>!</h3>
+            <h3>You already know my name silly!</h3>
         </div>
     `
 };
@@ -435,7 +435,7 @@ PamanBuasIntro: {
         {bg: "images/black.jpg", voice:""},
         { name: "{name}", text: "HOLYYY HECKKK!", voice:"mc"},
         
-        { name: "{name}", text: "...", bg: "images/school2.webp", loopSfx: "outside", sfx:"bell", voice:"" },
+        { name: "{name}", text: "...", bg: "images/Mansion.webp", loopSfx: "outside", sfx:"bell", voice:"" },
         
         { name: "{name}", text: "HOW COME HE NEVER MENTION THAT HE TEACHES IN THIS MANSION LOOKING THING!", voice:"mc"},
         { name: "{name}", text: "THIS IS CRAZY!", voice:"mc"},
@@ -539,8 +539,8 @@ LearnSign:{
             text: "you see you can learn ASL in a fun way by playing this game",
             size: "90vh", y: "-10vh", x: "-60vh",
             bgm: "menu",
-            voice: "pamanBuas",,
-            action: () => unlockPhone()
+            voice: "pamanBuas",
+            action: () => unlockPhone(),
                     action: unlockPhone, stopBgm: "mlg", bg: "images/school.webp", sprite: SPRITES.uncleDefault
         },
         { name: "Paman Buas", text: "see the app i downloaded on your phone? (look at bottom right)", size: "90vh", y: "-10vh", x: "-60vh", voice: "pamanBuas" },
@@ -621,7 +621,7 @@ learnSignQuiz:{
             name: "Paman Buas", text: "before you go, I have a little gift for you, check your index",
             size: "90vh", y: "-10vh", x:"-60vh",
             voice: "pamanBuas",
-            unlock_sign: "ily"
+            unlock_sign: ["ily"],
         },  
         { 
             name: "Paman Buas", text: "GO GET EM BOY!",
@@ -638,7 +638,7 @@ learnSignQuiz:{
             size: "90vh", y: "-10vh", x:"-60vh",
             voice: "mc",
             nextScene: "nextDay",
-            unlock_sign: "I love you",
+            
 
         },  
     ]

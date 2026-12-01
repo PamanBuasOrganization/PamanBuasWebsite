@@ -1,6 +1,54 @@
-// add new signs and image paths here later
-const sign_catalog = {
-    
+export const sign_catalog = {
+    Hi: {
+        label: "Hi",
+        image: "ASLsigns/Hi.png",
+        description: "Open hand near the forehead, moving outward."
+    },
+    Bye: {
+        label: "Bye",
+        image: "ASLsigns/Bye.png",
+        description: "Open palm facing out, waving fingers."
+    },
+    Me: {
+        label: "Me",
+        image: "ASLsigns/Me.png",
+        description: "Point your index finger toward your chest."
+    },
+    you: {
+        label: "You",
+        image: "ASLsigns/You.png",
+        description: "Point your index finger forward."
+    },
+    your: {
+        label: "Your",
+        image: "ASLsigns/Your.png",
+        description: "Flat open palm facing forward."
+    },
+    name: {
+        label: "Name",
+        image: "ASLsigns/Name.png",
+        description: "Tap the index and middle fingers of both hands together twice."
+    },
+    what: {
+        label: "What",      
+        image: "ASLsigns/What.png",
+        description: "Open palms facing up, shaking slightly side to side."
+    },
+    How: {
+        label: "How",
+        image: "ASLsigns/How.png",
+        description: "Curved hands back-to-back, rolling forward."
+    },
+    i_love_you: {
+        label: "I Love You 🤟",
+        image: "ASLsign/ily.jpg",
+        description: "Extend your thumb, index finger, and pinky."
+    },
+    Day: {
+        label: "Day",
+        image: "ASLsigns/day.png",
+        description: "Index finger points up and arcs down onto your opposite arm."
+    }
 };
 
 const unlocked_signs = [];
@@ -40,15 +88,15 @@ function render_sign_index() {
 
         const img = document.createElement("img");
         img.className = "sign_card_img";
-        img.src = entry.img;
-        img.alt = entry.title;
+        img.src = entry.image;
+        img.alt = entry.label;
 
-        // fallback if image isnt added yett
+        // fallback if image isnt added yet
         img.onerror = function () {
             img.remove();
             const fallback = document.createElement("span");
             fallback.className = "sign_card_fallback";
-            fallback.textContent = key;
+            fallback.textContent = entry.label;
             img_wrap.appendChild(fallback);
         };
 
@@ -59,11 +107,11 @@ function render_sign_index() {
 
         const title = document.createElement("div");
         title.className = "sign_card_title";
-        title.textContent = entry.title;
+        title.textContent = entry.label;
 
         const desc = document.createElement("p");
         desc.className = "sign_card_desc";
-        desc.textContent = entry.desc;
+        desc.textContent = entry.description;
 
         info.appendChild(title);
         info.appendChild(desc);

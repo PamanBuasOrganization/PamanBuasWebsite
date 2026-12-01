@@ -534,18 +534,24 @@ PamanBuasIntro: {
 LearnSign:{
     lines:[
         
-        { name: "Paman Buas", text: "you see you can learn ASL in a fun way by playing this game",size: "90vh", y: "-10vh", x:"-60vh",bgm: "menu",voice: "pamanBuas",
-            //add phone pop up here
-            action: unlockPhone, stopBgm: "mlg", bg: "images/school.webp", sprite: SPRITES.uncleDefault
+        {
+            name: "Paman Buas",
+            text: "you see you can learn ASL in a fun way by playing this game",
+            size: "90vh", y: "-10vh", x: "-60vh",
+            bgm: "menu",
+            voice: "pamanBuas",,
+            action: () => unlockPhone()
+                    action: unlockPhone, stopBgm: "mlg", bg: "images/school.webp", sprite: SPRITES.uncleDefault
         },
-         { name: "Paman Buas", text: "see the app i downloaded on your phone? (look at bottom right)",size: "90vh", y: "-10vh", x:"-60vh",voice: "pamanBuas"},
-         { name: "Paman Buas", text: "that app keeps track of your ASL dictionary",size: "90vh", y: "-10vh", x:"-60vh",voice: "pamanBuas"
-        },                  
-         { name: "Paman Buas", text: "i've already added some words to your dictionary, but you can add more by progressing",
-            size: "90vh", y: "-10vh", x:"-60vh",
+        { name: "Paman Buas", text: "see the app i downloaded on your phone? (look at bottom right)", size: "90vh", y: "-10vh", x: "-60vh", voice: "pamanBuas" },
+        { name: "Paman Buas", text: "that app keeps track of your ASL dictionary", size: "90vh", y: "-10vh", x: "-60vh", voice: "pamanBuas" },
+        {
+            name: "Paman Buas",
+            text: "i've already added some words to your dictionary, but you can add more by progressing",
+            size: "90vh", y: "-10vh", x: "-60vh",
             
-            voice: "pamanBuas"
-            //add index words here
+            voice: "pamanBuas",
+            unlock_sign: ["Hi", "How", "you", "Bye", "your", "Day", "What", "Name"]
         },
          { name: "Paman {name}", text: "Wow thats so cool", size: "90vh", y: "-10vh", x:"-60vh",
             voice: "mc"
@@ -631,8 +637,9 @@ learnSignQuiz:{
             name: "{name}", text: "And i respect that.",
             size: "90vh", y: "-10vh", x:"-60vh",
             voice: "mc",
-            nextScene: "nextDay"
-            //add index word for i love you here
+            nextScene: "nextDay",
+            unlock_sign: "I love you",
+
         },  
     ]
 },
@@ -776,18 +783,3 @@ nextDay: {
 
   
 };
-
-/*
-
-line(inner, "", {
-                action: () => window.openSignQuiz?.("Paman_buas")
-                })
-            }),
-
-line(inner, "...?", {
-                action: () => window.openSignQuiz?.("celine_time", {
-                    onConfess:  () => console.log("Signed I love you to Celine!"), //100 affection
-                    onContinue: () => console.log(" continuing normal story.") // - affection
-                })
-            }),
-*/

@@ -1,5 +1,5 @@
-import { bgmTracks, loopSFX, playSFX } from "./audio.js";
-import { unlockPhone, openPhone } from "./phone.js";
+import { bgmTracks, loopSFX, playSFX, stopBGM } from "./audio.js";
+import { unlockPhone, openPhone, unlock_sign } from "./phone.js";
 import { fadeInSprite, fadeOutSprite } from "./story.js";
 
 export const SPRITES = {
@@ -34,7 +34,8 @@ export const SPRITES = {
     
     girlNamecardSmug1: "images/girl-omb-namecard-smug1.png",
 
-    uncleDefault: "images/Buas.png"
+    uncleDefault: "images/Buas.png",
+    NULL: ""
 };
 
 const FULL = "105vh"; // sprite height used when a character is on screen
@@ -171,10 +172,28 @@ const paper3 = {
     `
 };
 
+const paper4 = {
+    html: 
+        `
+        <div class="sticky-note">
+            <h3>YOU LEARNED SIGN LANGUAGE?</h3>
+        </div>
+    `
+};
+
+const paper5 = {
+    html: 
+        `
+        <div class="sticky-note">
+            <h3>You already know my name silly :>!</h3>
+        </div>
+    `
+};
+
 export const dialogues = {
     // Act 1
     story: {
-        /*
+        
         
  
         lines: [
@@ -410,9 +429,9 @@ foundCeline: {
 },
 
 PamanBuasIntro: {
-    */
     
-    lines:[/*
+    
+    lines:[
         {bg: "images/black.jpg", voice:""},
         { name: "{name}", text: "HOLYYY HECKKK!", voice:"mc"},
         
@@ -454,7 +473,7 @@ PamanBuasIntro: {
         },
         
         { name: "Paman Buas", text: "American Sign Language™",
-            ssize: "130vh", y: "-10vh",
+            size: "130vh", y: "-10vh",
             voice: "pamanBuas"
         },
         
@@ -512,9 +531,9 @@ PamanBuasIntro: {
 
     ]
 },
-
 LearnSign:{
     lines:[
+        
         { name: "Paman Buas", text: "you see you can learn ASL in a fun way by playing this game",size: "90vh", y: "-10vh", x:"-60vh",bgm: "menu",voice: "pamanBuas",
             //add phone pop up here
             action: unlockPhone, stopBgm: "mlg", bg: "images/school.webp", sprite: SPRITES.uncleDefault
@@ -555,65 +574,75 @@ LearnSign:{
 
 learnSignQuiz:{
     lines:[
-        
          line(inner, "lets see what you can do", { //quiz 1
                 action: () => window.openSignQuiz?.("Paman_buas")
             }),
              { 
             name: "Paman Buas", text: "Good job, now that you've learned some greetings",
             size: "90vh", y: "-10vh", x:"-60vh",
-            bgm: "menu",
             voice: "pamanBuas"
         },  { 
             name: "Paman Buas", text: "you can finally talk to that girl you're chasing",
             size: "90vh", y: "-10vh", x:"-60vh",
-            bgm: "menu",
             voice: "pamanBuas"
         },    
         { 
             name: "{name}", text: "what, how did you... (/////) i'm not chasing her!",
             size: "90vh", y: "-10vh", x:"-60vh",
-            bgm: "menu",
             voice: "mc"
         },       
         { 
             name: "Paman Buas", text: "sure... whatever you say kiddo",
             size: "90vh", y: "-10vh", x:"-60vh",
-            bgm: "menu",
             voice: "pamanBuas"
         },  
         { 
-            name: "{name}", text: "well it's getting late, thanks for teaching me a bit of ASL uncle",
+            name: "{name}", text: "well it's getting late",
             size: "90vh", y: "-10vh", x:"-60vh",
-            bgm: "menu",
+            voice: "mc"
+        },    
+        { 
+            name: "{name}", text: "thanks for teaching me a bit of ASL uncle",
+            size: "90vh", y: "-10vh", x:"-60vh",
             voice: "mc"
         },    
         { 
             name: "Paman Buas", text: "no problem kiddo, now go get some rest, you have a big day tomorrow",
             size: "90vh", y: "-10vh", x:"-60vh",
-            bgm: "menu",
             voice: "pamanBuas",
         },  
         { 
-            name: "Paman Buas", text: "hey kid, before you go, I have a little gift for you, check you index",
+            name: "Paman Buas", text: "before you go, I have a little gift for you, check your index",
             size: "90vh", y: "-10vh", x:"-60vh",
-            bgm: "menu",
             voice: "pamanBuas",
+            unlock_sign: "ily"
+        },  
+        { 
+            name: "Paman Buas", text: "GO GET EM BOY!",
+            size: "90vh", y: "-10vh", x:"-60vh",
+            voice: "pamanBuas",
+        },  
+        { 
+            name: "{name}", text: "Your a bit of a beast, mr",
+            size: "90vh", y: "-10vh", x:"-60vh",
+            voice: "mc",
+        },  
+        { 
+            name: "{name}", text: "And i respect that.",
+            size: "90vh", y: "-10vh", x:"-60vh",
+            voice: "mc",
             nextScene: "nextDay"
             //add index word for i love you here
         },  
+    ]
+},
 
-        ]
-    },
-
-
-
-    
-    nextDay: {
-        lines: [
-            */
-        { 
+nextDay: {
+    lines: [
+        {  
+            stopBgm: "menu",
             size: "0vh", y: "0vh", x:"0vh",
+            sprite: SPRITES.NULL,
             name: "{name}", text: "",
             bg: "images/black.jpg",
             voice: "mc",
@@ -626,13 +655,13 @@ learnSignQuiz:{
         { 
             name: "{name}", text: "..",
             voice: "mc",
-            stopSfx: {name: "alarm", duration: 5000},
+            stopSfx: {name: "alarm", duration: 3000},
         }, 
-
+        
         { 
             name: "{name}", text: "CRAP I overslept, I can't be late for my first day of class",
             bg: "images/black.jpg",
-        
+            
             voice: "mc",
         },  
         { 
@@ -657,31 +686,53 @@ learnSignQuiz:{
         { 
             sfx: "outside",
             bg : "images/umn2.jpg",
-        
+            
         },
         { 
-            name: "{name}", text: "wait is that Celine over there?",
+            sfx: "footstep",
+            name: "{name}", text: "",
+            bg : "images/umn2.jpg",
+            voice: "mc",
+        },
+        
+        { 
+            name: "{name}", text: "(THATS HER)",
             bg : "images/umn2.jpg",
             voice: "mc",
         },
         { 
-            name: "{name}", text: "I should go say hi to her",
+            name: "{name}", text: "(Im gonna go say hi to her)",
             voice: "mc",
         },
+
+        
+        { 
+                name: "???", size: FULL, sprite: SPRITES.girlStandDefault, text: "..." ,
+                action: fadeInSprite(600), voice: ""
+            },
+
         line(inner, "...?", {
-                action: () => window.openSignQuiz?.("celine_time")
+                action: () => window.openSignQuiz?.("celine_time"), size: FULL, sprite: SPRITES.girlStandDefault,
             }),
-        {name: "Celine", text: "she clapped her hands",voice: "", affection:20},
-        {name: "Celine", text: "she starts doing sign langauge",voice: ""},
-        {name: "Celine", text: "(good) (you?)",voice: "celine"},
-        {name: "{name}", text: "oh uhh... I woke up late",voice: "mc"},
-        {name: "Celine", text: "she chuckled",voice: ""},
-        {name: "Celine", text: "(you) (learn) (ASL?)",voice: "celine"},
+
+
+        {name: "Celine", text: "(writing)",voice: "", affection:20, size: FULL, sprite: SPRITES.girlDrawFxSmug2},
+        {name: "Celine", text: "she gave you a sticky note",voice: "", paper: paper4},
+        {name: "Celine", text: "(she nods happily)",voice: "",sprite: SPRITES.girlDrawFxSmug1},
+        {name: "{name}", text: "(nods happily too)",voice: ""},
+        {name: "Celine", text: "she chuckled",voice: "", sprite: SPRITES.girlStandSmug1},
+        {name: "Celine", text: "(she does signs you dont understand)",voice: "celine"},
         {name: "{name}", text: "oh uh...",voice: "mc"},
+
+
         line(inner, "...?", {
                 action: () => window.openSignQuiz?.("celine_time2")
         }),
-        {name: "Celine", text: "she chuckled a second time",voice: "", affection:40},
+        {name: "Celine", text: "she chuckled a second time",voice: "", affection:40, sprite: SPRITES.girlDrawFxSmug2},
+        {name: "Celine", text: "she gave you a sticky note",voice: "", paper: paper5 },
+    
+        {name: "{name}", text: "(hehehehe..)",voice: "mc"},
+        {name: "{name}", text: "(how could i ever forget a name like that)",voice: "mc"},
         {name: "{name}", text: "oh right I have classes",voice: "mc"},
         {name: "{name}", text: "uh...",voice: "mc"},
         line(inner, "...?", {
@@ -701,13 +752,14 @@ learnSignQuiz:{
 
     confessionEnding: {
                 lines: [
-                        {name: "{name}", text: "uh...",voice: "mc"},
+                        {name: "{name}", text: "uh...",voice: "mc", bg: "images/black.jpg"},
                         {name: "{name}", text: "i guess i should go to class",voice: "mc"},
-                        {name: "celine", text: "she tugs at your shirt",voice: "celine"},
+                        {name: "Celine III", text: "she tugs at your shirt",voice: "celine"},
                         {name: "celine", text: "(wait)",voice: "celine"},
                          line(inner, "...?", {
             action: () => window.openSignQuiz?.("confession")}),
                         {name: "celine", text: "(////)",voice: "celine"},
+                        {name: "", text: "TO BE CONTINUED...",voice: "celine"},
                 ]//foto tugu together
     },
 
@@ -725,10 +777,9 @@ learnSignQuiz:{
   
 };
 
-
 /*
 
-  line(inner, "", {
+line(inner, "", {
                 action: () => window.openSignQuiz?.("Paman_buas")
                 })
             }),
@@ -739,8 +790,4 @@ line(inner, "...?", {
                     onContinue: () => console.log(" continuing normal story.") // - affection
                 })
             }),
-
-
-
-
-                    */
+*/

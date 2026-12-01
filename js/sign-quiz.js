@@ -1,4 +1,5 @@
 import { SignManager } from "./camera.js";
+import { playSFX } from "./audio.js";
 
 const HOLD_MS = 3000;
 const RING_RADIUS = 26;
@@ -37,7 +38,7 @@ export const QUIZ_STAGES = {
             {
                 phrase: "Hi, How is your day?",
                 words: [
-                    { sign: "Hi",   label: "HI" },
+                    { sign: "Hi",   label: "HI", sfx: "alarm" },
                     { sign: "How",  label: "HOW" },
                     { sign: "your", label: "YOUR" },
                     { sign: "Day",  label: "DAY" }
@@ -145,7 +146,7 @@ export function initSignQuiz() {
             if (promptEl) {
                 promptEl.innerHTML = `"${step.phrase}"<br><small style="font-size:0.95rem;">${breakdown}</small>`;
             }
-            if (hintEl)   hintEl.textContent   = step.hint || `Sign "${wordObj.label}" and hold for 3 seconds`;
+            if (hintEl)   hintEl.textContent   = step.hint || `trust the process`;
             if (statusEl) statusEl.textContent = `Waiting for: ${wordObj.label}`;
 
             SignManager.setChallenge({
@@ -162,6 +163,7 @@ export function initSignQuiz() {
                 },
                 onSuccess: () => {
                     if (token !== sessionToken) return resolve(false);
+                    playSFX(wordObj.successSfx || "affectionPlus"); // plays custom sfx or default sound
                     setRing(1);
                     if (statusEl) statusEl.textContent = `✓ "${wordObj.label}" matched!`;
                     setTimeout(() => resolve(true), 450);

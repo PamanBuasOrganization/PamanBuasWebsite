@@ -280,3 +280,10 @@
         transform: translate(-50%, -50%) scale(1);
     }
 }
+
+body.in-options #phone-toggle,
+body.in-options #phone-panel,
+body:has(#options:target) #phone-toggle,
+body:has(#options:target) #phone-panel {
+    display: none !important;
+}

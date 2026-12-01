@@ -108,7 +108,7 @@ body {
 }
 
 /* hide #main whenever another screen is open */
-body:has(.main-menu:target:not(#main), .vn-overlay:target) #main {
+body:has(.main-menu:target:not(#main), .vn-overlay:target, .omb-menu:target) #main {
     display: none;
 }
 

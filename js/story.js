@@ -504,6 +504,9 @@ export function initStory() {
         const inStory = hash === "#story";
         document.body.classList.toggle("in-story", inStory);
 
+        // Ensure the story overlay is strictly hidden when not in #story
+        if (vnOverlay) vnOverlay.hidden = !inStory;
+
         if (inStory) {
             if (!stoppedForStory) {
                 stoppedForStory = true;
@@ -524,7 +527,8 @@ export function initStory() {
         }
     }
 
-    loadScene("story");
+    activeSceneKey = "story";
+    currentLine = 0;
     syncStoryHash();
 
 

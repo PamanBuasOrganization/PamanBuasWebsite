@@ -178,7 +178,9 @@ export const dialogues = {
     
         lines: [
             //black bg sequence
-            line(inne, "It was around late august.", { bg: "images/black.jpg", voice: "" }, {}),
+            
+            
+            line(inne, "It was around late august.", { bg: "images/black.jpg", voice: "", action: openPhone,unlock_sign: "a" }),
             line(inne, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media", { voice: "" }),
             line(inne, "Honestly, i didn't plan on going to university at all before i got here.", { voice: "" }),
             line(inne, "About a year ago I graduated high school and that's the last time i was really around a group of people.", { voice: "" }),
@@ -516,7 +518,7 @@ LearnSign:{
     lines:[
         { name: "Paman Buas", text: "HERE WE GO!",
             size: "60vh", y: "-35vh", x:"-30vh",
-            bgmTracks: "menu",
+            bgm: "menu",
             voice: "pamanBuas"
         },
         

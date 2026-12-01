@@ -1,4 +1,4 @@
-import { dialogues } from "./dialogue.js";
+import { dialogues } from "./story-data.js";
 import { SignManager } from "./camera.js";
 import { startScene } from "./story.js";
 import { playSFX } from "./audio.js";

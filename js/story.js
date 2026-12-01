@@ -1,6 +1,6 @@
-import { dialogues } from "./dialogue.js";
+import { dialogues } from "./story-data.js";
 import { playSFX, loopSFX, stopSFX, playBGM, stopBGM } from "./audio.js";
-import { unlockPhone, openPhone, closePhone } from "./phone.js";
+import { unlockPhone, openPhone, closePhone, unlock_sign } from "./phone.js";
 
 
 const simState = {
@@ -343,6 +343,7 @@ export function initStory() {
     }
 
     // renders the current dialogue line stage visuals and audio
+    // renders the current dialogue line stage visuals and audio
     function showLine(index) {
         const line = dialogues[activeSceneKey].lines[index];
 
@@ -373,7 +374,7 @@ export function initStory() {
                 characterWrap.style.display = hideSprite ? "none" : "flex";
             }
 
-            // Sprite position logic for dialogue js
+            // sprite position logic for dialogue js
             const posPresets = { left: "-25vw", center: "0px", right: "25vw" };
             if (line.pos !== undefined) {
                 stageEl.style.setProperty("--sprite-x", posPresets[line.pos] ?? line.pos);
@@ -382,12 +383,17 @@ export function initStory() {
             if (line.y !== undefined) stageEl.style.setProperty("--sprite-y", line.y);
         }
 
-        //sprite fade logicss
-        if (typeof line.affection === "number") changeAffection(line.affection);
-        if (line.action === fadeInSprite || line.action === fadeOutSprite) {
-            line.action(500)();
-        } else if (typeof line.action === "function") {
-            line.action();
+        // sprite fade logicss
+        if (window.location.hash === "#story") {
+            if (typeof line.affection === "number") changeAffection(line.affection);
+            if (line.action === fadeInSprite || line.action === fadeOutSprite) {
+                line.action(500)();
+            } else if (typeof line.action === "function") {
+                line.action();
+            }
+        // unlock sign when uncle finishes teaching it
+        if (line.unlock_sign) {
+            unlock_sign(line.unlock_sign);
         }
 
         updatePaper(line.paper);
@@ -427,7 +433,32 @@ export function initStory() {
                     sign: challenge.sign,
                     prompt: challenge.prompt,
                     holdMs: challenge.holdMs || 1000,
-                    onSuccess: () => followTarget(challenge)
+                    onSuccess: () => {
+                        if (challenge.unlock_sign) {
+                            unlock_sign(challenge.unlock_sign);
+                        }
+                        followTarget(challenge);
+                    }
+                });
+            } else {
+                window.SignManager.setChallenge(null);
+            }
+        }
+    }
+
+    if (window.SignManager) {
+            if (line.signChallenge) {
+                const challenge = line.signChallenge;
+                window.SignManager.setChallenge({
+                    sign: challenge.sign,
+                    prompt: challenge.prompt,
+                    holdMs: challenge.holdMs || 1000,
+                    onSuccess: () => {
+                        if (challenge.unlock_sign) {
+                            unlock_sign(challenge.unlock_sign);
+                        }
+                        followTarget(challenge);
+                    }
                 });
             } else {
                 window.SignManager.setChallenge(null);
@@ -437,8 +468,14 @@ export function initStory() {
 
     showLineRef = showLine;
 
+    function is_phone_open() {
+        const panel_el = document.getElementById("phone-panel");
+        return Boolean(panel_el && !panel_el.hidden);
+    }
+
     // advances to the next line or scene
     function advanceDialogue() {
+        if (is_phone_open()) return;
         if (isTyping) {
             finishTyping();
             return;
@@ -447,6 +484,7 @@ export function initStory() {
 
         const scene = dialogues[activeSceneKey];
         const currentObj = scene.lines[currentLine];
+        if (currentObj?.signChallenge) return;
 
         if (currentObj?.nextScene) {
             loadScene(currentObj.nextScene);
@@ -493,13 +531,19 @@ export function initStory() {
     loadScene("story");
     syncStoryHash();
 
+
     vnOverlay?.addEventListener("click", (event) => {
+        if (is_phone_open()) return;
         if (event.target.closest(".vn-skip, .paper-card, #phone-toggle, #phone-panel")) return;
         advanceDialogue();
     });
 
     document.addEventListener("keydown", (event) => {
         if (event.target.matches("input, textarea")) return;
+        if (is_phone_open()) {
+            if (event.key === "Escape") closePhone();
+            return;
+        }
         if (window.location.hash === "#story" && (event.key === " " || event.key === "Enter")) {
             event.preventDefault();
             advanceDialogue();
@@ -508,3 +552,5 @@ export function initStory() {
 
     window.addEventListener("hashchange", syncStoryHash);
 }
+
+    

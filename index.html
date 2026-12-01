@@ -383,77 +383,37 @@
     -->
     
     
-    <!-- pone launcher -->
-    <button id="phone-toggle" aria-label="Open phone">
-        <div class="phone-brand-mini">MRBIST</div>
-        <div class="phone-screen-mini">▣</div>
-        <div class="phone-home-mini"></div>
-    </button>
-    
-    <!-- full pone -->
-    <div id="phone-panel">
-        
-        <!-- Brand -->
-        <div class="phone-brand">MRBIST</div> 
-        
-        <!-- Earpiece + camera -->
-        <div class="phone-speaker">
-            <div class="phone-earpiece"></div>
-            <div class="phone-camera"></div>
+    <!-- mini phone in bottom corner -->
+<button id="phone-toggle" type="button" hidden aria-label="open phone">
+    <span class="phone_brand_mini">paman</span>
+    <span class="phone_screen_mini">
+        <span class="phone_mini_label">index</span>
+        <span id="phone_notif_dot" class="phone_notif_dot" hidden></span>
+    </span>
+</button>
+
+<!-- centered full phone -->
+<div id="phone-panel" hidden>
+    <div class="phone_speaker">
+        <span class="phone_camera"></span>
+        <span class="phone_earpiece"></span>
+    </div>
+
+    <div class="phone_screen">
+        <div class="phone_app_header">
+            <span>sign index</span>
+            <span id="sign_count_label">0 learned</span>
         </div>
-        
-    <!-- Screen -->
-    <div class="phone-screen">
-        
-        <div class="phone-statusbar">
-            <span>09:41</span>
-            <span>● ● ● ▰</span>
-        </div>
-        
-        <div class="phone-app-header">
-            <span>PHONE</span>
-            <button id="phone-close">×</button>
-        </div>
-        
-        <div class="phone-app-content" id="phone-app-content">
-            
-            <!-- HOME SCREEN -->
-            <div id="phone-home-screen">
-                <div class="phone-app-grid">
-                    
-                    <button class="phone-app-icon" data-app="messages">
-                        <div class="app-icon-img">💬</div>
-                        <span>Messages</span>
-                    </button>
-                    
-                    <button class="phone-app-icon" data-app="dictionary">
-                        <div class="app-icon-img">🤟</div>
-                        <span>Dictionary</span>
-                    </button>
-                    
-                    <button class="phone-app-icon" data-app="notes">
-                        <div class="app-icon-img">📝</div>
-                <span>Notes</span>
-            </button>
-            
-            <button class="phone-app-icon" data-app="settings">
-                <div class="app-icon-img">⚙️</div>
-                <span>Settings</span>
-            </button>
-            
-            </div>
-        </div>
-    
-        <!-- APP VIEW -->
-        <div id="phone-app-view" hidden></div>
-    
+
+        <div class="phone_scroll_area">
+            <p id="index_empty_msg" class="index_empty_msg">no signs learned yet.</p>
+            <div id="sign_index_grid" class="sign_index_grid"></div>
         </div>
     </div>
 
-<!-- Home button -->
-<button class="phone-home" aria-label="Home"></button>
-
+    <button id="phone_put_away" class="paper-close-btn phone_put_away_btn" type="button">put away</button>
 </div>
+
 
 <!-- all behaviour lives in js, (main.js imports the rest) -->
 <script type="module" src="js/main.js"></script>

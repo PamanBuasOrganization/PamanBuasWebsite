@@ -1,0 +1,384 @@
+
+
+/* Main disc */
+.main-menu-disc {
+    --disc-size: min(72vw, 540px);
+    position: fixed;
+    left: calc(var(--disc-size) * -0.176);
+    bottom: calc(var(--disc-size) * -0.176);
+    width: var(--disc-size);
+    height: var(--disc-size);
+    z-index: 30;
+    pointer-events: none;
+    transition:
+        left 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        bottom 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* options and learnmore discs */
+body.in-options .main-menu-disc,
+body.in-learnmore .main-menu-disc {
+    left: 50%;
+    bottom: -240px;
+    transform: translateX(-50%) rotate(360deg);
+}
+
+/* dim the wedges while docked */
+body.in-options #disc-slices,
+body.in-learnmore #disc-slices {
+    opacity: 0.35;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+#disc-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.disc-slice-group {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.disc-slice-path {
+    stroke: var(--myvar-slice-stroke);
+    stroke-width: 1;
+    transition: filter 0.2s ease;
+}
+
+.disc-slice-group:hover .disc-slice-path { filter: brightness(1.14); }
+
+.disc-slice-group,
+.disc-slice-group:focus,
+.disc-slice-group:active,
+.disc-slice-path {
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* vinyl lookin details */
+.disc-groove {
+    fill: none;
+    stroke: var(--myvar-slice-groove);
+    stroke-width: 1;
+}
+
+.disc-hub-band {
+    fill: none;
+    stroke: var(--myvar-hub-band);
+    stroke-width: 24;
+    opacity: 60%;
+}
+
+.disc-inner-rim {
+    fill: none;
+    stroke: var(--myvar-inner-rim);
+    stroke-width: 2;
+}
+
+.disc-label {
+    fill: var(--myvar-text-light);
+    font-weight: 200;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+    user-select: none;
+    text-shadow: 0 2px 6px var(--myvar-shadow-heavy);
+    transition: opacity 0.18s ease, font-size 0.18s ease;
+}
+
+/* links */
+.sr-only-links {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* back button */
+.disc-back-btn {
+    position: fixed;
+    bottom: 35px;
+    right: 20px;
+    padding: 14px 28px 14px 36px;
+    background: linear-gradient(135deg, var(--myvar-back-btn-start), var(--myvar-back-btn-end));
+    color: var(--myvar-text-light);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px 999px 0 0;
+    z-index: 29;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(140px);
+    transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+        opacity 0.45s ease 0.15s,
+        filter 0.2s ease;
+}
+
+body.in-options .disc-back-btn,
+body.in-learnmore .disc-back-btn {
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.disc-back-btn:hover {
+    filter: brightness(1.15);
+    transform: translateX(6px);
+}
+
+/* OPTION */
+#options {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 120px;
+}
+
+body.in-options #options,
+#options:target { display: flex; }
+
+body.in-options #main { display: none; }
+
+.options-title {
+    margin-bottom: 1.8rem;
+    letter-spacing: 2px;
+}
+
+.options-turntables {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    flex-wrap: wrap;
+}
+
+.rotary-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.rotary-label {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--myvar-disc-label);
+}
+
+/* rotary disc, volume and sfx */
+.rotary-disc {
+    position: relative;
+    width: clamp(145px, 17vw, 195px);
+    height: clamp(145px, 17vw, 195px);
+    border-radius: 50%;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    box-shadow:
+        0 14px 30px var(--myvar-shadow-soft),
+        inset 0 0 0 3px var(--myvar-disc-rim);
+    transition: box-shadow 0.2s ease;
+}
+
+.rotary-disc:active {
+    cursor: grabbing;
+    box-shadow:
+        0 18px 36px var(--myvar-shadow-heavy),
+        inset 0 0 0 3px var(--myvar-disc-rim-active);
+}
+
+/* the part that visibly spins */
+.rotary-platter {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 50%;
+    background:
+        conic-gradient(
+            from 35deg,
+            var(--myvar-glass-light) 0deg,
+            var(--myvar-glass-faint) 55deg,
+            var(--myvar-glass-dark) 140deg,
+            var(--myvar-glass-light) 215deg,
+            var(--myvar-glass-dark) 310deg,
+            var(--myvar-glass-light) 360deg
+        ),
+        radial-gradient(circle, var(--myvar-disc-inner) 0%, var(--myvar-disc-outer) 100%);
+    will-change: transform;
+}
+
+.rotary-grooves {
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle,
+        transparent 0px,
+        transparent 5px,
+        var(--myvar-disc-groove) 6px,
+        transparent 7px
+    );
+    pointer-events: none;
+}
+
+/* orange notch so you can see the rotation */
+.rotary-tick-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.rotary-tick {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 6px;
+    height: 22px;
+    z-index: 5;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: var(--myvar-disc-tick);
+    box-shadow: 0 0 10px var(--myvar-disc-tick-glow);
+}
+
+/* arc showing the current volume */
+#sfx-rotary,
+#bgm-rotary {
+    position: relative;
+    touch-action: none;
+    user-select: none;
+}
+
+.disc-slider-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.disc-track-bg {
+    fill: none;
+    stroke: #0c0e16;
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.disc-track-fill {
+    fill: none;
+    stroke: var(--disc-accent, #ffaa00);
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+/* centre label (percentage or track name) */
+.rotary-center-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 44%;
+    height: 44%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--myvar-hub-inner), var(--myvar-hub-outer));
+    border: 2px solid var(--myvar-disc-border);
+    box-shadow: inset 0 2px 6px var(--myvar-shadow-soft), 0 3px 10px var(--myvar-shadow-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px;
+    pointer-events: none;
+}
+
+.rotary-center-hub span {
+    font-family: cursive;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--myvar-text-light);
+    line-height: 1.05;
+}
+
+.track-hub span { font-size: 1.15rem; }
+
+/* track selector */
+.track-turntable-wrap { position: relative; }
+
+.track-marker-dot {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: var(--myvar-disc-marker);
+    box-shadow: 0 0 8px var(--myvar-disc-marker);
+    transform-origin: 4px calc(clamp(145px, 17vw, 195px) / 2 - 8px);
+}
+
+.tonearm {
+    position: absolute;
+    top: -12px;
+    right: -16px;
+    width: 70px;
+    height: 95px;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.tonearm-base {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--myvar-tonearm-base-1), var(--myvar-tonearm-base-2));
+    border: 2px solid var(--myvar-tonearm-rim);
+    box-shadow: 0 4px 10px var(--myvar-shadow-soft);
+}
+
+.tonearm-arm {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 5px;
+    height: 68px;
+    background: linear-gradient(90deg, var(--myvar-tonearm-arm-1), var(--myvar-tonearm-arm-2));
+    border-radius: 4px;
+    transform-origin: top center;
+    transform: rotate(28deg);
+    box-shadow: -3px 4px 8px var(--myvar-shadow-soft);
+}
+
+.tonearm-needle {
+    position: absolute;
+    bottom: 14px;
+    left: 16px;
+    width: 12px;
+    height: 18px;
+    background: var(--myvar-tonearm-needle);
+    border-radius: 3px;
+    transform: rotate(28deg);
+    box-shadow: 0 0 10px var(--myvar-tonearm-glow);
+}

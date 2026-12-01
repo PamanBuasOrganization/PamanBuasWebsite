@@ -1,0 +1,289 @@
+/* mini phone button */
+#phone-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+
+    width: 68px;
+    height: 116px;
+    padding: 8px 6px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+
+    border: 3px solid var(--pink-accent, #e88fb4);
+    border-radius: 18px;
+    background: var(--panel-bg, #fff9fc);
+    color: var(--panel-text, #4a3f46);
+
+    box-shadow: 3px 5px 0 rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#phone-toggle:hover {
+    transform: translateY(-4px) rotate(-2deg);
+    box-shadow: 4px 8px 0 rgba(0, 0, 0, 0.18);
+}
+
+#phone-toggle:active {
+    transform: translateY(1px) scale(0.97);
+}
+
+#phone-toggle[hidden] {
+    display: none;
+}
+
+.phone_brand_mini {
+    font-size: 8px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    opacity: 0.7;
+}
+
+.phone_screen_mini {
+    position: relative;
+    flex: 1;
+    width: 100%;
+
+    border: 2px solid var(--pink-accent, #e88fb4);
+    border-radius: 10px;
+    background: #e6f2fc;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.phone_mini_label {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--panel-text, #4a3f46);
+}
+
+.phone_notif_dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--pink-accent, #e88fb4);
+    border: 1.5px solid #ffffff;
+}
+
+.phone_notif_dot[hidden] {
+    display: none;
+}
+
+/* centered full phone */
+#phone-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10000;
+
+    width: min(380px, 90vw);
+    height: min(620px, 84vh);
+    padding: 14px 14px 16px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    border: 3px solid var(--pink-accent, #e88fb4);
+    border-radius: 26px;
+    background: var(--panel-bg, #fff9fc);
+    color: var(--panel-text, #4a3f46);
+
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), 4px 6px 0 rgba(0, 0, 0, 0.12);
+    animation: phone_pop_center 0.18s ease-out;
+}
+
+#phone-panel[hidden] {
+    display: none;
+}
+
+.phone_speaker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 2px;
+}
+
+.phone_earpiece {
+    width: 44px;
+    height: 5px;
+    border-radius: 10px;
+    background: var(--pink-accent, #e88fb4);
+    opacity: 0.55;
+}
+
+.phone_camera {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pink-accent, #e88fb4);
+    opacity: 0.75;
+}
+
+/* inner screen */
+.phone_screen {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    border: 2px solid rgba(0, 0, 0, 0.12);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.phone_app_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 11px 14px;
+    background: var(--pink-accent, #e88fb4);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+#sign_count_label {
+    font-size: 12px;
+    font-weight: normal;
+    opacity: 0.92;
+}
+
+/* scrollable 2xn grid */
+.phone_scroll_area {
+    flex: 1;
+    min-height: 0;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+.index_empty_msg {
+    margin: 40px 0;
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+.sign_index_grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.sign_card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 14px;
+    background: var(--panel-bg, #ffffff);
+    
+}
+
+.sign_card_img_wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background:  #e6f2fc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.sign_card_img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.sign_card_fallback {
+    font-size: 22px;
+    font-weight: bold;
+    opacity: 0.45;
+}
+
+.sign_card_info {
+    padding: 8px 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sign_card_title {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--panel-text, #4a3f46);
+}
+
+.sign_card_desc {
+    font-size: 11px;
+    line-height: 1.35;
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* put away button matching paper */
+.phone_put_away_btn {
+    margin-top: 2px;
+    padding: 8px 22px;
+    border: 2px solid var(--pink-accent, #e88fb4);
+    border-radius: 999px;
+    background: var(--panel-bg, #fff9fc);
+    color: var(--panel-text, #4a3f46);
+    font: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.12);
+    transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.phone_put_away_btn:hover {
+    background: var(--pink-accent, #e88fb4);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.phone_put_away_btn:active {
+    transform: translateY(1px);
+}
+
+@keyframes phone_pop_center {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+body.in-options #phone-toggle,
+body.in-options #phone-panel,
+body:has(#options:target) #phone-toggle,
+body:has(#options:target) #phone-panel {
+    display: none !important;
+}

@@ -1,0 +1,288 @@
+.paper-card {
+    --paper: var(--myvar-paper-bg);
+    --ink: var(--myvar-paper-ink);
+    --border: var(--myvar-paper-border);
+    --frame: var(--myvar-paper-frame);
+
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 24;
+    width: min(90vw, 600px);
+    aspect-ratio: 1.35 / 1;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 22px;
+    overflow: visible;
+    cursor: default;
+    background-color: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow:
+        3px 3px 0 var(--myvar-paper-shadow-1),
+        7px 7px 0 var(--myvar-paper-shadow-2);
+    font-family: "Caveat", cursive;
+    font-weight: bold;
+    animation: paperPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* paper grain */
+.paper-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, var(--myvar-paper-grain) 4px);
+    opacity: 0.7;
+}
+
+/* inner border */
+.paper-card::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid var(--myvar-paper-inner);
+    transform: rotate(-0.15deg);
+    pointer-events: none;
+}
+
+.paper-card[hidden] { display: none !important; }
+
+/* closing animation */
+.paper-card.closing {
+    animation: paperPopOut 0.2s ease forwards;
+    pointer-events: none;
+}
+
+.paper-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 2px solid var(--border);
+    padding: 6px 4px;
+    margin: 12px 2px 14px;
+    transform: rotate(-0.4deg);
+}
+
+.paper-title h3,
+.paper-title h4 {
+    margin: 0;
+    font-weight: normal;
+    line-height: 1.15;
+    letter-spacing: 1px;
+}
+
+.paper-title h3 { font-size: clamp(19px, 4.5vw, 26px); transform: rotate(0.4deg); }
+.paper-title h4 { font-size: clamp(15px, 3.8vw, 21px); transform: rotate(-0.6deg); }
+
+.paper-content {
+    display: grid;
+    grid-template-columns: 0.85fr 1.45fr;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+    align-items: start;
+}
+
+.paper-photo {
+    position: relative;
+    background: var(--myvar-paper-photo);
+    border: 6px solid var(--frame);
+    outline: 1px solid var(--myvar-paper-outline);
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-1.5deg);
+    box-shadow: 2px 3px 3px var(--myvar-paper-shadow-1);
+}
+
+.paper-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.paper-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.paper-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+}
+
+.paper-field:nth-child(odd)  { transform: rotate(0.3deg); }
+.paper-field:nth-child(even) { transform: rotate(-0.5deg); }
+
+.paper-field label {
+    font-size: clamp(15px, 3.7vw, 22px);
+    letter-spacing: 0.5px;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.paper-field input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 3px 2px;
+    border: none;
+    border-bottom: 1px solid var(--myvar-paper-line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: clamp(4px, 3.3vw, 30px);
+    font-weight: bold;
+}
+
+.paper-field input::placeholder { color: var(--myvar-paper-placeholder); }
+
+.paper-field input:focus {
+    outline: none;
+    border-bottom: 2px solid var(--ink);
+}
+
+/* flower in the corner */
+.paper-decoration {
+    position: absolute;
+    top: -7px;
+    right: 9px;
+    font-size: 40px;
+    color: var(--myvar-paper-flower);
+    transform: rotate(18deg);
+    pointer-events: none;
+}
+
+/* put away */
+#paper-close {
+    position: absolute;
+    rotate: -10deg;
+    bottom: 35px;
+    right: -48px;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    opacity: 80%;
+    background: transparent;
+    border: none;
+    color: var(--myvar-paper-close);
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.12s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+#paper-close:hover {
+    color: var(--myvar-secondary-color);
+    opacity: 100%;
+    transform: translateX(-50%) translateY(-2px);
+}
+
+@keyframes paperPopIn {
+    from { opacity: 0; transform: translate(-50%, -35%) scale(0.9) rotate(-2deg); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+
+@keyframes paperPopOut {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    to   { opacity: 0; transform: translate(-50%, -40%) scale(0.92); }
+}
+
+
+/* sticky note colors */
+.paper-card:has(.sticky-note) {
+    aspect-ratio: 1 / 1;
+    width: min(40vw, 600px);
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    --paper: #fff3a1;
+    --ink: #3b3724;
+    --border: #c9b85b;
+    --frame: #dfd07a;
+}
+
+
+
+.omb-menu {
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    width: 100vw;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.omb-menu:target { display: flex; }
+
+.omb-title {
+    font-size: 3rem;
+    text-shadow: 2px 2px 1px var(--myvar-shadow-color);
+}
+
+.my-omb-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 60;
+    width: min(60vw, 60vh);
+    aspect-ratio: 1 / 0.8;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 32px;
+    overflow-y: auto;
+    background-color: var(--myvar-panel-bg);
+    color: var(--myvar-panel-text);
+    box-shadow: 4px 4px 0 var(--myvar-shadow-color);
+    font-weight: bold;
+    animation: ombCard 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ombCard {
+    from { opacity: 0; transform: translate(-50%, -46%) scale(0.94); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.omb-navigation ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.omb-navigation a {
+    text-decoration: none;
+    background-color: var(--myvar-secondary-light);
+    color: var(--myvar-accent-color);
+    border: 3px solid var(--myvar-accent-color);
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 4px 4px 0 var(--myvar-shadow-color);
+    display: block;
+}
+
+.omb-navigation a:hover {
+    background-color: var(--myvar-accent-color);
+    color: var(--myvar-text-light);
+}

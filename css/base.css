@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--myvar-main-color);
+    color: var(--myvar-text-color);
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+
+    /* faint triangle pattern over a diagonal gradient */
+    background-image:
+        url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><polygon points="10,100 0,0 00,20" fill="none" stroke="%23ffffff" stroke-opacity="0.14" stroke-width="3" stroke-linejoin="round"/></svg>'),
+        linear-gradient(135deg, var(--myvar-bg-grad-start) 0%, var(--myvar-bg-grad-end) 100%);
+    background-size: 100px 100px, 100% 100%;
+    background-attachment: fixed;
+    animation: movePattern 9s linear infinite;
+}
+
+@keyframes movePattern {
+    0%   { background-position: 0 0, 0 0; }
+    100% { background-position: 100px 100px, 0 0; }
+}
+
+/* first black screen */
+#start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--myvar-black, #000);
+    color: #fff;
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: opacity 0.6s ease;
+}
+
+#start-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#start-screen small {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* second black screen */
+#intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1990; /* just under the start screen */
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--myvar-black, #000);
+    color: #d0e3f3;
+    box-shadow: 10px 50px 0 10 #bad1e4;
+    letter-spacing: 0.1em;
+}
+
+/* MAIN */
+.main-menu {
+    display: none;
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    width: 100vw;
+    padding-top: 50px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.main-menu:target { display: flex; }
+
+#main {
+    display: block;
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-menu-list ul { list-style: none; }
+
+.main-menu-list a,
+.main-menu-list button {
+    text-decoration: none;
+    background: transparent;
+    color: var(--myvar-menu-color);
+    font-size: 2rem;
+    display: block;
+    margin: 1.5rem 0;
+    position: relative;
+    transition: color 0.1s;
+    border: 2px solid var(--myvar-menu-color);
+    width: 320px;
+}
+
+/* hide #main whenever another screen is open */
+body:has(.main-menu:target:not(#main), .vn-overlay:target, .omb-menu:target) #main {
+    display: none;
+}
+
+/* hide the footer ticker during the story and the OMB card screens */
+body:has(.in-adventure:target) .main-menu-footer,
+body:has(.in-adventure.active) .main-menu-footer {
+    display: none;
+}
+
+/* titles */
+.title-group {
+    position: absolute;
+    top: 12%;
+    right: 6%;
+    left: auto;
+    text-align: right;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.game-title {
+    font-size: clamp(3.2rem, 6.5vw, 5.5rem);
+    margin: 0;
+    line-height: 0.95;
+}
+
+.game-title.subtitle {
+    font-size: clamp(1.8rem, 3.8vw, 3rem);
+    opacity: 0.85;
+    margin-right: 2rem;
+    margin-top: 0.25rem;
+}
+
+/* scrolling footer ticker */
+.main-menu-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    padding: 8px 0;
+    background-color: var(--myvar-secondary-light);
+    box-shadow: 0 0 80px var(--myvar-secondary-light);
+    opacity: 0.85;
+    z-index: 6;
+    pointer-events: none;
+}
+
+/* footer */
+.footer-marquee {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+}
+
+.footer-track {
+    display: flex;
+    width: max-content;
+    animation: footer-scroll 45s linear infinite;
+    will-change: transform;
+}
+
+.footer-group {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.footer-text {
+    font-size: 1.05rem;
+    color: var(--myvar-text-dark);
+    white-space: nowrap;
+    padding-right: 3rem;
+}
+
+@keyframes footer-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-track { animation: none; }
+}
+
+/* fullscreen effects */
+#main.zoom-fade-out {
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 1.6s ease, opacity 1.6s ease;
+    pointer-events: none;
+}
+
+/* black overlay, opacity is driven from js/start-sequence.js */
+#black-fade-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--myvar-black, #000);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 950;
+}
+
+/* "Act 1" */
+#act-title {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    letter-spacing: 0.3em;
+    color: var(--myvar-text-light, #ffffff);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 960;
+}
+
+/* about us jumpscare */
+#jumpscare {
+    pointer-events: none;
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+}
+
+#jumpscare img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 0.3s delay, then 2s shrink */
+#jumpscare.shrinking img {
+    animation: shrinkAndMove 2s 0.3s forwards;
+}
+
+@keyframes shrinkAndMove {
+    from { width: 100%; height: 100%; transform: translateY(0); }
+    to   { width: 20%;  height: 20%;  transform: translateY(35vh); }
+}
+
+.some-existing-class {
+    display: flex;
+}
+
+[hidden] {
+    display: none !important;
+}

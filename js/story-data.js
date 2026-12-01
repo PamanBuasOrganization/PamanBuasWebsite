@@ -645,7 +645,7 @@ learnSignQuiz:{
         line(inner, "...?", {
                 action: () => window.openSignQuiz?.("celine_time2")
         }),
-        {name: "Celine", text: "she chuckled a second time",voice: "", affection:40},
+        {name: "Celine", text: "she chuckled a second time",voice: "", affection:20},
         {name: "{name}", text: "oh right I have classes",voice: "mc"},
         {name: "{name}", text: "uh...",voice: "mc"},
         line(inner, "...?", {

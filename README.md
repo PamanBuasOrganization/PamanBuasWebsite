@@ -16,7 +16,7 @@ idk
 
 <br>
 
-<img src="images/horse.webp" alt="cool umn pic" width="100%">
+<img src="images/readmepage" alt="mbg" width="100%">
 
 <sub>cool learning thingamajig asl yaaaaay.</sub>
 

@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="css/widget.css">
     <link rel="stylesheet" href="css/phone.css">
     <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/credits.css">
+    <link rel="stylesheet" href="css/fnuuy.css">
 </head>
 
 
@@ -229,11 +231,59 @@
 
         <nav class="main-menu-list">
             <ul>
-                <li><a href="#" id="scareButton">awdawd</a></li>
-                <li><a href="#main">Back to Menu</a></li>
+                <li><a href="https://github.com/PamanBuasOrganization/PamanBuasWebsite" target="_blank" rel="noopener noreferrer" id="scareButton">Our GitHub Page</a></li>
+                <li><a href="#credits">Credits</a></li>
             </ul>
         </nav>
+
+        <video id="myVideo" width="100%" controls style="display: none;">
+            <source src="videos/learnmoresecret.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+            <!-- haha fnuy -->
+        <img
+            id="github-pointer"
+            src="images/redpoin.png"
+            alt=""
+        >
     </main>
+
+    <!-- CREDITS SCREEN -->
+<main class="screen credits-screen" id="credits">
+
+    <div class="credits-mask">
+        <div class="credits-roll" id="credits-roll">
+
+            <h1>Paman Buas™</h1>
+            <p>An ASL Learning Experience</p>
+
+            <div class="credits-spacer"></div>
+
+            <h2>Created By</h2>
+            <p>Your Team Name</p>
+
+            <div class="credits-spacer"></div>
+
+            <h2>Development</h2>
+            <p>Your Name</p>
+
+            <div class="credits-spacer"></div>
+
+            <h2>Special Thanks</h2>
+            <p>Everyone who supported this project</p>
+
+            <div class="credits-spacer"></div>
+
+            <h2>Thank You For Playing</h2>
+            <p>And for learning something new.</p>
+
+        </div>
+    </div>
+
+    <a href="#main" class="credits-back">Return to Main Menu</a> <!-- ini pake tombol yang back to menu tadi aja-->
+
+</main>
 
     <!-- STORY -->
     <!-- Dialogue Overlay -->
@@ -296,8 +346,19 @@
             <!-- option 2--> 
             <label class="acc-item acc-option">
                 <input type="checkbox" id="opt-2">
-                <span>option 2</span>
+                <span>Attention span increaser</span>
             </label>
+
+            <!-- Attention Span Increaser -->
+            <div id="attention-video">
+                <iframe
+                    id="mrbeast-video"
+                    src=""
+                    title="Attention Span Increaser"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen>
+                </iframe>
+            </div>
             
             <!-- dark mode -->
             <label data-sfx="crystal" class="acc-item acc-option">
@@ -366,12 +427,15 @@
         </div>
     </div>
 
-    <!-- fnaf overlay -->
-    <div id="jumpscare">
-        <img src="images/horse.webp" alt="BOO!">
-    </div>
+   <!-- fnaf overlay -->
+<div id="jumpscare">
+    <img src="images/pamanbuasfake.png" alt="honse">
 
-    
+    <audio id="jumpscareAudio">
+        <source src="audio/jamsker.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
     <!--
         <div id="secretSongVisual">
             <img src="images/tuff.png" alt="Secret Song Easter Egg">
@@ -457,5 +521,101 @@
 
 <!-- all behaviour lives in js, (main.js imports the rest) -->
 <script type="module" src="js/main.js"></script>
+
+<script>
+    let elephantTimer = null;
+
+    const video = document.getElementById("myVideo");
+
+    function resetElephant() {
+        clearTimeout(elephantTimer);
+
+        video.pause();
+        video.currentTime = 0;
+        video.style.display = "none";
+
+        if (location.hash === "#LearnMore") {
+            elephantTimer = setTimeout(() => {
+                video.style.display = "block";
+                video.play().catch(error => {
+                    console.log("Video autoplay blocked:", error);
+                });
+            }, 5000); // 1 minute for funny
+        }
+    }
+
+    // When video finishes, hide it and reset it
+    video.addEventListener("ended", () => {
+        video.style.display = "none";
+        video.currentTime = 0;
+    });
+
+    window.addEventListener("hashchange", resetElephant);
+
+    resetElephant();
+
+    // diff
+    const jumpscare = document.getElementById("jumpscare");
+    const jumpscareAudio = document.getElementById("jumpscareAudio");
+
+    function checkJumpscare() {
+        if (location.hash === "#LearnMore") {
+            jumpscare.style.display = "block";
+
+            jumpscareAudio.currentTime = 0;
+            jumpscareAudio.play().catch(error => {
+                console.log("Audio playback failed:", error);
+            });
+        } else {
+            jumpscare.style.display = "none";
+            jumpscareAudio.pause();
+            jumpscareAudio.currentTime = 0;
+        }
+    }
+
+    window.addEventListener("hashchange", checkJumpscare);
+    checkJumpscare();
+
+    //other thing
+    const option2 = document.getElementById("opt-2");
+    const attentionVideo = document.getElementById("attention-video");
+    const mrbeastVideo = document.getElementById("mrbeast-video");
+
+    const mrbeastVideos = [
+        "zRtGL0-5rg4",
+        "0e3GPea1Tyg",
+        "4SNThp0YiU4",
+        "1WEAJ-DFkHE",
+        "YLt73w6criQ"
+    ];
+
+    let lastVideo = null;
+
+    option2.addEventListener("change", function () {
+        if (option2.checked) {
+            attentionVideo.style.display = "block";
+
+            let randomVideo;
+
+            do {
+                randomVideo = mrbeastVideos[
+                    Math.floor(Math.random() * mrbeastVideos.length)
+                ];
+            } while (
+                mrbeastVideos.length > 1 &&
+                randomVideo === lastVideo
+            );
+
+            lastVideo = randomVideo;
+
+            mrbeastVideo.src =
+                `https://www.youtube.com/embed/${randomVideo}?autoplay=1`;
+        } else {
+            attentionVideo.style.display = "none";
+            mrbeastVideo.src = "";
+        }
+    });
+</script>
+
 </body>
 </html>

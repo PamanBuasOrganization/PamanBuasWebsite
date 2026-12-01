@@ -1,0 +1,69 @@
+/* CREDITS SCREEN */
+
+.credits-screen {
+    background: black;
+    color: white;
+    overflow: hidden;
+    text-align: center;
+}
+
+.credits-mask {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.credits-roll {
+    position: absolute;
+    width: 100%;
+    top: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    /* Animation does NOT run by default */
+    animation: none;
+}
+
+/* Only animate when the credits screen is the active URL target */
+#credits:target .credits-roll {
+    animation: credits-scroll 30s linear forwards;
+}
+
+.credits-roll h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.credits-roll h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.credits-roll p {
+    font-size: 1.2rem;
+    margin: 5px 0;
+}
+
+.credits-spacer {
+    height: 120px;
+}
+
+@keyframes credits-scroll {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-120%);
+    }
+}
+
+.credits-back {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}

@@ -1,0 +1,60 @@
+/* poin */
+#github-pointer {
+    position: absolute;
+    width: 50px;
+    height: auto;
+
+    top: 52.5%;
+    left: calc(50% + 170px);
+
+    pointer-events: none;
+    z-index: 999;
+
+    animation: aggressive-teleport 0.1s steps(1, end) infinite;
+}
+
+@keyframes aggressive-teleport {
+    0%, 49% {
+        transform: translate(90%, -50%) translate(0, 0) scale(1);
+    }
+
+    50%, 100% {
+        transform: translate(-50%, -50%) translate(30px, 0) scale(1);
+    }
+}
+
+ /* Remove default browser margins */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* the vid duh */
+#myVideo {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover; 
+  z-index: 9999;
+}
+
+#attention-video {
+    display: none;
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    width: 320px;
+    height: 180px;
+    z-index: 9990;
+}
+
+#attention-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 3px solid white;
+    border-radius: 10px;
+}

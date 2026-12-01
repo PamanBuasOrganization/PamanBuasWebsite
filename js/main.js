@@ -8,6 +8,8 @@ import { initOptionsDiscs } from "./options-discs.js";
 import { initPhone } from "./phone.js";
 
 
+
+
 bindOptionsControls();
 playBGM(0);
 initIntro();
@@ -18,3 +20,4 @@ initStartSequence();
 initDiscMenu();
 initOptionsDiscs();
 initPhone();
+

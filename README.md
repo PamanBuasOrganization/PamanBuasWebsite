@@ -22,4 +22,4 @@ idk
 
 </div>
 
-<img src="images/border.jpeg" alt="cool looking line" width="100%">
+<img src="images/border.png" alt="cool looking line" width="100%">

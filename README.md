@@ -28,22 +28,22 @@ idk
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="25%" valign="top">
 <img src="images/horse.webp" alt="cool umn pic" width="100%">
 <br><b>horse</b><br>
 horse
 </td>
-<td width="50%" valign="top">
+<td width="25%" valign="top">
 <img src="images/horse.webp" alt="cool umn pic" width="100%">
 <br><b>horse</b><br>
 horse
 </td>
-  <td width="50%" valign="top">
+  <td width="25%" valign="top">
 <img src="images/horse.webp" alt="cool umn pic" width="100%">
 <br><b>horse</b><br>
 horse
 </td>
-  <td width="50%" valign="top">
+  <td width="25%" valign="top">
 <img src="images/horse.webp" alt="cool umn pic" width="100%">
 <br><b>horse</b><br>
 horse

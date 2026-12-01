@@ -193,9 +193,9 @@ const paper5 = {
 export const dialogues = {
     // Act 1
     story: {
+        /*
         
         
- 
         lines: [
             
             line(inne, "It was around late august.", { bg: "images/black.jpg" }),
@@ -644,7 +644,7 @@ learnSignQuiz:{
     ]
 },
 
-nextDay: {
+nextDay: {*/
     lines: [
         {  
             stopBgm: "menu",
@@ -723,20 +723,20 @@ nextDay: {
             }),
 
 
-        {name: "Celine", text: "(writing)",voice: "", affection:20, size: FULL, sprite: SPRITES.girlDrawFxSmug2},
-        {name: "Celine", text: "she gave you a sticky note",voice: "", paper: paper4},
-        {name: "Celine", text: "(she nods happily)",voice: "",sprite: SPRITES.girlDrawFxSmug1},
+        {name: "Celine III", text: "(writing)",voice: "", affection:20, size: FULL, sprite: SPRITES.girlDrawFxSmug2},
+        {name: "Celine III", text: "she gave you a sticky note",voice: "", paper: paper4},
+        {name: "Celine III", text: "(she nods happily)",voice: "",sprite: SPRITES.girlDrawFxSmug1},
         {name: "{name}", text: "(nods happily too)",voice: ""},
-        {name: "Celine", text: "she chuckled",voice: "", sprite: SPRITES.girlStandSmug1},
-        {name: "Celine", text: "(she does signs you dont understand)",voice: "celine"},
+        {name: "Celine III", text: "she chuckled",voice: "", sprite: SPRITES.girlStandSmug1},
+        {name: "Celine III", text: "(she does signs you dont understand)",voice: "celine"},
         {name: "{name}", text: "oh uh...",voice: "mc"},
 
 
         line(inner, "...?", {
                 action: () => window.openSignQuiz?.("celine_time2")
         }),
-        {name: "Celine", text: "she chuckled a second time",voice: "", affection:40, sprite: SPRITES.girlDrawFxSmug2},
-        {name: "Celine", text: "she gave you a sticky note",voice: "", paper: paper5 },
+        {name: "Celine III", text: "she chuckled a second time",voice: "", affection:40, sprite: SPRITES.girlDrawFxSmug2},
+        {name: "Celine III", text: "she gave you a sticky note",voice: "", paper: paper5 },
     
         {name: "{name}", text: "(hehehehe..)",voice: "mc"},
         {name: "{name}", text: "(how could i ever forget a name like that)",voice: "mc"},
@@ -756,16 +756,17 @@ nextDay: {
         })
         ]
         },
+        
 
     confessionEnding: {
                 lines: [
-                        {name: "{name}", text: "uh...",voice: "mc", bg: "images/black.jpg"},
+                        {name: "{name}", text: "uh...",voice: "mc", bg: "images/black.jpg", sprite:SPRITES.NULL},
                         {name: "{name}", text: "i guess i should go to class",voice: "mc"},
                         {name: "Celine III", text: "she tugs at your shirt",voice: "celine"},
-                        {name: "celine", text: "(wait)",voice: "celine"},
+                        {name: "Celine III", text: "(wait)",voice: "celine"},
                          line(inner, "...?", {
             action: () => window.openSignQuiz?.("confession")}),
-                        {name: "celine", text: "(////)",voice: "celine"},
+                        {name: "Celine III", text: "(////)",voice: "celine"},
                         {name: "", text: "TO BE CONTINUED...",voice: "celine"},
                 ]//foto tugu together
     },
@@ -775,7 +776,7 @@ nextDay: {
             {name: "{name}", text: "uh...",voice: "mc"},
             {name: "{name}", text: "i guess i should go to class",voice: "mc"},
             {name: "{name}", text: "i'll see you later",voice: "mc"},
-            {name: "Celine", text: "she nods and waves goodbye",voice: "", affection:-20},
+            {name: "Celine III", text: "she nods and waves goodbye",voice: "", affection:-20},
             {name: "{name}", text: "(I never saw her again)",voice: "mc"}
 
         ]

@@ -18,6 +18,8 @@
 
 /* options and learnmore discs */
 body.in-options .main-menu-disc,
+body.in-credits .main-menu-disc,
+#LearnMore:target .disc-back-btn,
 body.in-learnmore .main-menu-disc {
     left: 50%;
     bottom: -240px;

@@ -25,36 +25,36 @@
 
 
 
-## Key Features
+# Key Features
+
+
+
+### Main Storyline
+
+<img src="images/readme1.jpg" alt="Celine the Third" width="100%">
+  immersive and interactive storylines, making learning engaging while also relating to audience experiences through the form of a story.
+
+---
+### Camera Integration
+<img src="images/readmesign1.gif" alt="Celine the Third" width="100%">
+  <p>A relatively seamless integration of vector detecting hand tracking system, it detects when a recorded sign is made and triggers an event. </p>
+  
+  Reference: MediaPipe (Hand Landmark Detection & Tasks Vision)
+  - [github.com/google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe)
+---
+### Satisfying UI
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="images/readme1.jpg" alt="Celine the Third" width="100%">
-      <br><br>
-      <b>1. Simulation &amp; Storyline</b><br>
-      We use engaging and immersive storylines,simulation training to provide a new platform for knowledge.
-    </td>
-    <td width="50%" valign="top">
-      <img src="images/readme2.jpg" alt="Feature 2" width="100%">
-      <br><br>
-      <b>2. Feature Title</b><br>
-      Description for your second feature goes here.
-    </td>
-  </tr>
-    <td width="50%" valign="top">
-      <img src="images/spinwheel.gif" alt="Feature 2" width="100%">
-      <br><br>
-      <b>2. Feature Title</b><br>
-      Description for your second feature goes here.
-    </td>
-    <td width="50%" valign="top">
-      <img src="images/readmeCircle.jpg" alt="Feature 2" width="100%">
-      <br><br>
-      <b>2. Feature Title</b><br>
-      Description for your second feature goes here.
-    </td>
 
+  <tr>
+    <td>
+    <img src="readMeMenu1.gif" alt="Feature 1" width="82%">
+    <br>asd</br>
+    </td>
+    
 
     
+
+  </tr>
+
 </table>

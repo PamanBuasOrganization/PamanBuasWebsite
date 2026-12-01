@@ -14,47 +14,76 @@
 <!-- Optional: Add a wide hero banner screenshot here later -->
 <!-- <img src="images/hero-banner.png" alt="Website Banner" width="100%"> -->
 
-</div>
 
 
 
-## About The Project
+_“Every Shell Holds a Secret. Every Clue Leads to the Truth”_
 
 > This is a passion project website made for the *Horizon Website Competition*. 
-> Replace this block with a compelling 2–3 sentence overview of your website's purpose, inspiration, and what makes it unique.
+> it is designed to be inclusive and engaging, simulating real world learning. We hope to achieve quality education for all ages and groups in the form 
 
 
 
-# Key Features
+# ***Key Features***
 
 
 
-### Main Storyline
+### 1. Main Storyline
 
 <img src="images/readme1.jpg" alt="Celine the Third" width="100%">
   immersive and interactive storylines, making learning engaging while also relating to audience experiences through the form of a story.
 
 ---
-### Camera Integration
+### 2. Camera Integration
 <img src="images/readmesign1.gif" alt="Celine the Third" width="100%">
-  <p>A relatively seamless integration of vector detecting hand tracking system, it detects when a recorded sign is made and triggers an event. </p>
-  
-  Reference: MediaPipe (Hand Landmark Detection & Tasks Vision)
-  - [github.com/google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe)
+  <p>A relatively seamless integration of vector detecting hand tracking system, it detects when a recorded sign is made and triggers an event. Each sign was recorded manually multiple times to ensure a more accurate reading in most applicable environment.
+
+  </p>
+
+  Reference: MediaPipe (Hand Landmark Detection & Tasks Vision)</br>
+  [github.com/google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe)
+
 ---
-### Satisfying UI
+### 3. Satisfying UI
 
-<table>
 
-  <tr>
-    <td>
-    <img src="readMeMenu1.gif" alt="Feature 1" width="82%">
-    <br>asd</br>
-    </td>
-    
 
-    
+  <img src="images/readmemenu2.gif" alt="Feature 1" width="60%">
+  <br>Starting animation (start-sequence.js)</br>
+<br>
+  <img src="images/readmemenu4.gif" alt="Feature 1" width="45%">
+  <br>Stretchy fun menu, the disc design made by Nylotep</br>
+<br>
 
-  </tr>
+#### Small fun details:
+  <img src="images/readmemenu1.gif" alt="Feature 1" width="40%">
+  <br>Casually toggle dark mode
+  </br>
+  </br>
 
-</table>
+
+  <img src="images/readmephone.jpg" alt="Feature 1" width="40%">
+  <br>Ingame sign index, thanks for the work of omcali1st
+  </br>
+  </br>
+
+  <img src="images/readmebar.jpg" alt="Feature 1" width="80%">
+  <br>Affection bar that may impact the story</br>
+
+</div>
+
+---
+Contributors: [cHall0oo](https://github.com/cHallOoo)</br>
+Contributors: [Nylotep](https://github.com/Nylotep)</br>
+Contributors: [omcali1st](https://github.com/omcali1st)</br>
+
+Font used: Caveat by Impallari Type (Google Fonts)</br>
+Hosting service: [Netlify.com](https://app.netlify.com)
+
+Special thanks to:
+- Zero sugar coke
+- Linus Torvalds for creating Git
+- horse.webp for being the best placeholder image <br><img src="images/horse.webp" alt="Feature 1" width="5%">
+- The horizon team for arranging this competition
+- UMN Dormitory for allowing our team to work till 12 pm
+- A certain restaurant that sells nuggets for 7.000 IDR per nugget

@@ -193,7 +193,7 @@ const paper5 = {
 export const dialogues = {
     // Act 1
     story: {
-        /*
+        
         
         
         lines: [
@@ -551,10 +551,10 @@ LearnSign:{
             size: "90vh", y: "-10vh", x: "-60vh",
             
             voice: "pamanBuas",
-            unlock_sign: ["Hi", "How", "you", "Bye", "your", "Day", "What", "Name"]
+            unlock_sign: ["Hi", "How", "you", "Bye", "your", "Day", "what", "name", "Me"]
         },
          { name: "Paman {name}", text: "Wow thats so cool", size: "90vh", y: "-10vh", x:"-60vh",
-            voice: "mc"
+            voice: "mc",
         },
          { name: "Paman Buas", text: "yeah, ill give you a moment to try out the signs",
             size: "90vh", y: "-10vh", x:"-60vh",
@@ -621,7 +621,7 @@ learnSignQuiz:{
             name: "Paman Buas", text: "before you go, I have a little gift for you, check your index",
             size: "90vh", y: "-10vh", x:"-60vh",
             voice: "pamanBuas",
-            unlock_sign: ["ily"],
+            unlock_sign: ["i_love_you"],
         },  
         { 
             name: "Paman Buas", text: "GO GET EM BOY!",
@@ -644,7 +644,7 @@ learnSignQuiz:{
     ]
 },
 
-nextDay: {*/
+nextDay: {
     lines: [
         {  
             stopBgm: "menu",

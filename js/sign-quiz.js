@@ -74,7 +74,7 @@ export const QUIZ_STAGES = {
     },
 
     confession: {
-        title: "♥ 100% Affection Unlocked! Confess to Celine:",
+        title: "100% Affection Unlocked! Confess to Celine?",
         steps: [
             {
                 phrase: "I love you",

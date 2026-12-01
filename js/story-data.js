@@ -688,23 +688,3 @@ learnSignQuiz:{
 
   
 };
-
-
-/*
-
-  line(inner, "", {
-                action: () => window.openSignQuiz?.("Paman_buas")
-                })
-            }),
-
-line(inner, "...?", {
-                action: () => window.openSignQuiz?.("celine_time", {
-                    onConfess:  () => console.log("Signed I love you to Celine!"), //100 affection
-                    onContinue: () => console.log(" continuing normal story.") // - affection
-                })
-            }),
-
-
-
-
-                    */

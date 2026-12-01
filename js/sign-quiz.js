@@ -35,7 +35,7 @@ export const QUIZ_STAGES = {
     },
 
     celine_time: {
-        title: "Asking her out",
+        title: "Greeting Celine",
         steps: [
             {
                 phrase: "Hi, How is your day?",
@@ -44,37 +44,49 @@ export const QUIZ_STAGES = {
                     { sign: "How",  label: "HOW" },
                     { sign: "your", label: "YOUR" },
                     { sign: "Day",  label: "DAY" }
-                ],
-            },
+                ]
+            }
+        ]
+        },
 
+    
+        celine_time2: {
+            title: "asking her name 2 electric boogaloo",
+            steps: [
             {
                 phrase: "What's your name?",
                 words: [
                     { sign: "what", label: "WHAT" },
                     { sign: "your", label: "YOUR" },
                     { sign: "name", label: "NAME" }
-                ],
-                points: 10
-            },
+                ]
+            }
+        ]
+    },
+
+    celine_time3: {
+        title: "farewell to celine",
+        steps: [
             {
                 phrase: "Bye bye",
                 words: [
                     { sign: "Bye", label: "BYE-BYE" }
                 ],
-                points: 10
             },
             
         ],
-        confessionStep: {
-            phrase: "♥ 100% Affection Unlocked! Confess to Celine:",
-            words: [
+
+    },
+
+ confession: {
+            title: "♥ 100% Affection Unlocked! Confess to Celine:",
+            steps: [
                 { sign: "i_love_you", label: "I LOVE YOU 🤟" }
             ],
             hint: "Confess your feelings to Celine!",
-            points: 0
+
         }
-    }
-};
+}
 
 export function getAffection() {
     return window.storyAffection ? window.storyAffection.get() : 0;
@@ -206,22 +218,7 @@ export function initSignQuiz() {
             if (!ok || token !== sessionToken) return;
         }
 
-        if (stageKey === "celine_reunion") {
-            if (getAffection() >= 100 && stage.confessionStep) {
-                const confessed = await runSingleStep(
-                    stage.confessionStep,
-                    "FINAL SIGN",
-                    token
-                );
-                if (!confessed || token !== sessionToken) return;
-                closeQuiz();
-                callbacks.onConfess?.();
-            } else {
-                closeQuiz();
-                callbacks.onContinue?.();
-            }
-            return;
-        }
+        i
 
         closeQuiz();
         callbacks.onComplete?.();

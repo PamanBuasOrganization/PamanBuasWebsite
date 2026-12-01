@@ -177,10 +177,6 @@ export const dialogues = {
         
     
         lines: [
-             line(inner, "lets see what you", { //quiz 1
-                bg: "images/omb_bg.jpg",
-                action: () => window.openSignQuiz?.("Paman_buas")
-            }),
             line(inner, "It was a   round late august.", { bg: "images/black.jpg" }),
             line(inner, "I somehow got enrolled in UNM, one of the most prestigious universities for design and media"),
             line(inner, "Honestly, i didn't plan on going to university at all before i got here."),
@@ -399,10 +395,10 @@ foundCeline: {
         {sprite: SPRITES.girlStandSmug1, voice:""},
         { name: "Celine III", size: FULL, text: "(she wanders off again)", action: fadeOutSprite(2000), voice:""},
         { name: "{name}", text: "...", voice:""},
-        { name: "{name}", text: "is it really time to meet my uncle?", voice:"mc"},
-        { name: "{name}", text: "i never really talk to him after all this time", voice:"mc"},
-        { name: "{name}", text: "will he mind tho?", voice:"mc"},
-        { name: "{name}", text: "i know being a teacher is hard so i worry i'll burden him by asking", voice:"mc"},
+        { name: "{name}", text: "oh, right... i forgot my uncle teaches sign language", voice:"mc"},
+        { name: "{name}", text: "I've never actually spoken to him", voice:"mc"},
+        { name: "{name}", text: "I hope he doesn't mind me waltzing up to his place", voice:"mc"},
+        { name: "{name}", text: "hmm, I think my mom has his address", voice:"mc"},
         { name: "{name}", text: "...", voice:""},
         { name: "{name}", text: "alrighttttttttttttt i'll ask him", voice:"mc"},
         { name: "Passerby", text: "you good bro?", voice:"far"},
@@ -517,127 +513,165 @@ PamanBuasIntro: {
 
 LearnSign:{
     lines:[
-        { name: "Paman Buas", text: "HERE WE GO!",
+        { name: "Paman Buas", text: "you see you can learn ASL in a fun way by playing this game",size: "60vh", y: "-35vh", x:"-30vh",bgm: "menu",voice: "pamanBuas"
+            //add phone pop up here
+},
+         { name: "Paman Buas", text: "see the app i downloaded on your phone?",size: "60vh", y: "-35vh", x:"-30vh",voice: "pamanBuas"},
+         { name: "Paman Buas", text: "that app keeps track of your ASL dictionary",size: "60vh", y: "-35vh", x:"-30vh",voice: "pamanBuas"
+        },                  
+         { name: "Paman Buas", text: "i've already added some words to your dictionary, but you can add more by progressing",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "pamanBuas"
+            //add index words here
+        },
+         { name: "Paman {name}", text: "Wow thats so cool", size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "mc"
+        },
+         { name: "Paman Buas", text: "yeah, ill give you a moment to try out the signs",
             size: "60vh", y: "-35vh", x:"-30vh",
             bgm: "menu",
             voice: "pamanBuas"
         },
-        
-
-
-
-
-
+        { name: "Paman Buas", text: "if you want to practice the signs click the accesibility button on the top left corner of your screen",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "pamanBuas"
+        },
+         { name: "Paman Buas", text: "if you're done we can continue with a small quiz to test your knowledge",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "pamanBuas",
+            nextScene: "LearnSignQuiz"
+        },
     ]
-
-
 },
 
+learnSignQuiz:{
+    lines:[
+         locationbarine(inner, "lets see what you can do", { //quiz 1
+                action: () => window.openSignQuiz?.("Paman_buas")
+            }),
+             { 
+            name: "Paman Buas", text: "Good job, now that you've learned some greetings",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "pamanBuas"
+        },  { 
+            name: "Paman Buas", text: "you can finally talk to that girl you're chasing",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "pamanBuas"
+        },    
+        { 
+            name: "{name}", text: "what, how did you... (/////) i'm not chasing her!",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "mc"
+        },       
+        { 
+            name: "Paman Buas", text: "sure... whatever you say kiddo",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "pamanBuas"
+        },  
+        { 
+            name: "{name}", text: "well it's getting late, thanks for teaching me a bit of ASL uncle",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "mc"
+        },    
+        { 
+            name: "Paman Buas", text: "no problem kiddo, now go get some rest, you have a big day tomorrow",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "pamanBuas",
+        },  
+        { 
+            name: "Paman Buas", text: "hey kid, before you go, I have a little gift for you, check you index",
+            size: "60vh", y: "-35vh", x:"-30vh",
+            bgm: "menu",
+            voice: "pamanBuas",
+            nextScene: "nextDay"
+            //add index word for i love you here
+        },  
+
+        ]
+    },
+
+
+
+
+    nextDay: {
+        lines: [
+              { 
+            name: "{name}", text: "Crap, I overslept, I can't be late for my first day of class",
+            bg: "images/black.jpg",
+            bgm: "menu",
+            voice: "mc",
+        },  
+        { 
+            name: "{name}", text: "I can't believe I stayed up all night practicing ASL",
+            bg : "images/umn2.jpg",
+            voice: "mc",
+        
+        }, 
+        { 
+            name: "{name}", text: "wait is that Celine over there?",
+            voice: "mc",
+        },
+        { 
+            name: "{name}", text: "I should go say hi to her",
+            voice: "mc",
+        },
+        locationbarine(inner, "...?", {
+                action: () => window.openSignQuiz?.("celine_time")
+            }),
+        {name: "Celine", text: "she clapped her hands",voice: "celine", affection:20},
+        {name: "Celine", text: "she starts doing sign langauge",voice: "celine"},
+        {name: "Celine", text: "(good) (you?)",voice: "celine"},
+        {name: "{name}", text: "oh uhh... I woke up late",voice: "mc"},
+        {name: "Celine", text: "she chuckled",voice: "celine"},
+        {name: "Celine", text: "(you) (learn) (ASL?)",voice: "celine"},
+        {name: "{name}", text: "oh uh...",voice: "mc"},
+        locationbarine(inner, "...?", {
+                action: () => window.openSignQuiz?.("celine_time2")
+        }),
+        {name: "Celine", text: "she chuckled a second time",voice: "celine", affection:20},
+        {name: "{name}", text: "oh right I have classes",voice: "mc"},
+        {name: "{name}", text: "uh...",voice: "mc"},
+        locationbarine(inner, "...?", {
+                action: () => window.openSignQuiz?.("celine_time3", {
+                    onConfess:  () => console.log("Signed I love you to Celine!"), //100 affection
+                    onContinue: () => console.log(" continuing normal story.") // - affection
+                }) //add affection here pls
+            }),
+
+        {name: "Celine", text: "claps her hands",voice: "celine",},
+        
+        ]
+        }
+
+  
+};
 
 
 /*
-    apologize: {
-        lines: [
-            line(me,     "so uh"),
-            line(celine, "..."),
-            line(me, "oh yeah sorry"),
-            line(celine, "..."),
-            line(me,     "(this silence is killing me)"),
-            line(me,     "(quick, think of something to do)"),
-            line(me,     "uh... uh... uh... uh... uh...", { nextScene: "findSeats" })
-        ]
-    },
-    
-    speakSlowly: {
-        lines: [
-            line(me,     "uh... can... you... under...stand...me"),
-            line(celine, "(she nods clearly while annoyed)", {affection: -10,  nextScene: "findSeats" }),
-        ]
-    },
-    
-    findSeats: {
-        lines: [
-            line(celine, "(she points at the number on your card)"),
-            line(me,     "oh were in the same group"),
-            line(me,     "we should probably find our seats then"),
-            line(celine, "(she sits right next to me)"),
-            line(me,     "(there was about a minute of silence, but then again that's normal for her right?)"), //ts a peak line
-            line(me,     "(she's looking around everywhere)"),
-            line(me,     "(is she lonely?)"),
-            line(me,     "(if only someone could talk to her)"),
-            line(me,     "(ughh i feel so awkward)"),
-            line(me,     "(and my stomach hurts, i think im gonna throw up)"),
-            line(celine, "(she taps my shoulder)"),
-            line(celine, "(then points at the stage and then points at her ear)"),
-            line(me,     "(on the stage are two mc's and they appear to be saying some welcoming remarks)"),
-            line(me,     "oh... uh.. they're just saying some welcoming remarks"),
-            line(celine, "(she taps my shoulder)"),
-            line(celine, "(she nods)"),
-            line(me,     "(thats right my uncle was an asl teacher)"),
-            // TODO: phone pop-up for the ASL learning app
-            line(pic,    "Celine! Celine! is Celine here?"),
-            line(me,     "she's staring at the stage not noticing the pic", {
-                choices: [
-                    { label: "tap her shoulder", affection: 10, nextScene: "tapShoulder" },
-                    { label: "raise ur hand",                    nextScene: "raiseHand" }
-                ]
-            })
-        ]
-    },
-    */
-    
-/*
-    tapShoulder: {
-        lines: [
-            line(me, "(i tap her shoulder)", { nextScene: "armband" })
-        ]
-    },
 
-    raiseHand: {
-        lines: [
-            line(me, "right here, shes right here sir"),
-            line(me, "(i raised my hand)", { nextScene: "armband" })
-        ]
-    },
-
-    armband: {
-        lines: [
-            line(pic,    "oh there you are, here put this on"),
-            line(me,     "he gave her a brown armband"),
-            line(pic,    "uhh help your friend put it on"),
-            line(me,     "he was looking at me", {
-                choices: [{ label: "help her put it on", affection: 15 }]
+  line(inner, "", {
+                action: () => window.openSignQuiz?.("Paman_buas")
+                })
             }),
-            line(celine, "she stares at the armband wondering what it means"),
-            line(me,     "(I catch her attention by waving my arm)"),
-            
-            line(celine, "(she starts signing something, but its too fast for me to understand)"),
-            line(celine, "(she looks at my confused face)"),
-            line(celine, "(then starts writing on her sticky note)"),
-            { ...celine, name: "Celine III in writing", text: "(Electrical Engineering)" },
-            line(me,     "whoah, i didn't expect that"),
-            { ...celine, name: "Celine III in writing", text: "(really?)" },
-            line(me,     "we talked for a while after that, but i still couldn't understand her signing"),
-            line(me,     "so after the event ended I asked my uncle for advice", { nextScene: "askUncle" })
-        ]
-    },
 
-    askUncle: {
-        lines: [
-            line(uncle,       "Hey there kiddo, you said you wanted to learn sign language"),
-            line(meWithUncle, "yes uncle", { action: unlockPhone}),
-            line(uncle,       "fone"),
-            line(inner, "[TEST 2/3] Night practice with Paman Buas (4 greetings + I love you)", {
-                action: () => window.openSignQuiz?.("night_practice")
-            }),
-            line(inner, "[TEST 3/3] Next day meeting Celine (4 greetings + 100% affection confession check)", {
-                action: () => window.openSignQuiz?.("celine_reunion", {
+line(inner, "...?", {
+                action: () => window.openSignQuiz?.("celine_time", {
                     onConfess:  () => console.log("Signed I love you to Celine!"), //100 affection
                     onContinue: () => console.log(" continuing normal story.") // - affection
                 })
             }),
-        ]
-        }
-*/
-  
-};
+
+
+
+
+                    */

@@ -4,8 +4,8 @@
 
 *An interactive ASL based learning website*
 
-[![Competition](https://img.shields.io/badge/Competition-Horizon_Website_Competition-blue?style=for-the-badge)]()
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-success?style=for-the-badge)](#)
+[![Competition](https://img.shields.io/badge/Competition-Horizon_Website_Competition-blue?style=for-the-badge)](https://www.instagram.com/p/DfhK7RmsqON/?utm_source=ig_web_copy_link&evlk=NTc4MTIwNjQ2YQ==)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-success?style=for-the-badge)](https://pamanbuaswebsite.netlify.app/)
 
 <br>
 

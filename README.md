@@ -85,5 +85,5 @@ Special thanks to:
 - Linus Torvalds for creating Git
 - horse.webp for being the best placeholder image <br><img src="images/horse.webp" alt="Feature 1" width="5%">
 - The horizon team for arranging this competition
-- UMN Dormitory for allowing our team to work till 12 pm
+- UMN Dormitory for allowing our team to work till 12 am
 - A certain restaurant that sells nuggets for 7.000 IDR per nugget
